@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Cindy Workout Timer</title>
+  <meta name="description" content="Guided 3-minute pre-workout warm-up, 20-minute Cindy AMRAP timer, neck & upper-back relief routine, flexible rep logging, audio cues, and fatigue analysis." />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Cindy Timer" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111c33;
+      --surface-2: #172542;
+      --border: #243454;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.16);
+      --blue: #38bdf8;
+      --blue-soft: rgba(56, 189, 248, 0.16);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.16);
+      --orange: #f97316;
+      --orange-soft: rgba(249, 115, 22, 0.16);
+      --danger: #ef4444;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: env(safe-area-inset-bottom, 20px);
+    }
+    .app {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 12px 14px 40px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 0 12px;
+      position: sticky;
+      top: 0;
+      background: rgba(11, 17, 32, 0.94);
+      backdrop-filter: blur(10px);
+      z-index: 20;
+      border-bottom: 1px solid rgba(36, 52, 84, 0.6);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-badge {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, #10b981, #0ea5e9);
+      display: grid; place-items: center;
+      font-weight: 800; font-size: 14px; color: #0b1120; flex-shrink: 0;
+    }
+    .brand h1 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+    .brand small { display: block; font-size: 11px; color: var(--muted); }
+    .top-actions { display: flex; align-items: center; gap: 5px; }
+    .pill-btn {
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      font-size: 11px; font-weight: 600; padding: 6px 9px; border-radius: 999px;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 3px;
+    }
+    .pill-btn.active { border-color: var(--accent); background: var(--accent-soft); color: #6ee7b7; }
+    .install-banner {
+      display: none; margin-top: 10px; padding: 10px 12px; border-radius: 12px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(56, 189, 248, 0.16));
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      align-items: center; justify-content: space-between; gap: 10px; font-size: 13px;
+    }
+    .install-banner.show { display: flex; }
+    .tabs {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
+      margin: 12px 0 14px; background: var(--surface); padding: 4px;
+      border-radius: 14px; border: 1px solid var(--border);
+    }
+    .tab-btn {
+      border: none; background: transparent; color: var(--muted);
+      font-weight: 700; font-size: 11px; padding: 9px 2px;
+      border-radius: 10px; cursor: pointer; transition: 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--surface-2); color: var(--text);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+    .tab-btn[data-tab="relief"].active {
+      background: var(--purple-soft); color: #ddd6fe;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px; margin-bottom: 12px;
+    }
+    .card-title {
+      font-size: 14px; font-weight: 700; margin: 0 0 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .preset-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .preset-btn {
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      padding: 10px; border-radius: 12px; cursor: pointer; text-align: left;
+    }
+    .preset-btn.active { border-color: var(--accent); background: var(--accent-soft); }
+    .preset-btn strong { display: block; font-size: 13px; }
+    .preset-btn span { font-size: 11px; color: var(--muted); }
+    .stepper-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .stepper-box {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px;
+    }
+    .stepper-box label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+    .stepper { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .step-btn {
+      width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-size: 18px; font-weight: 700; cursor: pointer;
+    }
+    .step-val { font-size: 18px; font-weight: 800; min-width: 32px; text-align: center; }
+    .grip-options { display: grid; gap: 8px; }
+    .grip-opt {
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      padding: 10px 12px; border-radius: 12px; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 600;
+    }
+    .grip-opt.active { border-color: var(--blue); background: var(--blue-soft); }
+    .btn {
+      border: none; border-radius: 12px; padding: 12px 16px;
+      font-weight: 800; font-size: 14px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: transform 0.08s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--accent); color: #052e16; }
+    .btn-blue { background: var(--blue); color: #082f49; }
+    .btn-purple { background: var(--purple); color: #1e1b4b; }
+    .btn-orange { background: var(--orange); color: #fff7ed; }
+    .btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
+    .btn-block { width: 100%; }
+    .btn-sm { padding: 8px 12px; font-size: 12px; border-radius: 10px; }
+
+    /* Timer Ring */
+    .timer-wrap { display: flex; flex-direction: column; align-items: center; padding: 6px 0 10px; }
+    .ring-box { position: relative; width: 204px; height: 204px; display: grid; place-items: center; }
+    .ring-box svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+    .ring-center { text-align: center; z-index: 2; }
+    .time-display {
+      font-size: 44px; font-weight: 900; letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums; line-height: 1;
+    }
+    .time-sub { font-size: 12px; color: var(--muted); margin-top: 6px; font-weight: 600; }
+    .controls-row { display: flex; gap: 8px; width: 100%; margin-top: 10px; }
+    .controls-row .btn { flex: 1; }
+
+    /* Exercise Visual Box */
+    .visual-box {
+      background: #0d1629; border: 1px solid var(--border);
+      border-radius: 14px; padding: 10px; margin: 10px 0; text-align: center;
+    }
+    .visual-box svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+    .cue-list { margin: 8px 0 0; padding-left: 18px; font-size: 13px; color: #cbd5e1; }
+    .cue-list li { margin-bottom: 4px; }
+    .up-next {
+      background: var(--surface-2); border-radius: 10px; padding: 8px 12px;
+      font-size: 12px; color: var(--muted);
+      display: flex; justify-content: space-between; align-items: center; margin-top: 8px;
+    }
+
+    /* Step Chips for Relief */
+    .step-chips {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px;
+    }
+    .s-chip {
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--muted);
+      padding: 6px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .s-chip.active { border-color: var(--purple); background: var(--purple-soft); color: #ede9fe; }
+    .safety-note {
+      background: rgba(167, 139, 250, 0.12); border: 1px solid rgba(167, 139, 250, 0.35);
+      border-radius: 12px; padding: 10px 12px; font-size: 12px; color: #e2e8f0; margin-bottom: 12px;
+    }
+
+    /* Movement Selector & Flexible Rep Logger */
+    .move-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+    .move-tab {
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--muted);
+      border-radius: 12px; padding: 8px 6px; text-align: center; cursor: pointer;
+      font-size: 12px; font-weight: 700;
+    }
+    .move-tab.active { border-color: var(--accent); background: var(--accent-soft); color: #6ee7b7; }
+    .move-tab.done { border-color: rgba(56, 189, 248, 0.5); color: #7dd3fc; }
+    .rep-logger {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px; margin: 10px 0;
+    }
+    .rep-logger-top {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 10px; font-size: 13px; font-weight: 700;
+    }
+    .rep-stepper-big { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 10px; }
+    .rep-stepper-big button {
+      width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-size: 22px; font-weight: 800; cursor: pointer;
+    }
+    .rep-input-big {
+      width: 78px; height: 44px; border-radius: 12px; border: 1px solid var(--accent);
+      background: var(--bg); color: var(--text); font-size: 24px; font-weight: 900; text-align: center;
+    }
+    .quick-pills { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+    .q-pill {
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+      padding: 6px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .q-pill.active { background: var(--accent); color: #052e16; border-color: var(--accent); }
+
+    /* Stats & Shakeout */
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .stat-card {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px 8px; text-align: center;
+    }
+    .stat-card .val { font-size: 20px; font-weight: 900; color: var(--text); }
+    .stat-card .lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .helper-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-top: 8px; padding: 8px 10px; border-radius: 10px;
+      background: rgba(249, 115, 22, 0.12); border: 1px solid rgba(249, 115, 22, 0.35); font-size: 12px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { padding: 8px 4px; text-align: center; border-bottom: 1px solid rgba(36, 52, 84, 0.6); }
+    th { color: var(--muted); font-weight: 700; font-size: 11px; }
+    .tbl-input {
+      width: 48px; padding: 5px 4px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); text-align: center; font-weight: 700; font-size: 13px;
+    }
+    .bar-track { height: 10px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin: 5px 0 10px; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.25s; }
+    .insight-item {
+      padding: 10px 12px; border-radius: 12px; background: var(--surface-2);
+      border-left: 4px solid var(--accent); margin-bottom: 8px; font-size: 13px;
+    }
+    .insight-item.warn { border-left-color: var(--orange); }
+    .insight-item.info { border-left-color: var(--blue); }
+    .history-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px; border-radius: 12px; background: var(--surface-2);
+      border: 1px solid var(--border); margin-bottom: 8px; font-size: 12px;
+    }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="brand-badge">20</div>
+        <div>
+          <h1>Cindy Timer</h1>
+          <small id="offlineStatus"><span class="status-dot"></span> Ready Offline</small>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="pill-btn active" id="btnSoundToggle" onclick="toggleSound()">🔊 Sound</button>
+        <button class="pill-btn active" id="btnVoiceToggle" onclick="toggleVoice()">🗣️ Voice</button>
+        <button class="pill-btn" onclick="testAudio()">Test</button>
+      </div>
+    </header>
+
+    <div class="install-banner" id="installBanner">
+      <span><strong>Install Cindy Timer</strong> on your phone for full-screen offline workouts.</span>
+      <button class="btn btn-primary btn-sm" id="btnInstallApp">Install</button>
+    </div>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="setup" onclick="switchTab('setup')">Setup</button>
+      <button class="tab-btn" data-tab="warmup" onclick="switchTab('warmup')">Warm-Up</button>
+      <button class="tab-btn" data-tab="workout" onclick="switchTab('workout')">Workout</button>
+      <button class="tab-btn" data-tab="relief" onclick="switchTab('relief')">Relief</button>
+      <button class="tab-btn" data-tab="analysis" onclick="switchTab('analysis')">Analysis</button>
+    </nav>
+
+    <!-- SETUP TAB -->
+    <section id="tab-setup" class="panel active">
+      <div class="card">
+        <div class="card-title">Workout Preset</div>
+        <div class="preset-row">
+          <button class="preset-btn active" id="presetBaseline" onclick="applyPreset('baseline')">
+            <strong>My Baseline</strong>
+            <span>5 Pull · 7 Push · 15 Squat</span>
+          </button>
+          <button class="preset-btn" id="presetStandard" onclick="applyPreset('standard')">
+            <strong>Standard Cindy</strong>
+            <span>5 Pull · 10 Push · 15 Squat</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Target Reps &amp; Duration</div>
+        <div class="stepper-grid">
+          <div class="stepper-box">
+            <label>Pull-Ups / Chin-Ups</label>
+            <div class="stepper">
+              <button class="step-btn" onclick="adjTarget('pull', -1)">−</button>
+              <span class="step-val" id="cfgPull">5</span>
+              <button class="step-btn" onclick="adjTarget('pull', 1)">+</button>
+            </div>
+          </div>
+          <div class="stepper-box">
+            <label>Push-Ups</label>
+            <div class="stepper">
+              <button class="step-btn" onclick="adjTarget('push', -1)">−</button>
+              <span class="step-val" id="cfgPush">7</span>
+              <button class="step-btn" onclick="adjTarget('push', 1)">+</button>
+            </div>
+          </div>
+          <div class="stepper-box">
+            <label>Air Squats</label>
+            <div class="stepper">
+              <button class="step-btn" onclick="adjTarget('squat', -1)">−</button>
+              <span class="step-val" id="cfgSquat">15</span>
+              <button class="step-btn" onclick="adjTarget('squat', 1)">+</button>
+            </div>
+          </div>
+          <div class="stepper-box">
+            <label>AMRAP Minutes</label>
+            <div class="stepper">
+              <button class="step-btn" onclick="adjTarget('mins', -1)">−</button>
+              <span class="step-val" id="cfgMins">20</span>
+              <button class="step-btn" onclick="adjTarget('mins', 1)">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Bar Grip Mode (Low Rod / Bent Knees)</div>
+        <div class="grip-options">
+          <button class="grip-opt active" data-grip="chinup" onclick="setGrip('chinup')">
+            <span>Chin-Up (Palms Facing You)</span>
+            <span>Default</span>
+          </button>
+          <button class="grip-opt" data-grip="pullup" onclick="setGrip('pullup')">
+            <span>Pull-Up (Palms Facing Away)</span>
+            <span>Classic</span>
+          </button>
+          <button class="grip-opt" data-grip="alternate" onclick="setGrip('alternate')">
+            <span>Alternate Each Round</span>
+            <span>Odd: Chin · Even: Pull</span>
+          </button>
+        </div>
+      </div>
+
+      <button class="btn btn-primary btn-block" onclick="startGuidedWarmup()">
+        ▶ Start 3-Min Pre-Workout Warm-Up
+      </button>
+      <div style="height:8px"></div>
+      <button class="btn btn-purple btn-block" onclick="switchTab('relief')">
+        🧘 Neck &amp; Upper-Back Relief (5.5 Min)
+      </button>
+      <div style="height:8px"></div>
+      <button class="btn btn-ghost btn-block" onclick="switchTab('workout')">
+        Skip Warm-Up → Go to 20-Min Cindy
+      </button>
+    </section>
+
+    <!-- WARM-UP TAB -->
+    <section id="tab-warmup" class="panel">
+      <div class="card">
+        <div class="card-title">
+          <span id="wuTitle">Step 1 of 4: Arm &amp; Wrist Circles</span>
+          <span id="wuStepBadge" style="color:var(--blue);font-size:12px;">0:45</span>
+        </div>
+
+        <div class="timer-wrap">
+          <div class="ring-box">
+            <svg width="204" height="204" viewBox="0 0 210 210">
+              <circle cx="105" cy="105" r="92" fill="none" stroke="#1e293b" stroke-width="12" />
+              <circle id="wuRing" cx="105" cy="105" r="92" fill="none" stroke="#38bdf8" stroke-width="12"
+                      stroke-dasharray="578" stroke-dashoffset="0" stroke-linecap="round" />
+            </svg>
+            <div class="ring-center">
+              <div class="time-display" id="wuTime">0:45</div>
+              <div class="time-sub" id="wuSub">Pre-Workout Warm-Up</div>
+            </div>
+          </div>
+
+          <div class="controls-row">
+            <button class="btn btn-blue" id="wuPlayBtn" onclick="toggleWarmup()">▶ Start</button>
+            <button class="btn btn-ghost" onclick="nextWarmupStep()">Skip →</button>
+            <button class="btn btn-ghost" onclick="resetWarmup()">↺ Reset</button>
+          </div>
+        </div>
+
+        <div class="visual-box" id="wuVisual"></div>
+        <ul class="cue-list" id="wuCues"></ul>
+        <div class="up-next">
+          <span>Up Next:</span>
+          <strong id="wuUpNext">Bent-Knee Scapular Pulls (0:45)</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKOUT TAB -->
+    <section id="tab-workout" class="panel">
+      <div class="card">
+        <div class="card-title">
+          <span id="woHeaderLabel">Cindy AMRAP · Round 1</span>
+          <span id="woTargetBadge" style="color:var(--accent);font-size:12px;">Target 5 / 7 / 15</span>
+        </div>
+
+        <div class="timer-wrap">
+          <div class="ring-box">
+            <svg width="204" height="204" viewBox="0 0 210 210">
+              <circle cx="105" cy="105" r="92" fill="none" stroke="#1e293b" stroke-width="12" />
+              <circle id="woRing" cx="105" cy="105" r="92" fill="none" stroke="#10b981" stroke-width="12"
+                      stroke-dasharray="578" stroke-dashoffset="0" stroke-linecap="round" />
+            </svg>
+            <div class="ring-center">
+              <div class="time-display" id="woTime">20:00</div>
+              <div class="time-sub" id="woRoundPace">Round 1 in progress</div>
+            </div>
+          </div>
+          <div class="controls-row">
+            <button class="btn btn-primary" id="woPlayBtn" onclick="toggleWorkout()">▶ Start</button>
+            <button class="btn btn-ghost" onclick="finishWorkoutNow()">✓ Finish</button>
+            <button class="btn btn-ghost" onclick="resetWorkout()">↺ Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="val" id="statRounds">0</div>
+          <div class="lbl">Completed Rds</div>
+        </div>
+        <div class="stat-card">
+          <div class="val" id="statTotalReps">0</div>
+          <div class="lbl">Total Reps</div>
+        </div>
+        <div class="stat-card">
+          <div class="val" id="statAvgPace">--</div>
+          <div class="lbl">Avg / Round</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="move-tabs">
+          <button class="move-tab active" id="mTab0" onclick="selectMove(0)">1. Pull-Ups</button>
+          <button class="move-tab" id="mTab1" onclick="selectMove(1)">2. Push-Ups</button>
+          <button class="move-tab" id="mTab2" onclick="selectMove(2)">3. Squats</button>
+        </div>
+
+        <div class="card-title" style="margin-bottom:4px;">
+          <span id="activeMoveTitle">Bent-Knee Chin-Ups</span>
+          <button class="pill-btn" id="btnSwitchGrip" style="display:none;" onclick="cycleGripQuick()">↻ Switch Grip</button>
+        </div>
+
+        <div class="visual-box" id="woVisual"></div>
+        <ul class="cue-list" id="woCues"></ul>
+
+        <div class="helper-bar" id="shakeoutBar" style="display:none;">
+          <span id="shakeoutText">Splitting push-ups? Take a quick 5s shakeout.</span>
+          <button class="btn btn-orange btn-sm" id="btnShakeout" onclick="startShakeout()">5s Shakeout</button>
+        </div>
+
+        <div class="rep-logger">
+          <div class="rep-logger-top">
+            <span id="repLogLabel">Actual Reps Done This Set</span>
+            <span style="color:var(--muted);font-size:12px;" id="repTargetHint">Target: 5</span>
+          </div>
+          <div class="rep-stepper-big">
+            <button onclick="adjCurrentReps(-1)">−</button>
+            <input type="number" min="0" max="100" id="currentRepInput" class="rep-input-big" value="5" onchange="setCurrentReps(this.value)" />
+            <button onclick="adjCurrentReps(1)">+</button>
+          </div>
+          <div class="quick-pills" id="quickRepPills"></div>
+        </div>
+
+        <button class="btn btn-primary btn-block" id="btnAdvanceMove" onclick="advanceMove()">
+          Done → Next Move (Space)
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Completed Rounds Log (Editable)</span>
+          <span style="font-size:11px;color:var(--muted);">Tap any number to edit</span>
+        </div>
+        <div id="liveRoundsContainer">
+          <p style="font-size:12px;color:var(--muted);margin:4px 0;">No completed rounds yet. Finish Pull → Push → Squat to log Round 1.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RELIEF TAB (NECK & BETWEEN SHOULDER BLADES) -->
+    <section id="tab-relief" class="panel">
+      <div class="safety-note">
+        <strong>Gentle Relief Rule:</strong> Move slowly and breathe through your nose. Aim for mild stretch tension—never force into sharp pain, numbness, or tingling.
+      </div>
+
+      <div class="card">
+        <div class="step-chips" id="reliefChips"></div>
+        <div class="card-title">
+          <span id="rlTitle">1. Chin Tucks (Neck Reset)</span>
+          <span id="rlBadge" style="color:var(--purple);font-size:12px;">0:45</span>
+        </div>
+
+        <div class="timer-wrap">
+          <div class="ring-box">
+            <svg width="204" height="204" viewBox="0 0 210 210">
+              <circle cx="105" cy="105" r="92" fill="none" stroke="#1e293b" stroke-width="12" />
+              <circle id="rlRing" cx="105" cy="105" r="92" fill="none" stroke="#a78bfa" stroke-width="12"
+                      stroke-dasharray="578" stroke-dashoffset="0" stroke-linecap="round" />
+            </svg>
+            <div class="ring-center">
+              <div class="time-display" id="rlTime">0:45</div>
+              <div class="time-sub" id="rlSub">Neck &amp; Shoulder-Blade Relief</div>
+            </div>
+          </div>
+
+          <div class="controls-row">
+            <button class="btn btn-purple" id="rlPlayBtn" onclick="toggleRelief()">▶ Start</button>
+            <button class="btn btn-ghost" onclick="nextReliefStep()">Next →</button>
+            <button class="btn btn-ghost" onclick="resetRelief()">↺ Reset</button>
+          </div>
+        </div>
+
+        <div class="visual-box" id="rlVisual"></div>
+        <ul class="cue-list" id="rlCues"></ul>
+        <div class="up-next">
+          <span>Up Next:</span>
+          <strong id="rlUpNext">Upper Trap Neck Tilt (1:00)</strong>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Cindy Form Fixes to Prevent Neck Strain</div>
+        <ul class="cue-list" style="margin-top:0;">
+          <li><strong>No chin-craning on pull-ups:</strong> Look straight ahead, not up at the bar. Pull your chest up rather than jutting your chin over.</li>
+          <li><strong>Keep shoulders packed down:</strong> Avoid shrugging shoulders toward your ears at the top of pull-ups or push-ups.</li>
+          <li><strong>Neutral head on push-ups:</strong> Stare at a spot on the floor ~1 foot ahead of your fingertips.</li>
+          <li><strong>Rest 48–72 hrs when sore:</strong> Swap in walking + this Relief routine until neck &amp; mid-back tightness settles.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ANALYSIS TAB -->
+    <section id="tab-analysis" class="panel">
+      <div class="card">
+        <div class="card-title">
+          <span>Session Summary &amp; Coaching Analysis</span>
+          <button class="btn btn-ghost btn-sm" onclick="addManualRound()">+ Add Round</button>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="val" id="anRounds">0</div><div class="lbl">Rounds</div></div>
+          <div class="stat-card"><div class="val" id="anPull">0</div><div class="lbl">Chin/Pull-Ups</div></div>
+          <div class="stat-card"><div class="val" id="anPush">0</div><div class="lbl">Push-Ups</div></div>
+        </div>
+        <div class="stats-grid" style="grid-template-columns: 1fr 1fr;">
+          <div class="stat-card"><div class="val" id="anSquat">0</div><div class="lbl">Air Squats</div></div>
+          <div class="stat-card"><div class="val" id="anTotal">0</div><div class="lbl">Total Reps</div></div>
+        </div>
+
+        <div style="margin-top:8px;">
+          <div style="display:flex;justify-content:space-between;font-size:12px;">
+            <span>Chin/Pull-Ups vs Target</span><strong id="pctPull">0%</strong>
+          </div>
+          <div class="bar-track"><div class="bar-fill" id="barPull" style="width:0%;background:#38bdf8;"></div></div>
+
+          <div style="display:flex;justify-content:space-between;font-size:12px;">
+            <span>Push-Ups vs Target</span><strong id="pctPush">0%</strong>
+          </div>
+          <div class="bar-track"><div class="bar-fill" id="barPush" style="width:0%;background:#f97316;"></div></div>
+
+          <div style="display:flex;justify-content:space-between;font-size:12px;">
+            <span>Air Squats vs Target</span><strong id="pctSquat">0%</strong>
+          </div>
+          <div class="bar-track"><div class="bar-fill" id="barSquat" style="width:0%;background:#10b981;"></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Round-by-Round Fatigue Chart</div>
+        <div id="fatigueChart" style="width:100%;overflow-x:auto;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">What Happened &amp; Next Session Plan</div>
+        <div id="insightsList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Edit Current Session Rounds</span>
+          <button class="btn btn-primary btn-sm" onclick="saveCurrentToHistory()">Save Session</button>
+        </div>
+        <div id="analysisRoundsTable"></div>
+        <div style="display:flex;gap:8px;margin-top:10px;">
+          <button class="btn btn-ghost btn-sm" style="flex:1;" onclick="copySummary()">📋 Copy Summary</button>
+          <button class="btn btn-ghost btn-sm" style="flex:1;" onclick="exportCSV()">⬇ Export CSV</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Saved Workout History</div>
+        <div id="historyList"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const state = {
+      config: { pull: 5, push: 7, squat: 15, mins: 20, grip: 'chinup' },
+      soundOn: true,
+      voiceOn: true,
+      // Warmup
+      wuIndex: 0, wuLeft: 45, wuRunning: false, wuTimer: null,
+      // Relief
+      rlIndex: 0, rlLeft: 45, rlRunning: false, rlTimer: null,
+      // Workout
+      woTotalSec: 1200, woLeft: 1200, woRunning: false, woTimer: null,
+      activeMove: 0,
+      draftRound: { pull: 5, push: 7, squat: 15 },
+      roundStartSec: 1200,
+      rounds: [],
+      shakeLeft: 0, shakeTimer: null,
+      wakeLock: null
+    };
+
+    const WARMUP_STEPS = [
+      {
+        title: 'Step 1 of 4: Arm & Wrist Circles',
+        dur: 45,
+        cues: ['Stand tall, arms straight out to sides.', '10 big circles forward, 10 backward.', 'Finish with 15s wrist circles & gentle torso twists.'],
+        svg: () => `<svg viewBox="0 0 320 150" width="300">
+          <circle cx="160" cy="34" r="14" fill="#38bdf8"/>
+          <line x1="160" y1="48" x2="160" y2="100" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round"/>
+          <line x1="92" y1="62" x2="228" y2="62" stroke="#10b981" stroke-width="7" stroke-linecap="round"/>
+          <line x1="160" y1="100" x2="142" y2="140" stroke="#cbd5e1" stroke-width="7" stroke-linecap="round"/>
+          <line x1="160" y1="100" x2="178" y2="140" stroke="#cbd5e1" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="88" cy="62" r="18" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="5 4"/>
+          <circle cx="232" cy="62" r="18" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="5 4"/>
+          <text x="160" y="146" text-anchor="middle" fill="#94a3b8" font-size="11">10 Forward · 10 Backward · Wrist Circles</text>
+        </svg>`
+      },
+      {
+        title: 'Step 2 of 4: Bent-Knee Scapular Pulls',
+        dur: 45,
+        cues: ['Hang from your low rod with knees bent behind you.', 'Keep elbows locked straight; pull shoulder blades down & together.', 'Hold 1 second, lower slowly. Do 8–10 reps.'],
+        svg: () => `<svg viewBox="0 0 320 150" width="300">
+          <line x1="20" y1="22" x2="300" y2="22" stroke="#64748b" stroke-width="6" stroke-linecap="round"/>
+          <g transform="translate(80,0)">
+            <line x1="-14" y1="22" x2="-10" y2="62" stroke="#94a3b8" stroke-width="5"/>
+            <line x1="14" y1="22" x2="10" y2="62" stroke="#94a3b8" stroke-width="5"/>
+            <circle cx="0" cy="52" r="11" fill="#94a3b8"/>
+            <line x1="0" y1="64" x2="0" y2="104" stroke="#cbd5e1" stroke-width="7" stroke-linecap="round"/>
+            <polyline points="0,104 4,126 -14,128" fill="none" stroke="#cbd5e1" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="0" y="144" text-anchor="middle" fill="#94a3b8" font-size="10">Relaxed Hang</text>
+          </g>
+          <text x="160" y="84" text-anchor="middle" fill="#38bdf8" font-size="18" font-weight="800">→</text>
+          <g transform="translate(240,-8)">
+            <line x1="-14" y1="30" x2="-10" y2="62" stroke="#10b981" stroke-width="5"/>
+            <line x1="14" y1="30" x2="10" y2="62" stroke="#10b981" stroke-width="5"/>
+            <circle cx="0" cy="52" r="11" fill="#10b981"/>
+            <line x1="0" y1="64" x2="0" y2="104" stroke="#f8fafc" stroke-width="7" stroke-linecap="round"/>
+            <polyline points="0,104 4,126 -14,128" fill="none" stroke="#f8fafc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="0" y="152" text-anchor="middle" fill="#6ee7b7" font-size="10">Shoulders Down</text>
+          </g>
+        </svg>`
+      },
+      {
+        title: 'Step 3 of 4: Walkouts & Slow Push-Ups',
+        dur: 45,
+        cues: ['Hinge forward, walk hands out to a straight high plank.', 'Keep neck neutral—look at the floor ahead of your hands.', 'Do 3–5 controlled push-ups, walk back up, repeat once.'],
+        svg: () => `<svg viewBox="0 0 320 150" width="300">
+          <line x1="20" y1="128" x2="300" y2="128" stroke="#334155" stroke-width="3"/>
+          <circle cx="242" cy="74" r="11" fill="#f97316"/>
+          <line x1="230" y1="82" x2="112" y2="104" stroke="#f8fafc" stroke-width="7" stroke-linecap="round"/>
+          <line x1="112" y1="104" x2="62" y2="125" stroke="#cbd5e1" stroke-width="6" stroke-linecap="round"/>
+          <line x1="224" y1="84" x2="224" y2="125" stroke="#10b981" stroke-width="6" stroke-linecap="round"/>
+          <text x="160" y="145" text-anchor="middle" fill="#94a3b8" font-size="11">High Plank · Neutral Neck · 3–5 Slow Push-Ups</text>
+        </svg>`
+      },
+      {
+        title: 'Step 4 of 4: Tempo Squats & Mini-Round',
+        dur: 45,
+        cues: ['Do 10 slow air squats, pausing 1 second at the bottom.', 'Keep heels flat and chest upright.', 'Finish with 1 easy mini-round: 2 pull · 4 push · 6 squats.'],
+        svg: () => `<svg viewBox="0 0 320 150" width="300">
+          <line x1="20" y1="128" x2="300" y2="128" stroke="#334155" stroke-width="3"/>
+          <g transform="translate(105,0)">
+            <circle cx="0" cy="34" r="11" fill="#94a3b8"/>
+            <line x1="0" y1="46" x2="0" y2="86" stroke="#cbd5e1" stroke-width="7" stroke-linecap="round"/>
+            <line x1="0" y1="86" x2="-6" y2="126" stroke="#cbd5e1" stroke-width="6" stroke-linecap="round"/>
+            <text x="0" y="145" text-anchor="middle" fill="#94a3b8" font-size="10">Stand Tall</text>
+          </g>
+          <text x="162" y="88" text-anchor="middle" fill="#10b981" font-size="18" font-weight="800">→</text>
+          <g transform="translate(222,0)">
+            <circle cx="0" cy="64" r="11" fill="#10b981"/>
+            <line x1="0" y1="76" x2="-12" y2="104" stroke="#f8fafc" stroke-width="7" stroke-linecap="round"/>
+            <line x1="0" y1="78" x2="34" y2="74" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+            <polyline points="-12,104 16,102 4,126" fill="none" stroke="#f8fafc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="4" y="145" text-anchor="middle" fill="#6ee7b7" font-size="10">Heels Flat · Chest Up</text>
+          </g>
+        </svg>`
+      },
+      {
+        title: '30-Second Breather',
+        dur: 30,
+        cues: ['Shake out your arms and take slow nasal breaths.', 'Get ready at your rod for Round 1.', 'The 20-minute Cindy timer starts automatically at 0:00!'],
+        svg: () => `<svg viewBox="0 0 320 140" width="300">
+          <circle cx="160" cy="64" r="42" fill="rgba(16,185,129,0.15)" stroke="#10b981" stroke-width="4"/>
+          <text x="160" y="70" text-anchor="middle" fill="#6ee7b7" font-size="18" font-weight="800">BREATHE</text>
+          <text x="160" y="128" text-anchor="middle" fill="#94a3b8" font-size="11">Cindy AMRAP launches automatically next</text>
+        </svg>`
+      }
+    ];
+
+    const RELIEF_STEPS = [
+      {
+        short: '1. Chin Tucks',
+        title: '1. Chin Tucks (Neck Reset)',
+        dur: 45,
+        halfwayVoice: null,
+        cues: ['Sit or stand tall with shoulders relaxed down.', 'Gently glide your chin straight back (making a slight double chin) without tilting your head up or down.', 'Hold 3 seconds, relax, and repeat 8–10 slow reps.'],
+        svg: () => `<svg viewBox="0 0 320 150" width="300">
+          <g transform="translate(92,0)">
+            <circle cx="14" cy="48" r="16" fill="#94a3b8"/>
+            <line x1="0" y1="64" x2="-4" y2="120" stroke="#cbd5e1" stroke-width="8" stroke-linecap="round"/>
+            <text x="4" y="140" text-anchor="middle" fill="#94a3b8" font-size="10">Head Forward</text>
+          </g>
+          <text x="160" y="72" text-anchor="middle" fill="#a78bfa" font-size="20" font-weight="800">→</text>
+          <g transform="translate(226,0)">
+            <circle cx="0" cy="48" r="16" fill="#a78bfa"/>
+            <line x1="0" y1="64" x2="0" y2="120" stroke="#f8fafc" stroke-width="8" stroke-linecap="round"/>
+            <line x1="28" y1="48" x2="18" y2="48" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+            <polyline points="22,43 17,48 22,53" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+            <text x="0" y="140" text-anchor="middle" fill="#ddd6fe" font-size="10">Glide Chin Back</text>
+          </g>
+        </svg>`
+      },
+      {
+        short: '2. Neck Tilt',
+        title: '2. Upper Trap & Levator Stretch (30s/side)',
+        dur: 60,
+        halfwayVoice: 'Switch sides gently. Drop your opposite shoulder down.',
+        cues: ['Drop your right shoulder down (sit on your right hand if helpful).', 'Tilt your left ear toward your left shoulder—then gently look down toward your left armpit to target the back of the neck.', 'Hold 30s, then switch sides at the halfway beep.'],
+        svg: () => `<svg viewBox="0 0 320 150" width="300">
+          <circle cx="148" cy="42" r="15" fill="#a78bfa"/>
+          <line x1="160" y1="58" x2="160" y2="122" stroke="#f8fafc" stroke-width="8" stroke-linecap="round"/>
+          <line x1="126" y1="74" x2="194" y2="74" stroke="#cbd5e1" stroke-width="7" stroke-linecap="round"/>
+          <line x1="194" y1="74" x2="198" y2="118" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+          <path d="M126 74 Q112 42 138 36" fill="none" stroke="#10b981" stroke-width="5" stroke-linecap="round"/>
+          <text x="160" y="142" text-anchor="middle" fill="#ddd6fe" font-size="11">Gentle Ear-to-Shoulder · Opposite Shoulder Down</text>
+        </svg>`
+      },
+      {
+        short: '3. Cat-Cow',
+        title: '3. Cat-Cow Upper-Back Mobilizer',
+        dur: 45,
+        halfwayVoice: null,
+        cues: ['Start on hands and knees (tabletop).', 'Exhale: push the floor away and round the area between your shoulder blades toward the ceiling.', 'Inhale: gently lower your chest and let shoulder blades glide together. Move slowly.'],
+        svg: () => `<svg viewBox="0 0 320 150" width="300">
+          <line x1="20" y1="124" x2="300" y2="124" stroke="#334155" stroke-width="3"/>
+          <path d="M100 84 Q160 44 220 84" fill="none" stroke="#a78bfa" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="234" cy="92" r="10" fill="#a78bfa"/>
+          <line x1="104" y1="86" x2="104" y2="122" stroke="#cbd5e1" stroke-width="6" stroke-linecap="round"/>
+          <line x1="216" y1="86" x2="216" y2="122" stroke="#cbd5e1" stroke-width="6" stroke-linecap="round"/>
+          <path d="M160 40 L160 22" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="3 3"/>
+          <text x="160" y="143" text-anchor="middle" fill="#ddd6fe" font-size="11">Round Between Shoulder Blades · Slow Breaths</text>
+        </svg>`
+      },
+      {
+        short: '4. Thread Needle',
+        title: '4. Thread the Needle (30s/side)',
+        dur: 60,
+        halfwayVoice: 'Switch sides. Slide your other arm under slowly.',
+        cues: ['From hands and knees, slide your right arm underneath your left arm with palm facing up.', 'Rest your right shoulder and side of head lightly on a folded towel or mat.', 'Feel a gentle release between your shoulder blades. Switch at 0:30.'],
+        svg: () => `<svg viewBox="0 0 320 150" width="300">
+          <line x1="20" y1="124" x2="300" y2="124" stroke="#334155" stroke-width="3"/>
+          <line x1="98" y1="82" x2="196" y2="108" stroke="#f8fafc" stroke-width="8" stroke-linecap="round"/>
+          <line x1="98" y1="82" x2="94" y2="122" stroke="#cbd5e1" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="206" cy="112" r="10" fill="#a78bfa"/>
+          <line x1="194" y1="110" x2="268" y2="118" stroke="#10b981" stroke-width="6" stroke-linecap="round"/>
+          <text x="160" y="143" text-anchor="middle" fill="#ddd6fe" font-size="11">Reach Arm Under · Opens Rhomboids &amp; Mid-Back</text>
+        </svg>`
+      },
+      {
+        short: '5. Wall Angels',
+        title: '5. Gentle Wall Slides (Scapular Control)',
+        dur: 45,
+        halfwayVoice: null,
+        cues: ['Stand with your back, hips, and head lightly touching a wall (feet 6 inches forward).', 'Raise arms into a W shape with elbows and wrists near the wall.', 'Slide arms slowly up into a Y and back down to W—keep shoulders away from ears.'],
+        svg: () => `<svg viewBox="0 0 320 150" width="300">
+          <circle cx="160" cy="36" r="13" fill="#a78bfa"/>
+          <line x1="160" y1="50" x2="160" y2="112" stroke="#f8fafc" stroke-width="8" stroke-linecap="round"/>
+          <polyline points="116,38 124,72 160,64 196,72 204,38" fill="none" stroke="#10b981" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="160" y="140" text-anchor="middle" fill="#ddd6fe" font-size="11">Slide W ↔ Y Slowly · Keep Neck Relaxed</text>
+        </svg>`
+      },
+      {
+        short: '6. Child Pose',
+        title: '6. Child\'s Pose with Lat Reach (30s/side)',
+        dur: 60,
+        halfwayVoice: 'Walk your hands to the other side for the final 30 seconds.',
+        cues: ['Sit back toward your heels and reach arms straight forward on the floor.', 'Walk both hands slightly right to stretch your left upper back & lat (30s).', 'Walk hands left for the final 30s, breathing deeply into your upper back.'],
+        svg: () => `<svg viewBox="0 0 320 150" width="300">
+          <line x1="20" y1="124" x2="300" y2="124" stroke="#334155" stroke-width="3"/>
+          <path d="M84 116 Q114 78 176 102" fill="none" stroke="#f8fafc" stroke-width="9" stroke-linecap="round"/>
+          <circle cx="188" cy="108" r="10" fill="#a78bfa"/>
+          <line x1="178" y1="104" x2="262" y2="118" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+          <text x="160" y="143" text-anchor="middle" fill="#ddd6fe" font-size="11">Sink Chest Gently · Breathe Into Upper Back</text>
+        </svg>`
+      }
+    ];
+
+    // ===== AUDIO & VOICE =====
+    let audioCtx = null;
+    function getCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+    function beep(freq = 880, dur = 0.14, type = 'sine', vol = 0.25) {
+      if (!state.soundOn) return;
+      try {
+        const ctx = getCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        gain.gain.setValueAtTime(vol, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + dur);
+      } catch (e) {}
+    }
+    function chimeSuccess() {
+      beep(660, 0.12, 'triangle', 0.22);
+      setTimeout(() => beep(990, 0.22, 'triangle', 0.24), 120);
+    }
+    function speak(text) {
+      if (!state.voiceOn || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.rate = 1.02;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+    function testAudio() {
+      getCtx();
+      chimeSuccess();
+      speak('Sound and voice coach ready.');
+    }
+    function toggleSound() {
+      state.soundOn = !state.soundOn;
+      const b = document.getElementById('btnSoundToggle');
+      b.classList.toggle('active', state.soundOn);
+      b.textContent = state.soundOn ? '🔊 Sound' : '🔇 Muted';
+      if (state.soundOn) beep(880, 0.1);
+    }
+    function toggleVoice() {
+      state.voiceOn = !state.voiceOn;
+      const b = document.getElementById('btnVoiceToggle');
+      b.classList.toggle('active', state.voiceOn);
+      b.textContent = state.voiceOn ? '🗣️ Voice' : '🤫 Quiet';
+      if (state.voiceOn) speak('Voice coach on');
+    }
+
+    async function requestWakeLock() {
+      try { if ('wakeLock' in navigator && !state.wakeLock) state.wakeLock = await navigator.wakeLock.request('screen'); } catch (e) {}
+    }
+    function releaseWakeLock() {
+      try { if (state.wakeLock) { state.wakeLock.release(); state.wakeLock = null; } } catch (e) {}
+    }
+
+    // ===== NAVIGATION & SETUP =====
+    function switchTab(name) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+      document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + name));
+      if (name === 'analysis') renderAnalysis();
+      if (name === 'workout') renderWorkoutUI();
+      if (name === 'warmup') renderWarmupUI();
+      if (name === 'relief') renderReliefUI();
+    }
+
+    function applyPreset(kind) {
+      document.getElementById('presetBaseline').classList.toggle('active', kind === 'baseline');
+      document.getElementById('presetStandard').classList.toggle('active', kind === 'standard');
+      if (kind === 'baseline') { state.config.pull = 5; state.config.push = 7; state.config.squat = 15; state.config.mins = 20; }
+      else { state.config.pull = 5; state.config.push = 10; state.config.squat = 15; state.config.mins = 20; }
+      syncConfigUI();
+    }
+    function adjTarget(key, delta) {
+      const limits = { pull: [1, 30], push: [1, 50], squat: [1, 60], mins: [5, 45] };
+      const [mn, mx] = limits[key];
+      state.config[key] = Math.min(mx, Math.max(mn, state.config[key] + delta));
+      syncConfigUI();
+    }
+    function setGrip(g) {
+      state.config.grip = g;
+      document.querySelectorAll('.grip-opt').forEach(el => el.classList.toggle('active', el.dataset.grip === g));
+      renderWorkoutUI();
+    }
+    function syncConfigUI() {
+      document.getElementById('cfgPull').textContent = state.config.pull;
+      document.getElementById('cfgPush').textContent = state.config.push;
+      document.getElementById('cfgSquat').textContent = state.config.squat;
+      document.getElementById('cfgMins').textContent = state.config.mins;
+      if (!state.woRunning && state.rounds.length === 0) {
+        state.woTotalSec = state.config.mins * 60;
+        state.woLeft = state.woTotalSec;
+        state.roundStartSec = state.woTotalSec;
+        state.draftRound = { pull: state.config.pull, push: state.config.push, squat: state.config.squat };
+      }
+      renderWorkoutUI();
+    }
+    function fmtTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${m}:${r < 10 ? '0' : ''}${r}`;
+    }
+
+    // ===== WARM-UP =====
+    function startGuidedWarmup() { getCtx(); switchTab('warmup'); if (!state.wuRunning) toggleWarmup(); }
+    function renderWarmupUI() {
+      const step = WARMUP_STEPS[state.wuIndex];
+      document.getElementById('wuTitle').textContent = step.title;
+      document.getElementById('wuStepBadge').textContent = fmtTime(step.dur);
+      document.getElementById('wuTime').textContent = fmtTime(state.wuLeft);
+      document.getElementById('wuSub').textContent = state.wuIndex === 4 ? 'Get Ready for Cindy!' : 'Pre-Workout Warm-Up';
+      document.getElementById('wuVisual').innerHTML = step.svg();
+      document.getElementById('wuCues').innerHTML = step.cues.map(c => `<li>${c}</li>`).join('');
+      const next = WARMUP_STEPS[state.wuIndex + 1];
+      document.getElementById('wuUpNext').textContent = next ? `${next.title.replace(/^Step \d of \d: /, '')} (${fmtTime(next.dur)})` : `20-Min Cindy AMRAP (${state.config.pull}/${state.config.push}/${state.config.squat})`;
+      document.getElementById('wuRing').style.strokeDashoffset = 578 * (1 - state.wuLeft / step.dur);
+      document.getElementById('wuPlayBtn').textContent = state.wuRunning ? '⏸ Pause' : '▶ Start';
+    }
+    function toggleWarmup() {
+      getCtx();
+      if (state.wuRunning) { clearInterval(state.wuTimer); state.wuRunning = false; releaseWakeLock(); }
+      else {
+        state.wuRunning = true; requestWakeLock();
+        speak(WARMUP_STEPS[state.wuIndex].title.replace(/^Step \d of \d: /, ''));
+        state.wuTimer = setInterval(() => {
+          state.wuLeft--;
+          if (state.wuLeft <= 3 && state.wuLeft > 0) beep(760, 0.1);
+          if (state.wuLeft <= 0) {
+            chimeSuccess();
+            if (state.wuIndex < WARMUP_STEPS.length - 1) {
+              state.wuIndex++; state.wuLeft = WARMUP_STEPS[state.wuIndex].dur;
+              speak(WARMUP_STEPS[state.wuIndex].title.replace(/^Step \d of \d: /, ''));
+            } else {
+              clearInterval(state.wuTimer); state.wuRunning = false;
+              switchTab('workout'); if (!state.woRunning) toggleWorkout(); return;
+            }
+          }
+          renderWarmupUI();
+        }, 1000);
+      }
+      renderWarmupUI();
+    }
+    function nextWarmupStep() {
+      if (state.wuIndex < WARMUP_STEPS.length - 1) {
+        state.wuIndex++; state.wuLeft = WARMUP_STEPS[state.wuIndex].dur;
+        if (state.wuRunning) speak(WARMUP_STEPS[state.wuIndex].title.replace(/^Step \d of \d: /, ''));
+        renderWarmupUI();
+      } else { clearInterval(state.wuTimer); state.wuRunning = false; switchTab('workout'); }
+    }
+    function resetWarmup() {
+      clearInterval(state.wuTimer); state.wuRunning = false; state.wuIndex = 0; state.wuLeft = WARMUP_STEPS[0].dur;
+      releaseWakeLock(); renderWarmupUI();
+    }
+
+    // ===== RELIEF (NECK & SHOULDER BLADES) =====
+    function selectReliefStep(idx) {
+      state.rlIndex = idx;
+      state.rlLeft = RELIEF_STEPS[idx].dur;
+      if (state.rlRunning) speak(RELIEF_STEPS[idx].title);
+      renderReliefUI();
+    }
+    function renderReliefUI() {
+      const step = RELIEF_STEPS[state.rlIndex];
+      document.getElementById('reliefChips').innerHTML = RELIEF_STEPS.map((s, i) =>
+        `<button class="s-chip ${i === state.rlIndex ? 'active' : ''}" onclick="selectReliefStep(${i})">${s.short}</button>`
+      ).join('');
+      document.getElementById('rlTitle').textContent = step.title;
+      document.getElementById('rlBadge').textContent = fmtTime(step.dur);
+      document.getElementById('rlTime').textContent = fmtTime(state.rlLeft);
+      document.getElementById('rlSub').textContent = `Step ${state.rlIndex + 1} of ${RELIEF_STEPS.length} · Gentle Mobility`;
+      document.getElementById('rlVisual').innerHTML = step.svg();
+      document.getElementById('rlCues').innerHTML = step.cues.map(c => `<li>${c}</li>`).join('');
+      const next = RELIEF_STEPS[state.rlIndex + 1];
+      document.getElementById('rlUpNext').textContent = next ? `${next.title} (${fmtTime(next.dur)})` : 'Routine Complete — Relax & Hydrate';
+      document.getElementById('rlRing').style.strokeDashoffset = 578 * (1 - state.rlLeft / step.dur);
+      document.getElementById('rlPlayBtn').textContent = state.rlRunning ? '⏸ Pause' : '▶ Start';
+    }
+    function toggleRelief() {
+      getCtx();
+      if (state.rlRunning) { clearInterval(state.rlTimer); state.rlRunning = false; releaseWakeLock(); }
+      else {
+        state.rlRunning = true; requestWakeLock();
+        speak(RELIEF_STEPS[state.rlIndex].title);
+        state.rlTimer = setInterval(() => {
+          state.rlLeft--;
+          const cur = RELIEF_STEPS[state.rlIndex];
+          if (cur.halfwayVoice && state.rlLeft === Math.floor(cur.dur / 2)) {
+            beep(660, 0.14, 'triangle');
+            speak(cur.halfwayVoice);
+          }
+          if (state.rlLeft <= 3 && state.rlLeft > 0) beep(700, 0.09);
+          if (state.rlLeft <= 0) {
+            chimeSuccess();
+            if (state.rlIndex < RELIEF_STEPS.length - 1) {
+              state.rlIndex++; state.rlLeft = RELIEF_STEPS[state.rlIndex].dur;
+              speak(RELIEF_STEPS[state.rlIndex].title);
+            } else {
+              clearInterval(state.rlTimer); state.rlRunning = false; releaseWakeLock();
+              speak('Neck and upper back relief routine complete.');
+            }
+          }
+          renderReliefUI();
+        }, 1000);
+      }
+      renderReliefUI();
+    }
+    function nextReliefStep() {
+      if (state.rlIndex < RELIEF_STEPS.length - 1) {
+        selectReliefStep(state.rlIndex + 1);
+      } else {
+        resetRelief();
+      }
+    }
+    function resetRelief() {
+      clearInterval(state.rlTimer); state.rlRunning = false; state.rlIndex = 0; state.rlLeft = RELIEF_STEPS[0].dur;
+      releaseWakeLock(); renderReliefUI();
+    }
+
+    // ===== WORKOUT LOGIC =====
+    function getCurrentRoundGrip() {
+      const rNum = state.rounds.length + 1;
+      if (state.config.grip === 'alternate') return rNum % 2 === 1 ? 'chinup' : 'pullup';
+      return state.config.grip;
+    }
+    function cycleGripQuick() {
+      const order = ['chinup', 'pullup', 'alternate'];
+      setGrip(order[(order.indexOf(state.config.grip) + 1) % order.length]);
+      beep(640, 0.08);
+    }
+    function getMoveMeta(idx) {
+      const grip = getCurrentRoundGrip();
+      const isChin = grip === 'chinup';
+      if (idx === 0) {
+        return {
+          key: 'pull', target: state.config.pull,
+          title: isChin ? 'Bent-Knee Chin-Ups (Palms Facing You)' : 'Bent-Knee Pull-Ups (Palms Facing Away)',
+          cues: isChin
+            ? ['Palms & fingers facing you, shoulder-width grip.', 'Look straight ahead—do NOT crane your neck toward the bar.', 'Keep shoulders packed down; bend knees to clear the floor.']
+            : ['Palms facing away, slightly wider than shoulders.', 'Look straight ahead and pull chest toward bar—avoid neck strain.', 'Keep shoulders away from ears; log exact reps done.'],
+          svg: `<svg viewBox="0 0 340 150" width="320">
+            <rect x="6" y="6" width="166" height="138" rx="10" fill="#111c33" stroke="#243454"/>
+            <line x1="20" y1="24" x2="158" y2="24" stroke="#64748b" stroke-width="5" stroke-linecap="round"/>
+            <line x1="74" y1="24" x2="78" y2="54" stroke="#10b981" stroke-width="5"/>
+            <line x1="104" y1="24" x2="100" y2="54" stroke="#10b981" stroke-width="5"/>
+            <circle cx="89" cy="44" r="10" fill="#10b981"/>
+            <line x1="89" y1="55" x2="89" y2="96" stroke="#f8fafc" stroke-width="7" stroke-linecap="round"/>
+            <polyline points="89,96 93,118 75,120" fill="none" stroke="#f8fafc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="89" y="138" text-anchor="middle" fill="#94a3b8" font-size="10">Low Rod · Neutral Neck</text>
+            <rect x="180" y="6" width="154" height="138" rx="10" fill="#111c33" stroke="${isChin ? '#38bdf8' : '#f97316'}"/>
+            <text x="257" y="24" text-anchor="middle" fill="${isChin ? '#7dd3fc' : '#fdba74'}" font-size="10" font-weight="800">${isChin ? 'CHIN-UP GRIP' : 'PULL-UP GRIP'}</text>
+            <line x1="196" y1="68" x2="318" y2="68" stroke="#94a3b8" stroke-width="8" stroke-linecap="round"/>
+            <rect x="214" y="54" width="24" height="28" rx="7" fill="${isChin ? '#38bdf8' : '#f97316'}"/>
+            <rect x="276" y="54" width="24" height="28" rx="7" fill="${isChin ? '#38bdf8' : '#f97316'}"/>
+            <text x="257" y="106" text-anchor="middle" fill="#f8fafc" font-size="10" font-weight="700">${isChin ? 'Palms Face YOU' : 'Palms Face AWAY'}</text>
+            <text x="257" y="124" text-anchor="middle" fill="#94a3b8" font-size="9">${isChin ? 'More bicep help · smoother' : 'More upper back & grip'}</text>
+          </svg>`
+        };
+      }
+      if (idx === 1) {
+        return {
+          key: 'push', target: state.config.push,
+          title: 'Push-Ups (Split Sets Early if Needed)',
+          cues: ['Hands under shoulders, body in a straight line.', 'Keep neck neutral—look at the floor ~1 ft ahead of hands.', 'If arms tighten up, tap 5s Shakeout and finish the set.'],
+          svg: `<svg viewBox="0 0 320 140" width="300">
+            <line x1="20" y1="118" x2="300" y2="118" stroke="#334155" stroke-width="3"/>
+            <circle cx="242" cy="70" r="11" fill="#f97316"/>
+            <line x1="230" y1="78" x2="112" y2="98" stroke="#f8fafc" stroke-width="7" stroke-linecap="round"/>
+            <line x1="112" y1="98" x2="62" y2="115" stroke="#cbd5e1" stroke-width="6" stroke-linecap="round"/>
+            <polyline points="222,80 212,98 224,115" fill="none" stroke="#10b981" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="160" y="134" text-anchor="middle" fill="#94a3b8" font-size="10">Neutral Neck · Elbows 45° · Log Exact Reps</text>
+          </svg>`
+        };
+      }
+      return {
+        key: 'squat', target: state.config.squat,
+        title: 'Air Squats (Steady Rhythm)',
+        cues: ['Feet shoulder-width, toes slightly out.', 'Keep heels flat and chest proud; hips below parallel.', 'Stand tall at the top—great active recovery for your arms!'],
+        svg: `<svg viewBox="0 0 320 140" width="300">
+          <line x1="20" y1="118" x2="300" y2="118" stroke="#334155" stroke-width="3"/>
+          <circle cx="155" cy="54" r="11" fill="#10b981"/>
+          <line x1="155" y1="66" x2="142" y2="94" stroke="#f8fafc" stroke-width="7" stroke-linecap="round"/>
+          <line x1="154" y1="68" x2="192" y2="64" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+          <polyline points="142,94 172,92 160,116" fill="none" stroke="#f8fafc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="160" y="134" text-anchor="middle" fill="#94a3b8" font-size="10">Heels Flat · Hips Below Knees · Full Stand</text>
+        </svg>`
+      };
+    }
+
+    function renderWorkoutUI() {
+      const rNum = state.rounds.length + 1;
+      document.getElementById('woHeaderLabel').textContent = `Cindy AMRAP · Round ${rNum}`;
+      document.getElementById('woTargetBadge').textContent = `Target ${state.config.pull} / ${state.config.push} / ${state.config.squat}`;
+      document.getElementById('woTime').textContent = fmtTime(state.woLeft);
+      document.getElementById('woRoundPace').textContent = state.woRunning ? `Round ${rNum} in progress` : (state.woLeft < state.woTotalSec ? 'Paused' : 'Ready to start');
+      document.getElementById('woPlayBtn').textContent = state.woRunning ? '⏸ Pause' : '▶ Start';
+      document.getElementById('woRing').style.strokeDashoffset = 578 * (1 - (state.woTotalSec > 0 ? state.woLeft / state.woTotalSec : 0));
+
+      const totals = getTotals();
+      document.getElementById('statRounds').textContent = state.rounds.length;
+      document.getElementById('statTotalReps').textContent = totals.all;
+      const elapsed = state.woTotalSec - state.woLeft;
+      document.getElementById('statAvgPace').textContent = state.rounds.length > 0 && elapsed > 0 ? fmtTime(Math.round(elapsed / state.rounds.length)) : '--';
+
+      for (let i = 0; i < 3; i++) {
+        const t = document.getElementById('mTab' + i);
+        t.classList.toggle('active', state.activeMove === i);
+        t.classList.toggle('done', i < state.activeMove);
+      }
+
+      const meta = getMoveMeta(state.activeMove);
+      document.getElementById('activeMoveTitle').textContent = meta.title;
+      document.getElementById('btnSwitchGrip').style.display = state.activeMove === 0 ? 'inline-flex' : 'none';
+      document.getElementById('shakeoutBar').style.display = state.activeMove === 1 ? 'flex' : 'none';
+      document.getElementById('woVisual').innerHTML = meta.svg;
+      document.getElementById('woCues').innerHTML = meta.cues.map(c => `<li>${c}</li>`).join('');
+      document.getElementById('repTargetHint').textContent = `Target: ${meta.target}`;
+
+      const val = state.draftRound[meta.key];
+      document.getElementById('currentRepInput').value = val;
+
+      const maxPill = Math.max(meta.target, val);
+      let pillNums = [];
+      if (maxPill <= 10) { for (let n = 0; n <= maxPill; n++) pillNums.push(n); }
+      else { pillNums = [0, 5, 8, 10, 12, meta.target].filter((v, i, a) => a.indexOf(v) === i).sort((a, b) => a - b); }
+      document.getElementById('quickRepPills').innerHTML = pillNums.map(n =>
+        `<button class="q-pill ${n === val ? 'active' : ''}" onclick="setCurrentReps(${n})">${n}</button>`
+      ).join('');
+
+      document.getElementById('btnAdvanceMove').textContent = state.activeMove < 2
+        ? `Log ${val} & Next Move →`
+        : `Log ${val} & Complete Round ${rNum} ✓`;
+
+      renderRoundsTable('liveRoundsContainer');
+    }
+
+    function selectMove(i) { state.activeMove = i; renderWorkoutUI(); }
+    function adjCurrentReps(delta) {
+      const key = getMoveMeta(state.activeMove).key;
+      state.draftRound[key] = Math.max(0, Math.min(100, state.draftRound[key] + delta));
+      renderWorkoutUI();
+    }
+    function setCurrentReps(v) {
+      const key = getMoveMeta(state.activeMove).key;
+      const n = parseInt(v, 10);
+      state.draftRound[key] = isNaN(n) ? 0 : Math.max(0, Math.min(100, n));
+      renderWorkoutUI();
+    }
+    function advanceMove() {
+      getCtx();
+      if (state.activeMove < 2) {
+        state.activeMove++; beep(780, 0.09);
+        const nextMeta = getMoveMeta(state.activeMove);
+        speak(nextMeta.key === 'push' ? `${nextMeta.target} push ups` : `${nextMeta.target} air squats`);
+      } else {
+        const dur = Math.max(1, state.roundStartSec - state.woLeft);
+        state.rounds.push({ pull: state.draftRound.pull, push: state.draftRound.push, squat: state.draftRound.squat, grip: getCurrentRoundGrip(), sec: dur });
+        state.roundStartSec = state.woLeft; state.activeMove = 0;
+        state.draftRound = { pull: state.config.pull, push: state.config.push, squat: state.config.squat };
+        chimeSuccess(); speak(`Round ${state.rounds.length} complete!`);
+      }
+      renderWorkoutUI();
+    }
+    function toggleWorkout() {
+      getCtx();
+      if (state.woRunning) { clearInterval(state.woTimer); state.woRunning = false; releaseWakeLock(); }
+      else {
+        if (state.woLeft <= 0) resetWorkout();
+        state.woRunning = true; requestWakeLock();
+        speak('Cindy workout started. Pace yourself.');
+        state.woTimer = setInterval(() => {
+          state.woLeft--;
+          if (state.woLeft === 600) speak('Halfway there! Ten minutes left.');
+          if (state.woLeft === 60) speak('One minute left! Finish strong.');
+          if (state.woLeft <= 3 && state.woLeft > 0) beep(880, 0.12);
+          if (state.woLeft <= 0) {
+            clearInterval(state.woTimer); state.woRunning = false; releaseWakeLock();
+            chimeSuccess(); speak('Time is up! Great job finishing Cindy.');
+            saveCurrentToHistory(true); switchTab('analysis'); return;
+          }
+          renderWorkoutUI();
+        }, 1000);
+      }
+      renderWorkoutUI();
+    }
+    function finishWorkoutNow() { clearInterval(state.woTimer); state.woRunning = false; releaseWakeLock(); chimeSuccess(); switchTab('analysis'); }
+    function resetWorkout() {
+      clearInterval(state.woTimer); state.woRunning = false;
+      state.woTotalSec = state.config.mins * 60; state.woLeft = state.woTotalSec; state.roundStartSec = state.woTotalSec;
+      state.activeMove = 0; state.rounds = [];
+      state.draftRound = { pull: state.config.pull, push: state.config.push, squat: state.config.squat };
+      releaseWakeLock(); renderWorkoutUI();
+    }
+    function startShakeout() {
+      getCtx(); clearInterval(state.shakeTimer); state.shakeLeft = 5; beep(660, 0.08);
+      const txt = document.getElementById('shakeoutText'); const btn = document.getElementById('btnShakeout');
+      txt.textContent = `Shake arms out: ${state.shakeLeft}s...`; btn.textContent = 'Running...';
+      state.shakeTimer = setInterval(() => {
+        state.shakeLeft--;
+        if (state.shakeLeft > 0) { txt.textContent = `Shake arms out: ${state.shakeLeft}s...`; if (state.shakeLeft <= 2) beep(720, 0.07); }
+        else { clearInterval(state.shakeTimer); chimeSuccess(); speak('Back to push ups!'); txt.textContent = 'Go! Finish your remaining push-ups.'; btn.textContent = '5s Shakeout'; }
+      }, 1000);
+    }
+
+    // ===== ANALYSIS & HISTORY =====
+    function getTotals() {
+      let pull = 0, push = 0, squat = 0;
+      state.rounds.forEach(r => { pull += r.pull; push += r.push; squat += r.squat; });
+      return { pull, push, squat, all: pull + push + squat };
+    }
+    function editRoundVal(idx, field, val) {
+      const n = parseInt(val, 10);
+      state.rounds[idx][field] = isNaN(n) ? 0 : Math.max(0, Math.min(100, n));
+      renderWorkoutUI();
+      if (document.getElementById('tab-analysis').classList.contains('active')) renderAnalysis();
+    }
+    function deleteRound(idx) {
+      state.rounds.splice(idx, 1); renderWorkoutUI();
+      if (document.getElementById('tab-analysis').classList.contains('active')) renderAnalysis();
+    }
+    function addManualRound() {
+      state.rounds.push({ pull: state.config.pull, push: state.config.push, squat: state.config.squat, grip: getCurrentRoundGrip(), sec: 120 });
+      renderAnalysis();
+    }
+    function renderRoundsTable(containerId) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      if (state.rounds.length === 0) {
+        el.innerHTML = '<p style="font-size:12px;color:var(--muted);margin:4px 0;">No rounds logged yet. Complete a round in Workout or tap <strong>+ Add Round</strong>.</p>';
+        return;
+      }
+      let html = `<table><thead><tr><th>Rd</th><th>Pull</th><th>Push</th><th>Squat</th><th>Grip</th><th></th></tr></thead><tbody>`;
+      state.rounds.forEach((r, i) => {
+        html += `<tr>
+          <td><strong>#${i + 1}</strong></td>
+          <td><input class="tbl-input" type="number" min="0" value="${r.pull}" onchange="editRoundVal(${i},'pull',this.value)"></td>
+          <td><input class="tbl-input" type="number" min="0" value="${r.push}" onchange="editRoundVal(${i},'push',this.value)"></td>
+          <td><input class="tbl-input" type="number" min="0" value="${r.squat}" onchange="editRoundVal(${i},'squat',this.value)"></td>
+          <td style="color:var(--muted);font-size:11px;">${r.grip === 'chinup' ? 'Chin' : 'Pull'}</td>
+          <td><button class="btn btn-danger btn-sm" style="padding:4px 8px;" onclick="deleteRound(${i})">✕</button></td>
+        </tr>`;
+      });
+      html += '</tbody></table>';
+      el.innerHTML = html;
+    }
+    function renderAnalysis() {
+      const t = getTotals(); const n = state.rounds.length;
+      document.getElementById('anRounds').textContent = n;
+      document.getElementById('anPull').textContent = t.pull;
+      document.getElementById('anPush').textContent = t.push;
+      document.getElementById('anSquat').textContent = t.squat;
+      document.getElementById('anTotal').textContent = t.all;
+      const pPull = n > 0 ? Math.min(100, Math.round((t.pull / (n * state.config.pull)) * 100)) : 0;
+      const pPush = n > 0 ? Math.min(100, Math.round((t.push / (n * state.config.push)) * 100)) : 0;
+      const pSquat = n > 0 ? Math.min(100, Math.round((t.squat / (n * state.config.squat)) * 100)) : 0;
+      document.getElementById('pctPull').textContent = pPull + '%';
+      document.getElementById('pctPush').textContent = pPush + '%';
+      document.getElementById('pctSquat').textContent = pSquat + '%';
+      document.getElementById('barPull').style.width = pPull + '%';
+      document.getElementById('barPush').style.width = pPush + '%';
+      document.getElementById('barSquat').style.width = pSquat + '%';
+      renderFatigueChart(); renderInsights(pPull, pPush, pSquat); renderRoundsTable('analysisRoundsTable'); renderHistory();
+    }
+    function renderFatigueChart() {
+      const box = document.getElementById('fatigueChart'); const n = state.rounds.length;
+      if (n === 0) { box.innerHTML = '<p style="font-size:12px;color:var(--muted);margin:4px 0;">Log at least 1 round to see your round-by-round fatigue chart.</p>'; return; }
+      const w = Math.max(300, n * 62 + 50); const h = 170;
+      const maxVal = Math.max(state.config.squat, ...state.rounds.flatMap(r => [r.pull, r.push, r.squat]), 5);
+      let bars = '';
+      state.rounds.forEach((r, i) => {
+        const x = 36 + i * 62;
+        const h1 = (r.pull / maxVal) * 110; const h2 = (r.push / maxVal) * 110; const h3 = (r.squat / maxVal) * 110;
+        bars += `
+          <rect x="${x}" y="${130 - h1}" width="13" height="${h1}" rx="3" fill="#38bdf8"/>
+          <rect x="${x + 15}" y="${130 - h2}" width="13" height="${h2}" rx="3" fill="#f97316"/>
+          <rect x="${x + 30}" y="${130 - h3}" width="13" height="${h3}" rx="3" fill="#10b981"/>
+          <text x="${x + 21}" y="148" text-anchor="middle" fill="#94a3b8" font-size="11">R${i + 1}</text>
+        `;
+      });
+      box.innerHTML = `<svg viewBox="0 0 ${w} ${h}" width="100%" style="min-width:280px;max-height:190px;">
+        <line x1="28" y1="130" x2="${w - 10}" y2="130" stroke="#334155" stroke-width="1.5"/>
+        ${bars}
+        <circle cx="38" cy="12" r="4" fill="#38bdf8"/><text x="46" y="16" fill="#cbd5e1" font-size="10">Pull</text>
+        <circle cx="88" cy="12" r="4" fill="#f97316"/><text x="96" y="16" fill="#cbd5e1" font-size="10">Push</text>
+        <circle cx="144" cy="12" r="4" fill="#10b981"/><text x="152" y="16" fill="#cbd5e1" font-size="10">Squat</text>
+      </svg>`;
+    }
+    function renderInsights(pPull, pPush, pSquat) {
+      const el = document.getElementById('insightsList'); const n = state.rounds.length;
+      if (n === 0) { el.innerHTML = '<div class="insight-item info">Complete a workout or add your rounds above to get automatic fatigue analysis and next-session targets.</div>'; return; }
+      const items = [];
+      if (pPush <= pPull && pPush < 95) {
+        items.push(`<div class="insight-item warn"><strong>Push-Up Fatigue First (${pPush}% of target):</strong> Split push-ups early (e.g., 4+3 with a 5s shakeout) before hitting failure.</div>`);
+      } else if (pPull < 95) {
+        items.push(`<div class="insight-item warn"><strong>Pull-Up / Grip Fatigue First (${pPull}% of target):</strong> Stick with Chin-Up grip (palms facing you) or split into 3+2 reps.</div>`);
+      } else {
+        items.push(`<div class="insight-item"><strong>Clean Rep Execution:</strong> You hit nearly all target reps! Ready to nudge push-ups up by +1 next week.</div>`);
+      }
+      items.push(`<div class="insight-item info"><strong>Recovery &amp; Relief:</strong> Take 48 hours between Cindy sessions and run the <strong>Relief</strong> tab if your neck or upper back feels tight.</div>`);
+      el.innerHTML = items.join('');
+    }
+
+    const HIST_KEY = 'cindy_pwa_history_v1';
+    function loadHistory() { try { return JSON.parse(localStorage.getItem(HIST_KEY) || '[]'); } catch { return []; } }
+    function saveCurrentToHistory(silent = false) {
+      if (state.rounds.length === 0) { if (!silent) alert('Log at least 1 round before saving.'); return; }
+      const hist = loadHistory(); const t = getTotals();
+      hist.unshift({
+        id: Date.now(), date: new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }),
+        target: `${state.config.pull}/${state.config.push}/${state.config.squat}`, grip: state.config.grip,
+        rounds: state.rounds.length, pull: t.pull, push: t.push, squat: t.squat, all: t.all
+      });
+      localStorage.setItem(HIST_KEY, JSON.stringify(hist.slice(0, 50)));
+      renderHistory(); if (!silent) alert('Session saved to device history!');
+    }
+    function deleteHistory(id) { localStorage.setItem(HIST_KEY, JSON.stringify(loadHistory().filter(x => x.id !== id))); renderHistory(); }
+    function renderHistory() {
+      const el = document.getElementById('historyList'); const hist = loadHistory();
+      if (hist.length === 0) { el.innerHTML = '<p style="font-size:12px;color:var(--muted);margin:4px 0;">No saved sessions yet.</p>'; return; }
+      el.innerHTML = hist.map(h => `<div class="history-item"><div><strong>${h.date} · ${h.rounds} Rds (${h.all} reps)</strong><div style="color:var(--muted);">Pull: ${h.pull} · Push: ${h.push} · Squat: ${h.squat} (${h.target})</div></div><button class="btn btn-danger btn-sm" onclick="deleteHistory(${h.id})">✕</button></div>`).join('');
+    }
+    function copySummary() {
+      const t = getTotals();
+      const txt = `Cindy (${state.config.mins} min, ${state.config.pull}/${state.config.push}/${state.config.squat}, ${state.config.grip}): ${state.rounds.length} Rounds — Total: ${t.pull} chin/pull-ups, ${t.push} push-ups, ${t.squat} air squats (${t.all} total reps).`;
+      navigator.clipboard?.writeText(txt).then(() => alert('Summary copied!'), () => prompt('Copy summary:', txt));
+    }
+    function exportCSV() {
+      const hist = loadHistory();
+      const rows = [['Date', 'Target', 'Grip', 'Rounds', 'PullUps', 'PushUps', 'Squats', 'TotalReps']];
+      hist.forEach(h => rows.push([h.date, h.target, h.grip, h.rounds, h.pull, h.push, h.squat, h.all]));
+      const blob = new Blob([rows.map(r => r.join(',')).join('\n')], { type: 'text/csv' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'cindy_workout_history.csv'; a.click();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.code === 'Space' && document.getElementById('tab-workout').classList.contains('active')) {
+        if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+        e.preventDefault(); advanceMove();
+      }
+    });
+
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault(); deferredPrompt = e; document.getElementById('installBanner').classList.add('show');
+    });
+    document.getElementById('btnInstallApp').addEventListener('click', async () => {
+      if (!deferredPrompt) return; deferredPrompt.prompt(); await deferredPrompt.userChoice;
+      deferredPrompt = null; document.getElementById('installBanner').classList.remove('show');
+    });
+    window.addEventListener('appinstalled', () => {
+      document.getElementById('installBanner').classList.remove('show');
+      document.getElementById('offlineStatus').innerHTML = '<span class="status-dot"></span> Installed App';
+    });
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js', { scope: './' })
+          .then(() => { document.getElementById('offlineStatus').innerHTML = '<span class="status-dot"></span> Offline PWA Active'; })
+          .catch(() => {});
+      });
+    }
+
+    syncConfigUI();
+    renderWarmupUI();
+    renderReliefUI();
+    renderHistory();
+  </script>
+</body>
+</html>
