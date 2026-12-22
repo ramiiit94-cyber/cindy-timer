@@ -1,7 +1,7 @@
 {
-  "name": "Cindy Timer v16 \u2014 Gemini Nutrition & Morning AI Planner",
+  "name": "Cindy Timer v17 \u2014 Human 3D Athlete & Coach",
   "short_name": "Cindy Timer",
-  "description": "4-Tab Hybrid Fitness & Nutrition PWA: Gemini Multi-Item Indian Meal Logger + Yesterday-Food-Driven Morning Routine Designer + 3D Workout Studio + Complete Body Recovery Analysis.",
+  "description": "Human-Like 3D Athlete & Biomechanical Coach PWA: Anatomically sculpted 3D human athlete with natural skin/apparel/facial orientation, active muscle highlights, 360-degree orbit, Slow-Mo 0.5x, live joint-angle & cricket swing path HUD, Gemini Multi-Item Nutrition Parser, and Yesterday-Food Morning Routine Planner.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

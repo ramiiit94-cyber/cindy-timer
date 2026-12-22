@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Cindy Timer v16</title>
+  <title>Cindy Timer v17 — Human 3D Athlete</title>
   <meta name="description" content="4-Tab Hybrid Design: Editorial Daylight Pro for Daily Activities & 3D Workouts + Stealth Obsidian & Amber for Nutrition, AI Coach Chat, and Complete Body & Muscle Recovery Analysis." />
   <meta name="theme-color" id="metaTheme" content="#f6f7f5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -348,6 +348,29 @@
       background: rgba(245, 158, 11, 0.2); color: var(--accent-text); margin-right: 4px;
     }
 
+    
+    /* ===== v17 HUMAN-LIKE 3D ATHLETE VIEWPORT & BIOMECHANICS HUD ===== */
+    .studio-frame {
+      height: 256px;
+      background: radial-gradient(circle at 50% 28%, #ffffff 0%, #e7eae4 78%, #dfe3dc 100%);
+    }
+    [data-mode="obsidian"] .studio-frame {
+      background: radial-gradient(circle at 50% 28%, #1e232d 0%, #111318 82%, #0b0c0f 100%);
+    }
+    .stage-box {
+      min-height: 264px;
+      background: radial-gradient(circle at 50% 26%, #ffffff 0%, #e8ebe5 80%, #dfe3dc 100%);
+    }
+    [data-mode="obsidian"] .stage-box {
+      background: radial-gradient(circle at 50% 26%, #1e232d 0%, #111318 82%, #0b0c0f 100%);
+    }
+    .stage3d-wrap { height: 264px; }
+    .stage-vid { height: 264px; }
+    .stage-controls-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      margin-bottom: 10px; flex-wrap: wrap;
+    }
+
     /* ===== FULL-SCREEN WORKOUT PLAYER ===== */
     .player-overlay {
       position: fixed; inset: 0; z-index: 80; display: none;
@@ -431,7 +454,7 @@
       <div class="brand">
         <div>
           <h1>Cindy Timer <span class="live-dot"></span></h1>
-          <small id="offlineStatus">v16 · Gemini Nutrition &amp; Morning AI</small>
+          <small id="offlineStatus">v17 · Human 3D Athlete &amp; Coach</small>
         </div>
       </div>
       <div class="hdr-actions">
@@ -445,7 +468,7 @@
     </header>
 
     <div class="install-banner" id="installBanner">
-      <span><strong>Install Cindy Timer v16</strong> for full-screen offline workouts.</span>
+      <span><strong>Install Cindy Timer v17</strong> for full-screen offline workouts.</span>
       <button class="btn btn-accent btn-sm" id="btnInstallApp">Install</button>
     </div>
 
@@ -807,9 +830,13 @@
 
       <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:10px;flex-wrap:wrap;" id="plVideoStrip"></div>
 
-      <div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;">
-        <button class="pill" id="btnHandsFree" onclick="toggleHandsFreeVoice()">🎙️ Hands-Free: OFF</button>
-        <button class="pill" id="btnTempoMetro" onclick="toggleTempoMetronome()">⏱️ Tempo 2s/1s: OFF</button>
+      <div class="stage-controls-bar">
+        <div style="display:flex;gap:5px;flex-wrap:wrap;">
+          <button class="pill" id="btnSlowMo" onclick="toggleSlowMo()">🐢 Slow-Mo 0.5x</button>
+          <button class="pill active" id="btnBiomechHud" onclick="toggleBiomechHud()">📐 Form HUD</button>
+          <button class="pill" id="btnHandsFree" onclick="toggleHandsFreeVoice()">🎙️ Voice</button>
+          <button class="pill" id="btnTempoMetro" onclick="toggleTempoMetronome()">⏱️ Tempo</button>
+        </div>
         <span class="pill active" id="tempoPhaseBadge" style="display:none;">LOWER 2s</span>
       </div>
 
@@ -2556,7 +2583,7 @@
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js', { scope: './' })
-          .then(() => { document.getElementById('offlineStatus').textContent = 'v16 · Offline Ready'; })
+          .then(() => { document.getElementById('offlineStatus').textContent = 'v17 · Human 3D Ready'; })
           .catch(() => {});
       });
     }
@@ -3020,6 +3047,446 @@ Return ONLY a valid JSON array with no extra text:
       rec.onerror = () => { btn.textContent = '🎙️ Speak Full Meal'; };
       rec.onend = () => { btn.textContent = '🎙️ Speak Full Meal'; };
       rec.start();
+    };
+
+
+
+    // ===== v17 HUMAN-LIKE 3D ATHLETE & BIOMECHANICAL COACH ENGINE =====
+    state.slowMo = false;
+    state.biomechHud = true;
+
+    function toggleSlowMo() {
+      state.slowMo = !state.slowMo;
+      const b = document.getElementById('btnSlowMo');
+      if (b) { b.classList.toggle('active', state.slowMo); b.textContent = state.slowMo ? '🐢 Slow-Mo: 0.5x' : '🐢 Slow-Mo 0.5x'; }
+      beep(state.slowMo ? 620 : 820, 0.06);
+    }
+    function toggleBiomechHud() {
+      state.biomechHud = !state.biomechHud;
+      const b = document.getElementById('btnBiomechHud');
+      if (b) b.classList.toggle('active', state.biomechHud);
+      beep(740, 0.06);
+    }
+
+    const MUSCLE_LOAD_LABELS = {
+      'chinup': ['Lats & Biceps', 88], 'pullup': ['Lats & Upper Back', 92], 'scapular-pullups': ['Lower Traps & Lats', 65], 'str-iso-chinup': ['Biceps & Lats', 94],
+      'pushup': ['Chest & Triceps', 85], 'str-pike-pushup': ['Deltoids & Triceps', 88], 'str-floor-press': ['Chest & Triceps', 86], 'inchworm-walkout': ['Core & Shoulders', 72],
+      'air-squat': ['Quads & Glutes', 84], 'dumbbell-reverse-lunge': ['Quads & Glutes', 86], 'str-bulgarian-squat': ['Quads & Glutes', 92],
+      'glute-bridge': ['Glutes & Hamstrings', 78], 'dumbbell-rdl': ['Hamstrings & Glutes', 84],
+      'dead-bug': ['Deep Core & Abs', 76], 'forearm-plank': ['Core & Shoulders', 80], 'bicycle-crunch': ['Obliques & Abs', 78], 'bird-dog': ['Core & Spine', 72],
+      'bat-swing-control': ['Forearms, Core & Shoulders', 82], 'bat-rotational-drive': ['Obliques, Hips & Shoulders', 86], 'bat-wrist-roller': ['Forearms & Wrists', 80],
+      'bat-split-drive': ['Quads & Glutes', 82], 'bat-pallof-press': ['Anti-Rotation Core', 79], 'bat-split-pop': ['Calves & Quads', 84],
+      'bowl-overhead-pull': ['Lats, Core & Shoulders', 86], 'bowl-front-brace': ['Front Quad & Glute', 88], 'bowl-hip-separation': ['Obliques & Thoracic', 76],
+      'bowl-cuff-90': ['Rotator Cuff & Rear Delt', 75], 'bowl-side-plank': ['Lateral Core & Glute Med', 80], 'bowl-hamstring-march': ['Hamstrings & Glutes', 82],
+      'band-pull-apart': ['Rear Delts & Rhomboids', 74], 'band-face-pull': ['Rotator Cuff & Mid Traps', 76], 'dumbbell-scaption': ['Supraspinatus & Delts', 75],
+      'chin-tucks': ['Deep Neck Flexors', 55], 'neck-tilt': ['Upper Trap Release', 45], 'cat-cow': ['Thoracic Spine', 50], 'wall-slides': ['Lower Traps & Serratus', 64]
+    };
+
+    // Helper: Draws a tapered 3D anatomical muscle/limb hull with cylindrical key/fill/rim studio lighting
+    function drawAnatomicalLimb(ctx, pa, pb, rStart, rMid, rEnd, palette, activeGlow, accentCol, pulse) {
+      const dx = pb.x - pa.x, dy = pb.y - pa.y;
+      const len = Math.hypot(dx, dy);
+      if (len < 1) return;
+      const nx = -dy / len, ny = dx / len;
+      const mx = (pa.x + pb.x) * 0.5, my = (pa.y + pb.y) * 0.5;
+      const sMid = (pa.s + pb.s) * 0.5;
+
+      const w1 = Math.max(1.5, rStart * pa.s);
+      const wm = Math.max(2.0, rMid * sMid);
+      const w2 = Math.max(1.5, rEnd * pb.s);
+
+      const p1L = { x: pa.x + nx * w1, y: pa.y + ny * w1 };
+      const p1R = { x: pa.x - nx * w1, y: pa.y - ny * w1 };
+      const pmL = { x: mx + nx * wm, y: my + ny * wm };
+      const pmR = { x: mx - nx * wm, y: my - ny * wm };
+      const p2L = { x: pb.x + nx * w2, y: pb.y + ny * w2 };
+      const p2R = { x: pb.x - nx * w2, y: pb.y - ny * w2 };
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(p1L.x, p1L.y);
+      ctx.quadraticCurveTo(pmL.x, pmL.y, p2L.x, p2L.y);
+      ctx.arc(pb.x, pb.y, w2, Math.atan2(p2L.y - pb.y, p2L.x - pb.x), Math.atan2(p2R.y - pb.y, p2R.x - pb.x), false);
+      ctx.quadraticCurveTo(pmR.x, pmR.y, p1R.x, p1R.y);
+      ctx.arc(pa.x, pa.y, w1, Math.atan2(p1R.y - pa.y, p1R.x - pa.x), Math.atan2(p1L.y - pa.y, p1L.x - pa.x), false);
+      ctx.closePath();
+
+      // Cylindrical 3D shading across limb width (key light from upper-left)
+      const grad = ctx.createLinearGradient(mx + nx * wm, my + ny * wm, mx - nx * wm, my - ny * wm);
+      grad.addColorStop(0.0, palette.hi);
+      grad.addColorStop(0.45, palette.mid);
+      grad.addColorStop(0.88, palette.sh);
+      grad.addColorStop(1.0, palette.rim);
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // Active Muscle Highlight Overlay (translucent anatomical glow + striation contour)
+      if (activeGlow) {
+        ctx.save();
+        ctx.shadowColor = accentCol;
+        ctx.shadowBlur = 10 + pulse * 8;
+        ctx.fillStyle = accentCol;
+        ctx.globalAlpha = 0.28 + pulse * 0.22;
+        ctx.fill();
+        ctx.globalAlpha = 0.72;
+        ctx.strokeStyle = accentCol;
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+        ctx.restore();
+      } else {
+        ctx.strokeStyle = 'rgba(15, 23, 42, 0.22)';
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // Helper: Draws a 3D sculpted human head with hair, beard/jawline, ears, eyes, and directional gaze
+    function drawHumanHead3D(ctx, pHead, pNeck, yaw, pitch, skinPal, isDark) {
+      const r = Math.max(8, 0.112 * pHead.s);
+      const hx = pHead.x, hy = pHead.y;
+      // Forward gaze offset based on camera yaw
+      const faceDir = Math.sin(yaw);
+      const profileSide = Math.cos(yaw);
+
+      ctx.save();
+      // Cranium & Jaw silhouette
+      ctx.beginPath();
+      ctx.ellipse(hx, hy - r * 0.06, r * 0.88, r * 1.06, 0, 0, Math.PI * 2);
+      const headGrad = ctx.createRadialGradient(hx - r * 0.3, hy - r * 0.35, r * 0.1, hx, hy, r * 1.1);
+      headGrad.addColorStop(0, skinPal.hi);
+      headGrad.addColorStop(0.55, skinPal.mid);
+      headGrad.addColorStop(1, skinPal.sh);
+      ctx.fillStyle = headGrad;
+      ctx.fill();
+
+      // Athletic short-cropped dark hair & fade
+      ctx.fillStyle = '#18181b';
+      ctx.beginPath();
+      ctx.ellipse(hx - faceDir * r * 0.14, hy - r * 0.42, r * 0.90, r * 0.68, -faceDir * 0.15, Math.PI * 0.95, Math.PI * 2.08);
+      ctx.fill();
+
+      // Subtle athletic jawline / beard shadow
+      ctx.fillStyle = 'rgba(24, 24, 27, 0.38)';
+      ctx.beginPath();
+      ctx.arc(hx + faceDir * r * 0.12, hy + r * 0.24, r * 0.72, 0.15 * Math.PI, 0.85 * Math.PI);
+      ctx.fill();
+
+      // Ears
+      if (Math.abs(profileSide) > 0.25) {
+        const earX = hx - faceDir * r * 0.78;
+        ctx.fillStyle = skinPal.sh;
+        ctx.beginPath();
+        ctx.ellipse(earX, hy + r * 0.02, r * 0.16, r * 0.26, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Eyes & Brows (when face is visible)
+      if (profileSide > -0.35) {
+        const eyeOffsetX = faceDir * r * 0.34;
+        const eyeY = hy - r * 0.08;
+        const sep = r * 0.28 * Math.max(0.35, Math.abs(profileSide));
+        ctx.fillStyle = '#18181b';
+        // Brows
+        ctx.fillRect(hx + eyeOffsetX - sep - r * 0.11, eyeY - r * 0.16, r * 0.22, r * 0.06);
+        ctx.fillRect(hx + eyeOffsetX + sep - r * 0.11, eyeY - r * 0.16, r * 0.22, r * 0.06);
+        // Eyes
+        ctx.beginPath();
+        ctx.arc(hx + eyeOffsetX - sep, eyeY, r * 0.065, 0, Math.PI * 2);
+        ctx.arc(hx + eyeOffsetX + sep, eyeY, r * 0.065, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // Override mount3DMannequin with the Human-Like 3D Athlete & Biomechanical Coach Renderer!
+    mount3DMannequin = function(container, slug, heightPx = 256, loopKey = 'player') {
+      stopStudio3D(loopKey);
+      container.innerHTML = `<div class="stage3d-wrap" style="height:${heightPx}px;"><canvas class="stage3d-canvas"></canvas><span class="stage-hint">↻ 360° Orbit</span></div>`;
+      const wrap = container.querySelector('.stage3d-wrap'), canvas = container.querySelector('canvas'), ctx = canvas.getContext('2d');
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const cw = Math.max(280, wrap.clientWidth || 340), ch = heightPx;
+      canvas.width = cw * dpr; canvas.height = ch * dpr; ctx.scale(dpr, dpr);
+
+      let userYaw = 0, dragging = false, lastX = 0;
+      wrap.addEventListener('pointerdown', ev => { dragging = true; lastX = ev.clientX; });
+      window.addEventListener('pointerup', () => { dragging = false; });
+      wrap.addEventListener('pointermove', ev => { if (dragging) { userYaw += (ev.clientX - lastX) * 0.015; lastX = ev.clientX; } });
+
+      let simTime = 0, lastFrame = performance.now();
+      function draw(now) {
+        if (!document.body.contains(canvas)) { stopStudio3D(loopKey); return; }
+        const dt = Math.min(60, now - lastFrame);
+        lastFrame = now;
+        const speedMult = (loopKey === 'player' && state.slowMo) ? 0.45 : 1.0;
+        simTime += dt * speedMult;
+
+        const phase = (simTime / 2300) % 1;
+        const e = 0.5 - 0.5 * Math.cos(phase * Math.PI * 2);
+        const pose = get3DPose(slug, e, phase);
+        const autoSweep = dragging ? 0 : Math.sin(now / 2800) * 0.20;
+        const yaw = pose.camYaw + userYaw + autoSweep, pitch = 0.19;
+        const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+        const camY = (pose.chest[1] + pose.pelvis[1]) * 0.49, camDist = 3.02;
+
+        function proj(pt) {
+          const x0 = pt[0], y0 = pt[1] - camY, z0 = pt[2];
+          const rx = x0 * cy - z0 * sy, rz1 = x0 * sy + z0 * cy;
+          const ry = y0 * cp - rz1 * sp, rz = y0 * sp + rz1 * cp + camDist;
+          const f = (heightPx * 1.16) / Math.max(0.5, rz);
+          return { x: cw * 0.5 + rx * f, y: ch * 0.54 - ry * f, z: rz, s: f };
+        }
+
+        ctx.clearRect(0, 0, cw, ch);
+        const isDark = document.documentElement.getAttribute('data-mode') === 'obsidian';
+        const acc = isDark ? '#f59e0b' : '#10b981';
+
+        // Studio Floor Ring & Perspective Grid
+        const flr = proj([pose.pelvis[0], 0, pose.pelvis[2]]);
+        ctx.strokeStyle = isDark ? 'rgba(245, 158, 11, 0.12)' : 'rgba(17, 24, 39, 0.07)';
+        ctx.lineWidth = 1;
+        for (let g = -1.2; g <= 1.21; g += 0.4) {
+          let a = proj([g, 0, -1.2]), b = proj([g, 0, 1.2]);
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          a = proj([-1.2, 0, g]); b = proj([1.2, 0, g]);
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        }
+
+        // 360° Orbit Turntable Ring on Floor
+        ctx.save();
+        ctx.strokeStyle = isDark ? 'rgba(245, 158, 11, 0.28)' : 'rgba(16, 185, 129, 0.28)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.ellipse(flr.x, flr.y, Math.max(36, flr.s * 0.62), Math.max(11, flr.s * 0.20), 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+
+        // Yoga Mat
+        if (pose.prop && pose.prop.type === 'mat') {
+          const m = [proj([-0.48, 0.006, -1.04]), proj([0.48, 0.006, -1.04]), proj([0.48, 0.006, 1.04]), proj([-0.48, 0.006, 1.04])];
+          ctx.fillStyle = isDark ? 'rgba(39, 43, 54, 0.85)' : 'rgba(209, 213, 219, 0.75)';
+          ctx.strokeStyle = isDark ? 'rgba(245, 158, 11, 0.4)' : 'rgba(107, 114, 128, 0.45)';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath(); m.forEach((pt, i) => i ? ctx.lineTo(pt.x, pt.y) : ctx.moveTo(pt.x, pt.y)); ctx.closePath(); ctx.fill(); ctx.stroke();
+        }
+
+        // Soft Contact Shadow
+        ctx.fillStyle = isDark ? 'rgba(0,0,0,0.52)' : 'rgba(17,24,39,0.14)';
+        ctx.beginPath(); ctx.ellipse(flr.x, flr.y, Math.max(18, flr.s * 0.34), Math.max(6, flr.s * 0.12), 0, 0, Math.PI * 2); ctx.fill();
+
+        // Realistic Human Skin & Athletic Apparel Palettes
+        const skinPal = { hi: '#eab38f', mid: '#c98a63', sh: '#8c5535', rim: '#f3c6a5' };
+        const shirtPal = { hi: '#3b4252', mid: '#252a34', sh: '#13161c', rim: '#4c566a' };
+        const shortPal = { hi: '#2e3440', mid: '#1b1f27', sh: '#0d0f14', rim: '#3b4252' };
+        const shoePal  = { hi: '#f3f4f6', mid: '#374151', sh: '#111827', rim: acc };
+
+        const mid = (a, b, f = 0.5) => [a[0]+(b[0]-a[0])*f, a[1]+(b[1]-a[1])*f, a[2]+(b[2]-a[2])*f];
+        const glowSet = new Set(pose.glowGroups || []);
+
+        // Build depth-sorted anatomical parts list
+        const parts = [];
+        const addLimb = (a, b, r1, rm, r2, pal, glow = false) => {
+          const pa = proj(a), pb = proj(b);
+          parts.push({ kind: 'limb', pa, pb, r1, rm, r2, pal, glow, z: (pa.z + pb.z) * 0.5 });
+        };
+        const addHead = () => {
+          const ph = proj(pose.head), pn = proj(pose.neck);
+          parts.push({ kind: 'head', ph, pn, z: ph.z - 0.02 });
+        };
+
+        // Props (Pull-up bar, Resistance Band, Dumbbells, English Willow Cricket Bat + Swing Arc)
+        if (pose.prop && pose.prop.type === 'bar') {
+          addLimb([-0.92, pose.prop.y, 0], [0.92, pose.prop.y, 0], 0.024, 0.024, 0.024, { hi: '#9ca3af', mid: '#4b5563', sh: '#1f2937', rim: '#d1d5db' });
+        }
+        if (pose.prop && pose.prop.type === 'band') {
+          addLimb(pose.prop.a, pose.prop.b, 0.015, 0.015, 0.015, { hi: '#6ee7b7', mid: acc, sh: '#047857', rim: '#a7f3d0' }, true);
+        }
+        if (pose.prop && pose.prop.type === 'dbs') {
+          [pose.prop.a, pose.prop.b].forEach(pt => {
+            addLimb([pt[0]-0.11, pt[1], pt[2]], [pt[0]+0.11, pt[1], pt[2]], 0.022, 0.022, 0.022, shortPal);
+            addLimb([pt[0]-0.11, pt[1], pt[2]], [pt[0]-0.07, pt[1], pt[2]], 0.048, 0.050, 0.048, shirtPal);
+            addLimb([pt[0]+0.07, pt[1], pt[2]], [pt[0]+0.11, pt[1], pt[2]], 0.048, 0.050, 0.048, shirtPal);
+          });
+        }
+        if (pose.prop && pose.prop.type === 'bat') {
+          const bladeStart = mid(pose.prop.handle, pose.prop.tip, 0.28);
+          addLimb(pose.prop.handle, bladeStart, 0.018, 0.018, 0.020, { hi: '#34d399', mid: '#059669', sh: '#064e3b', rim: '#6ee7b7' });
+          addLimb(bladeStart, pose.prop.tip, 0.046, 0.054, 0.048, { hi: '#fde68a', mid: '#d97706', sh: '#92400e', rim: '#fef3c7' }, true);
+        }
+
+        // 1. Legs: Athletic Shorts (Thighs), Exposed Quads/Knees, Sculpted Calves, Cross-Trainers
+        const lMidThigh = mid(pose.lHip, pose.lKn, 0.56);
+        const rMidThigh = mid(pose.rHip, pose.rKn, 0.56);
+        addLimb(pose.lHip, lMidThigh, 0.088, 0.086, 0.078, shortPal, glowSet.has('legs'));
+        addLimb(pose.rHip, rMidThigh, 0.088, 0.086, 0.078, shortPal, glowSet.has('legs'));
+        addLimb(lMidThigh, pose.lKn, 0.072, 0.068, 0.056, skinPal, glowSet.has('legs'));
+        addLimb(rMidThigh, pose.rKn, 0.072, 0.068, 0.056, skinPal, glowSet.has('legs'));
+        // Calves (tapered gastrocnemius bulge -> slim ankle)
+        addLimb(pose.lKn, pose.lFt, 0.054, 0.062, 0.036, skinPal);
+        addLimb(pose.rKn, pose.rFt, 0.054, 0.062, 0.036, skinPal);
+        // Sneakers
+        addLimb(pose.lFt, [pose.lFt[0], pose.lFt[1], pose.lFt[2] + 0.12], 0.044, 0.046, 0.036, shoePal);
+        addLimb(pose.rFt, [pose.rFt[0], pose.rFt[1], pose.rFt[2] + 0.12], 0.044, 0.046, 0.036, shoePal);
+
+        // 2. Sculpted Human Torso (V-Taper Fitted Athletic T-Shirt + Core/Pecs/Lats)
+        const waistPt = mid(pose.pelvis, pose.chest, 0.42);
+        addLimb(pose.pelvis, waistPt, 0.126, 0.118, 0.122, shirtPal, glowSet.has('core'));
+        addLimb(waistPt, pose.chest, 0.122, 0.146, 0.152, shirtPal, glowSet.has('lats') || glowSet.has('chest'));
+        addLimb(pose.lSh, pose.rSh, 0.078, 0.088, 0.078, shirtPal, glowSet.has('chest'));
+        // Neck & Trapezius
+        addLimb(pose.chest, pose.neck, 0.062, 0.052, 0.048, skinPal);
+
+        // 3. Human Arms: T-Shirt Short Sleeves -> Sculpted Biceps/Triceps -> Tapered Forearms -> Hands
+        const lSleeve = mid(pose.lSh, pose.lEl, 0.44);
+        const rSleeve = mid(pose.rSh, pose.rEl, 0.44);
+        addLimb(pose.lSh, lSleeve, 0.072, 0.068, 0.062, shirtPal, glowSet.has('shoulders'));
+        addLimb(pose.rSh, rSleeve, 0.072, 0.068, 0.062, shirtPal, glowSet.has('shoulders'));
+        addLimb(lSleeve, pose.lEl, 0.056, 0.054, 0.044, skinPal, glowSet.has('arms'));
+        addLimb(rSleeve, pose.rEl, 0.056, 0.054, 0.044, skinPal, glowSet.has('arms'));
+        addLimb(pose.lEl, pose.lHa, 0.044, 0.046, 0.032, skinPal, glowSet.has('arms'));
+        addLimb(pose.rEl, pose.rHa, 0.044, 0.046, 0.032, skinPal, glowSet.has('arms'));
+
+        // 4. Sculpted Human Head
+        addHead();
+
+        parts.sort((a, b) => b.z - a.z);
+        parts.forEach(pt => {
+          if (pt.kind === 'limb') {
+            drawAnatomicalLimb(ctx, pt.pa, pt.pb, pt.r1, pt.rm, pt.r2, pt.pal, pt.glow, acc, e);
+          } else {
+            drawHumanHead3D(ctx, pt.ph, pt.pn, yaw, pitch, skinPal, isDark);
+          }
+        });
+
+        // ===== BIOMECHANICAL FORM OVERLAYS & SWING PATH HUD (LIKE CONCEPT PANELS 2, 3, 4) =====
+        if (state.biomechHud) {
+          ctx.save();
+          const labelBg = isDark ? 'rgba(11, 12, 15, 0.78)' : 'rgba(255, 255, 255, 0.88)';
+          const labelFg = isDark ? '#f9fafb' : '#111827';
+          const lineCol = isDark ? 'rgba(245, 158, 11, 0.75)' : 'rgba(16, 185, 129, 0.85)';
+
+          const drawCallout = (pt3, dx, dy, text) => {
+            const p2 = proj(pt3);
+            const tx = Math.max(8, Math.min(cw - 118, p2.x + dx));
+            const ty = Math.max(16, Math.min(ch - 26, p2.y + dy));
+            ctx.strokeStyle = lineCol; ctx.lineWidth = 1.2;
+            ctx.beginPath(); ctx.moveTo(p2.x, p2.y); ctx.lineTo(tx + (dx < 0 ? 45 : 0), ty - 4); ctx.stroke();
+            ctx.fillStyle = acc; ctx.beginPath(); ctx.arc(p2.x, p2.y, 3, 0, Math.PI * 2); ctx.fill();
+            ctx.font = '700 9.5px system-ui';
+            const tw = ctx.measureText(text).width + 10;
+            ctx.fillStyle = labelBg;
+            ctx.beginPath(); ctx.roundRect(tx - 4, ty - 13, tw, 16, 5); ctx.fill();
+            ctx.fillStyle = labelFg;
+            ctx.fillText(text, tx + 1, ty - 2);
+          };
+
+          if (slug === 'air-squat') {
+            // Neutral Spine line + 90° Knee Flexion arc
+            const pSh = proj(pose.chest), pHip = proj(pose.pelvis), pKn = proj(pose.lKn), pFt = proj(pose.lFt);
+            ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2; ctx.setLineDash([4, 3]);
+            ctx.beginPath(); ctx.moveTo(pSh.x, pSh.y); ctx.lineTo(pHip.x, pHip.y); ctx.lineTo(pKn.x, pKn.y); ctx.lineTo(pFt.x, pFt.y); ctx.stroke();
+            ctx.setLineDash([]);
+            const kneeDeg = Math.round(168 - e * 78);
+            drawCallout(pose.chest, -75, -14, 'Neutral Spine');
+            drawCallout(pose.lKn, 14, -6, `Knee: ${kneeDeg}°`);
+          } else if (slug.startsWith('bat-')) {
+            // Bat Swing Path Arc + High Front Elbow + Shoulder Rotation
+            if (pose.prop && pose.prop.type === 'bat') {
+              const pTip = proj(pose.prop.tip), pHa = proj(pose.prop.handle);
+              ctx.strokeStyle = acc; ctx.lineWidth = 2.5;
+              ctx.beginPath();
+              ctx.arc(pHa.x, pHa.y, Math.hypot(pTip.x - pHa.x, pTip.y - pHa.y), -0.9, 0.7);
+              ctx.stroke();
+            }
+            drawCallout(pose.lEl, -88, -14, 'High Front Elbow');
+            drawCallout(pose.lFt, -85, -8, 'Front-Foot Stride');
+          } else if (slug.startsWith('bowl-')) {
+            drawCallout(pose.rSh, 14, -18, 'Shoulder Whip');
+            drawCallout(pose.lKn, -88, -8, 'Front-Foot Brace');
+          } else if (slug === 'chinup' || slug === 'pullup' || slug === 'str-iso-chinup') {
+            drawCallout(pose.lSh, -85, 6, 'Lats Packed');
+            drawCallout(pose.lEl, 14, 4, 'Elbow Drive');
+          } else if (slug === 'pushup' || slug === 'str-floor-press') {
+            drawCallout(pose.chest, -80, -18, 'Chest & Triceps');
+            drawCallout(pose.pelvis, 14, -14, 'Core Locked');
+          }
+
+          // Bottom-Left Muscle Load Meter (Panel 4 style)
+          const loadInfo = MUSCLE_LOAD_LABELS[slug] || ['Target Muscles', 80];
+          const loadPct = Math.round(loadInfo[1] * (0.75 + 0.25 * e));
+          ctx.fillStyle = labelBg;
+          ctx.beginPath(); ctx.roundRect(10, ch - 30, 178, 22, 8); ctx.fill();
+          ctx.fillStyle = labelFg; ctx.font = '700 9.5px system-ui';
+          ctx.fillText(`${loadInfo[0]} · ${loadPct}%`, 16, ch - 16);
+          ctx.restore();
+        }
+
+        studio3DLoops[loopKey] = requestAnimationFrame(draw);
+      }
+      studio3DLoops[loopKey] = requestAnimationFrame(draw);
+    };
+
+    // Upgrade Tab 4 (Body) Front & Back Anatomical Muscle Heatmap SVG to Human Proportions!
+    const _v16RenderBody = renderBodyTab;
+    renderBodyTab = function() {
+      _v16RenderBody();
+      const rec = computeMuscleRecovery();
+      const col = (p) => p >= 85 ? '#10b981' : (p >= 60 ? '#f59e0b' : '#ef4444');
+
+      const fEl = document.getElementById('heatmapFront');
+      const bEl = document.getElementById('heatmapBack');
+      if (fEl) {
+        fEl.innerHTML = `<svg viewBox="0 0 140 190" width="112">
+          <circle cx="70" cy="20" r="12" fill="#4b5563"/>
+          <path d="M58 32 L82 32 L86 42 L54 42 Z" fill="#6b7280"/>
+          <!-- Deltoids -->
+          <ellipse cx="42" cy="48" rx="10" ry="13" fill="${col(rec.Shoulders)}"/>
+          <ellipse cx="98" cy="48" rx="10" ry="13" fill="${col(rec.Shoulders)}"/>
+          <!-- Pectorals -->
+          <path d="M48 40 Q70 44 69 62 Q54 64 47 54 Z" fill="${col(rec.Chest)}"/>
+          <path d="M92 40 Q70 44 71 62 Q86 64 93 54 Z" fill="${col(rec.Chest)}"/>
+          <!-- 6-Pack Core -->
+          <rect x="55" y="65" width="13" height="9" rx="3" fill="${col(rec.Core)}"/>
+          <rect x="72" y="65" width="13" height="9" rx="3" fill="${col(rec.Core)}"/>
+          <rect x="55" y="76" width="13" height="9" rx="3" fill="${col(rec.Core)}"/>
+          <rect x="72" y="76" width="13" height="9" rx="3" fill="${col(rec.Core)}"/>
+          <rect x="56" y="87" width="12" height="9" rx="3" fill="${col(rec.Core)}"/>
+          <rect x="72" y="87" width="12" height="9" rx="3" fill="${col(rec.Core)}"/>
+          <!-- Biceps & Forearms -->
+          <path d="M35 58 L44 60 L41 84 L32 82 Z" fill="${col(rec.Lats)}" opacity="0.85"/>
+          <path d="M105 58 L96 60 L99 84 L108 82 Z" fill="${col(rec.Lats)}" opacity="0.85"/>
+          <path d="M32 86 L40 87 L36 112 L29 110 Z" fill="#6b7280"/>
+          <path d="M108 86 L100 87 L104 112 L111 110 Z" fill="#6b7280"/>
+          <!-- Quads -->
+          <path d="M50 100 L68 100 L65 142 L52 142 Z" fill="${col(rec.Quads)}"/>
+          <path d="M72 100 L90 100 L88 142 L75 142 Z" fill="${col(rec.Quads)}"/>
+          <!-- Calves -->
+          <path d="M53 146 L64 146 L61 182 L55 182 Z" fill="#6b7280"/>
+          <path d="M76 146 L87 146 L85 182 L79 182 Z" fill="#6b7280"/>
+        </svg>`;
+      }
+      if (bEl) {
+        bEl.innerHTML = `<svg viewBox="0 0 140 190" width="112">
+          <circle cx="70" cy="20" r="12" fill="#4b5563"/>
+          <!-- Traps & Upper Back -->
+          <path d="M52 34 L88 34 L94 52 L70 62 L46 52 Z" fill="${col(rec['Upper Back'])}"/>
+          <!-- Rear Delts -->
+          <ellipse cx="41" cy="48" rx="9" ry="12" fill="${col(rec.Shoulders)}"/>
+          <ellipse cx="99" cy="48" rx="9" ry="12" fill="${col(rec.Shoulders)}"/>
+          <!-- Lats V-Taper -->
+          <path d="M47 54 L68 64 L64 92 L52 86 Z" fill="${col(rec.Lats)}"/>
+          <path d="M93 54 L72 64 L76 92 L88 86 Z" fill="${col(rec.Lats)}"/>
+          <!-- Glutes -->
+          <ellipse cx="60" cy="104" rx="11" ry="12" fill="${col(rec.Glutes)}"/>
+          <ellipse cx="80" cy="104" rx="11" ry="12" fill="${col(rec.Glutes)}"/>
+          <!-- Hamstrings -->
+          <path d="M51 117 L67 117 L65 144 L53 144 Z" fill="${col(rec.Glutes)}" opacity="0.82"/>
+          <path d="M73 117 L89 117 L87 144 L75 144 Z" fill="${col(rec.Glutes)}" opacity="0.82"/>
+          <!-- Calves -->
+          <path d="M53 148 L64 148 L61 182 L55 182 Z" fill="#6b7280"/>
+          <path d="M76 148 L87 148 L85 182 L79 182 Z" fill="#6b7280"/>
+        </svg>`;
+      }
     };
 
 
