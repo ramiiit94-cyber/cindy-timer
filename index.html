@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Cindy Timer v20 — Final Pro</title>
+  <title>Cindy Timer v24 — Tactile Video Studio</title>
   <meta name="description" content="4-Tab Hybrid Design: Editorial Daylight Pro for Daily Activities & 3D Workouts + Stealth Obsidian & Amber for Nutrition, AI Coach Chat, and Complete Body & Muscle Recovery Analysis." />
   <meta name="theme-color" id="metaTheme" content="#f6f7f5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -466,6 +466,285 @@
       background: var(--surface); border: 1px solid var(--border);
     }
 
+    
+    /* ===== v21 FIXED-VIEWPORT AI COACH CHAT WINDOW ===== */
+    #tab-coach.panel.active {
+      position: fixed;
+      top: calc(68px + env(safe-area-inset-top, 0px));
+      bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 500px;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      z-index: 25;
+      animation: none;
+    }
+    #tab-coach .coach-card {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 0;
+      padding: 14px;
+      overflow: hidden;
+    }
+    #tab-coach .chat-shell {
+      flex: 1;
+      min-height: 0;
+      height: auto;
+      max-height: none;
+      display: flex;
+      flex-direction: column;
+    }
+    #tab-coach .chat-feed {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      padding: 4px 2px 10px;
+    }
+    #tab-coach .chat-composer {
+      flex-shrink: 0;
+      padding-top: 10px;
+      background: var(--surface);
+    }
+    body.coach-locked {
+      overflow: hidden;
+      height: 100dvh;
+    }
+
+    
+    /* ===== v22 REAL ANATOMICAL HUMAN BODY MAP ===== */
+    .real-body-svg {
+      width: 100%;
+      max-width: 152px;
+      height: auto;
+      display: block;
+      margin: 2px auto 6px;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
+    }
+    .real-body-svg path.muscle-part {
+      cursor: pointer;
+      transition: opacity 0.18s ease, filter 0.18s ease;
+    }
+    .real-body-svg path.muscle-part:hover,
+    .real-body-svg path.muscle-part:active {
+      filter: brightness(1.18);
+    }
+    .muscle-tap-pill {
+      display: none;
+      margin-top: 8px;
+      padding: 8px 11px;
+      border-radius: 11px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      font-size: 12px;
+      color: var(--text);
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .muscle-tap-pill.show { display: flex; }
+
+    
+    /* ===== v23 INLINE LOGGED MEAL RECEIPT INSIDE AI COACH ===== */
+    .coach-log-card {
+      margin-top: 8px;
+      padding: 9px 10px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.10);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      font-size: 12px;
+    }
+    .coach-log-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 5px;
+      color: #34d399;
+      font-weight: 800;
+    }
+    .coach-log-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 3px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 11.5px;
+    }
+    .coach-log-row:last-child { border-bottom: none; }
+
+    
+    /* ===== v24 TACTILE HARDWARE BUTTONS, SPORT-CUT PILLS & LAYERED BACKGROUNDS ===== */
+    body[data-mode="daylight"], html[data-mode="daylight"] body {
+      background-color: #f6f8fa;
+      background-image:
+        radial-gradient(circle at 50% 18%, rgba(16, 185, 129, 0.11) 0%, transparent 52%),
+        radial-gradient(rgba(17, 24, 39, 0.08) 1px, transparent 1px);
+      background-size: 100% 100%, 16px 16px;
+    }
+    html[data-mode="obsidian"] body {
+      background-color: #090b0e;
+      background-image:
+        radial-gradient(circle at 50% 10%, rgba(245, 158, 11, 0.15) 0%, transparent 54%),
+        radial-gradient(circle at 85% 85%, rgba(16, 185, 129, 0.06) 0%, transparent 45%);
+    }
+    html[data-mode="obsidian"] body.readiness-fresh {
+      background-image:
+        radial-gradient(circle at 50% 10%, rgba(16, 185, 129, 0.16) 0%, transparent 54%),
+        radial-gradient(circle at 85% 85%, rgba(245, 158, 11, 0.07) 0%, transparent 45%);
+    }
+    html[data-mode="obsidian"] body.readiness-low {
+      background-image:
+        radial-gradient(circle at 50% 10%, rgba(234, 88, 12, 0.18) 0%, transparent 54%),
+        radial-gradient(circle at 85% 85%, rgba(245, 158, 11, 0.07) 0%, transparent 45%);
+    }
+
+    /* Top-Lit Frosted Glass Cards in Obsidian Mode & Elevated Studio Cards in Daylight */
+    [data-mode="daylight"] .card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(17, 24, 39, 0.08);
+      box-shadow: 0 10px 26px rgba(17, 24, 39, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    [data-mode="obsidian"] .card {
+      background: linear-gradient(180deg, rgba(26, 30, 39, 0.88) 0%, rgba(18, 21, 27, 0.92) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-top-color: rgba(255, 255, 255, 0.16);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    /* 3D Beveled Hero Buttons (.btn-cta & .btn-accent) */
+    .btn-cta {
+      position: relative;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #1f2937 0%, #0f172a 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 5px 0 #059669, 0 10px 22px rgba(16, 185, 129, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.12s ease;
+    }
+    .btn-cta:active {
+      transform: translateY(3px) scale(0.985);
+      box-shadow: 0 2px 0 #059669, 0 4px 10px rgba(16, 185, 129, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+    [data-mode="obsidian"] .btn-cta,
+    .btn-accent {
+      background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%) !important;
+      color: #0b0c0f !important;
+      border: 1px solid rgba(255, 255, 255, 0.42) !important;
+      box-shadow: 0 4px 0 #92400e, 0 8px 18px rgba(245, 158, 11, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.55) !important;
+      transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.12s ease;
+    }
+    [data-mode="obsidian"] .btn-cta:active,
+    .btn-accent:active {
+      transform: translateY(3px) scale(0.975);
+      box-shadow: 0 1px 0 #92400e, 0 3px 8px rgba(245, 158, 11, 0.22) !important;
+    }
+
+    /* Sport-Cut Chamfered Pills & Action Chips */
+    .pill, .chat-act-pill {
+      border-radius: 8px;
+      clip-path: polygon(7px 0%, calc(100% - 7px) 0%, 100% 7px, 100% calc(100% - 7px), calc(100% - 7px) 100%, 7px 100%, 0% calc(100% - 7px), 0% 7px);
+      transition: transform 0.11s cubic-bezier(0.22, 1, 0.36, 1), background 0.15s, color 0.15s;
+    }
+    .pill:active, .chat-act-pill:active, .btn:active, .day-btn:active, .slot-btn:active {
+      transform: translateY(2px) scale(0.96);
+    }
+    .btn {
+      border-radius: 11px;
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: transform 0.11s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.11s ease;
+    }
+    .btn:active {
+      transform: translateY(2px) scale(0.97);
+      box-shadow: 0 0 0 rgba(0, 0, 0, 0.14);
+    }
+
+    /* Concentric Brushed-Metal / Neon Circular Dials (.step-btn & Voice Mic Buttons) */
+    .step-btn {
+      width: 40px; height: 40px;
+      border-radius: 50% !important;
+      background: radial-gradient(circle at 35% 30%, #ffffff 0%, #d1d5db 70%, #9ca3af 100%);
+      color: #111827;
+      border: 1.5px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22), 0 0 0 3px var(--accent-soft), inset 0 1px 2px rgba(255, 255, 255, 0.9);
+      transition: transform 0.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    [data-mode="obsidian"] .step-btn {
+      background: radial-gradient(circle at 35% 30%, #374151 0%, #1f2937 70%, #111827 100%);
+      color: #fbbf24;
+      border: 1.5px solid rgba(245, 158, 11, 0.45);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5), 0 0 0 3px rgba(245, 158, 11, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.18);
+    }
+    .step-btn:active { transform: scale(0.91); }
+
+    #dietMicBtn, #coachMicBtn {
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    /* Hold-to-Finish Progress Fill Button */
+    .hold-finish-btn {
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .hold-finish-fill {
+      position: absolute;
+      inset: 0;
+      width: 0%;
+      background: rgba(16, 185, 129, 0.35);
+      pointer-events: none;
+      transition: width 0.05s linear;
+    }
+    .hold-finish-btn span.lbl { position: relative; z-index: 2; }
+
+    /* Frosted Floating Bottom Dock */
+    .bottom-nav {
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+    .nav-btn.active {
+      box-shadow: 0 0 14px var(--accent-soft), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    /* Real Video / GIF Stage Styling */
+    .stage-media-video, .stage-media-gif {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      background: transparent;
+      padding: 4px;
+    }
+    .media-mode-badge {
+      position: absolute;
+      bottom: 9px;
+      left: 10px;
+      z-index: 5;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      background: rgba(17, 24, 39, 0.82);
+      color: #ffffff;
+      backdrop-filter: blur(6px);
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
     /* ===== FULL-SCREEN WORKOUT PLAYER ===== */
     .player-overlay {
       position: fixed; inset: 0; z-index: 80; display: none;
@@ -549,7 +828,7 @@
       <div class="brand">
         <div>
           <h1>Cindy Timer <span class="live-dot"></span></h1>
-          <small id="offlineStatus">v20 · Final 4-Tab Pro</small>
+          <small id="offlineStatus">v24 · Tactile Video &amp; 48+ Drills</small>
         </div>
       </div>
       <div class="hdr-actions">
@@ -563,7 +842,7 @@
     </header>
 
     <div class="install-banner" id="installBanner">
-      <span><strong>Install Cindy Timer v20</strong> for full-screen offline workouts.</span>
+      <span><strong>Install Cindy Timer v24</strong> for full-screen offline workouts.</span>
       <button class="btn btn-accent btn-sm" id="btnInstallApp">Install</button>
     </div>
 
@@ -741,7 +1020,7 @@
     <!-- TAB 3: DEDICATED AI COACH CHAT (DESIGN 2: STEALTH OBSIDIAN & AMBER)   -->
     <!-- ===================================================================== -->
     <section id="tab-coach" class="panel">
-      <div class="card" style="padding:14px;">
+      <div class="card coach-card">
         <div class="card-hdr" style="margin-bottom:8px;">
           <div>
             <h3>Smart AI Coach</h3>
@@ -752,8 +1031,8 @@
 
         <div class="pose-row" style="margin-bottom:8px;">
           <button class="pill" onclick="askCoachPreset('How can I hit my protein target today with Indian food?')">Hit protein today?</button>
-          <button class="pill" onclick="askCoachPreset('My arm or neck feels tight after Cindy, what should I do?')">Arm / neck sore</button>
           <button class="pill" onclick="askCoachPreset('Suggest a high-protein Indian dinner within my remaining calories.')">High-protein dinner</button>
+          <button class="pill" onclick="askCoachPreset('My arm or neck feels tight after Cindy, what should I do?')">Arm / neck sore</button>
           <button class="pill" onclick="askCoachPreset('How do I improve my Cindy rounds and cricket stamina?')">Improve Cindy</button>
         </div>
 
@@ -761,7 +1040,7 @@
           <div class="chat-feed" id="coachChatFeed"></div>
           <div class="chat-composer">
             <button class="btn btn-sm" id="coachMicBtn" onclick="startVoiceCoachInput()" title="Voice">🎙️</button>
-            <input type="text" id="coachChatInput" class="inp" placeholder="Ask about Indian meals, soreness, Cindy..." onkeydown="if(event.key==='Enter') sendCoachQuestion()" />
+            <input type="text" id="coachChatInput" class="inp" placeholder="Tell me what you ate or ask a question..." onkeydown="if(event.key==='Enter') sendCoachQuestion()" />
             <button class="btn btn-accent btn-sm" onclick="sendCoachQuestion()">Send</button>
           </div>
         </div>
@@ -790,6 +1069,7 @@
           </div>
         </div>
 
+        <div class="muscle-tap-pill" id="muscleTapPill"></div>
         <div id="heatmapBars"></div>
         <div class="coach-note" id="bodyRestAdvice"></div>
       </div>
@@ -884,18 +1164,33 @@
         <button class="btn btn-sm" onclick="closeWorkoutsDrawer(); logOutdoorSport('Brisk Walk (35m)', 35, 3.8, ['Quads','Glutes'])">🚶 Walk 35m (~135 kcal)</button>
       </div>
 
-      <div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;margin-bottom:6px;">Guided 3D Programs</div>
+      <div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;margin-bottom:6px;">Guided Video &amp; 3D Programs (10)</div>
       <div class="lib-row" onclick="closeWorkoutsDrawer(); launchCindyPlayer();"><div><strong>🔥 20-Min Cindy AMRAP</strong><small>Low-rod Chin/Pull-Ups · Push-Ups · Air Squats</small></div><span class="btn btn-accent btn-sm">Start</span></div>
       <div class="lib-row" onclick="closeWorkoutsDrawer(); launchGuidedRoutine('cricket_bat');"><div><strong>🏏 Cricket Batting Power &amp; Wrists (6m)</strong><small>Top-Hand Swing · Off-Drive Band · Wrist Control</small></div><span class="btn btn-sm">Start</span></div>
       <div class="lib-row" onclick="closeWorkoutsDrawer(); launchGuidedRoutine('cricket_bowl');"><div><strong>⚡ Cricket Bowling Pace &amp; Shoulder (6m)</strong><small>Overhead Whip · Front-Foot Brace · 90/90 Cuff</small></div><span class="btn btn-sm">Start</span></div>
-      <div class="lib-row" onclick="closeWorkoutsDrawer(); launchGuidedRoutine('strength');"><div><strong>💪 Full-Body Strength Builder (8m)</strong><small>Pike Press · DB Split Squat · Iso Chin-Up · Floor Press</small></div><span class="btn btn-sm">Start</span></div>
-      <div class="lib-row" onclick="closeWorkoutsDrawer(); launchGuidedRoutine('tuesday');"><div><strong>🏋️ Post-Cindy Mat, DB &amp; Band Mix (10m)</strong><small>Core, Glutes, Hamstrings &amp; Rear Delts</small></div><span class="btn btn-sm">Start</span></div>
-      <div class="lib-row" onclick="closeWorkoutsDrawer(); launchGuidedRoutine('bodyweight');"><div><strong>🧘 Neck &amp; Upper-Back Relief (6m)</strong><small>Chin Tucks · Neck Tilt · Cat-Cow · Wall Slides</small></div><span class="btn btn-sm">Start</span></div>
+      <div class="lib-row" onclick="closeWorkoutsDrawer(); launchGuidedRoutine('hiit_cardio');"><div><strong>🏃 Cricket Agility &amp; Fat-Burn HIIT (8m)</strong><small>Jumping Jacks · Mountain Climbers · Burpees · Skater Hops</small></div><span class="btn btn-sm">Start</span></div>
+      <div class="lib-row" onclick="closeWorkoutsDrawer(); launchGuidedRoutine('upper_pump');"><div><strong>💪 Dumbbell &amp; Band Upper Sculpt (9m)</strong><small>Bicep Curls · Hammer Curls · Overhead Press · Triceps · Rows</small></div><span class="btn btn-sm">Start</span></div>
+      <div class="lib-row" onclick="closeWorkoutsDrawer(); launchGuidedRoutine('core_armor');"><div><strong>🛡️ Rotational Core &amp; Anti-Twist Armor (7m)</strong><small>Russian Twists · Hollow Hold · Leg Raises · Side Plank</small></div><span class="btn btn-sm">Start</span></div>
+      <div class="lib-row" onclick="closeWorkoutsDrawer(); launchGuidedRoutine('lower_power');"><div><strong>🦵 Explosive Legs, Calves &amp; Glutes (8m)</strong><small>Goblet Squat · Bridge March · Calf Raises · DB RDL · Wall Sit</small></div><span class="btn btn-sm">Start</span></div>
+      <div class="lib-row" onclick="closeWorkoutsDrawer(); launchGuidedRoutine('strength');"><div><strong>🏋️ Full-Body Strength Builder (8m)</strong><small>Pike Press · DB Split Squat · Iso Chin-Up · Floor Press</small></div><span class="btn btn-sm">Start</span></div>
+      <div class="lib-row" onclick="closeWorkoutsDrawer(); launchGuidedRoutine('tuesday');"><div><strong>🧘 Post-Cindy Mat, DB &amp; Band Mix (10m)</strong><small>Core, Glutes, Hamstrings &amp; Rear Delts</small></div><span class="btn btn-sm">Start</span></div>
+      <div class="lib-row" onclick="closeWorkoutsDrawer(); launchGuidedRoutine('bodyweight');"><div><strong>🌿 Neck &amp; Upper-Back Relief (6m)</strong><small>Chin Tucks · Neck Tilt · Cat-Cow · Wall Slides</small></div><span class="btn btn-sm">Start</span></div>
 
       <div id="customRoutinesList"></div>
+
+      <!-- Searchable 48+ Single-Exercise Video Directory -->
+      <details style="margin-top:10px;" id="allExercisesDirectory">
+        <summary style="font-size:12.5px;font-weight:800;cursor:pointer;padding:8px 10px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);">🎬 Browse All 48+ Exercises (1-Tap Video Drill) ▾</summary>
+        <div style="padding-top:8px;">
+          <input type="text" id="exLibSearch" class="inp" placeholder="Search curls, burpees, squats, plank, cricket..." oninput="renderExerciseDirectory()" style="margin-bottom:6px;" />
+          <div class="pose-row" id="exLibCatPills" style="margin-bottom:8px;"></div>
+          <div id="exDirectoryList" style="max-height:220px;overflow-y:auto;display:grid;gap:6px;"></div>
+        </div>
+      </details>
+
       <details style="margin-top:8px;">
-        <summary style="font-size:12.5px;font-weight:800;cursor:pointer;padding:6px 0;">+ Build Custom Circuit ▾</summary>
-        <div style="padding-top:6px;">
+        <summary style="font-size:12.5px;font-weight:800;cursor:pointer;padding:8px 10px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);">+ Build Custom Circuit ▾</summary>
+        <div style="padding-top:8px;">
           <input type="text" id="custRoutineName" class="inp" placeholder="Circuit Name (e.g. Sunday Cricket + Core)" style="margin-bottom:6px;" />
           <div id="builderExList" style="max-height:170px;overflow-y:auto;display:grid;gap:5px;margin-bottom:8px;"></div>
           <button class="btn btn-accent btn-sm btn-block" onclick="saveCustomRoutine()">Save &amp; Start Circuit</button>
@@ -957,7 +1252,7 @@
         </div>
         <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-bottom:10px;">
           <button class="btn btn-sm" onclick="resetPlayer()">↺ Reset</button>
-          <button class="btn btn-accent btn-sm" onclick="finishGuidedNow()">✓ Finish &amp; Log Burn</button>
+          <button class="btn btn-accent btn-sm hold-finish-btn" id="btnHoldFinishGuided" onpointerdown="startHoldFinish(event, 'guided')" onpointerup="cancelHoldFinish()" onpointerleave="cancelHoldFinish()" ondblclick="finishGuidedNow()"><span class="hold-finish-fill"></span><span class="lbl">✓ Hold to Finish</span></button>
         </div>
       </div>
 
@@ -988,7 +1283,7 @@
         <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:10px;">
           <span>Rounds: <strong id="cindyStatRds">0</strong></span>
           <span>Reps: <strong id="cindyStatReps">0</strong></span>
-          <button class="btn btn-sm" onclick="finishCindyEarly()">✓ Finish &amp; Save</button>
+          <button class="btn btn-sm hold-finish-btn" id="btnHoldFinishCindy" onpointerdown="startHoldFinish(event, 'cindy')" onpointerup="cancelHoldFinish()" onpointerleave="cancelHoldFinish()" ondblclick="finishCindyEarly()"><span class="hold-finish-fill"></span><span class="lbl">✓ Hold to Finish</span></button>
         </div>
       </div>
 
@@ -2661,7 +2956,7 @@
       st.textContent = out.ok ? `✓ Connected (${out.model})` : `⚠ ${out.error}`;
     }
     function exportFullBackupJSON() {
-      const payload = { version: 'v20', config: state.config, history: loadHistory(), dietLogs: loadDietLogs(), dietGoal: loadDietGoal(), customFoods: loadCustomFoods(), customCombos: loadCustomCombos(), habits: loadHabits(), bodyMetrics: loadBodyMetrics() };
+      const payload = { version: 'v24', config: state.config, history: loadHistory(), dietLogs: loadDietLogs(), dietGoal: loadDietGoal(), customFoods: loadCustomFoods(), customCombos: loadCustomCombos(), habits: loadHabits(), bodyMetrics: loadBodyMetrics() };
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
       a.download = `cindy_backup_${localISO()}.json`; a.click();
     }
@@ -2691,7 +2986,7 @@
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js', { scope: './' })
-          .then(() => { document.getElementById('offlineStatus').textContent = 'v20 · Offline Ready'; })
+          .then(() => { document.getElementById('offlineStatus').textContent = 'v24 · Tactile Video Ready'; })
           .catch(() => {});
       });
     }
@@ -4237,6 +4532,948 @@ Return ONLY a valid JSON array with no extra text:
             }).join('')}
           </svg>`;
       }
+    };
+
+
+
+    // ===== v21 FIXED CHAT WINDOW BODY-LOCK & MOBILE KEYBOARD DOCKING =====
+    const _v20SwitchNav = switchNav;
+    switchNav = function(tab) {
+      document.body.classList.toggle('coach-locked', tab === 'coach');
+      const coachEl = document.getElementById('tab-coach');
+      const navEl = document.querySelector('.bottom-nav');
+      if (coachEl) coachEl.style.bottom = '';
+      if (navEl) navEl.style.display = '';
+      _v20SwitchNav(tab);
+      if (tab === 'coach') {
+        const feed = document.getElementById('coachChatFeed');
+        if (feed) setTimeout(() => { feed.scrollTop = feed.scrollHeight; }, 30);
+      }
+    };
+
+    if (window.visualViewport) {
+      const syncCoachViewport = () => {
+        const coachEl = document.getElementById('tab-coach');
+        const navEl = document.querySelector('.bottom-nav');
+        if (!coachEl || !coachEl.classList.contains('active')) return;
+        const vv = window.visualViewport;
+        const kbHeight = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
+        if (kbHeight > 120) {
+          coachEl.style.bottom = (kbHeight + 8) + 'px';
+          if (navEl) navEl.style.display = 'none';
+          const feed = document.getElementById('coachChatFeed');
+          if (feed) feed.scrollTop = feed.scrollHeight;
+        } else {
+          coachEl.style.bottom = '';
+          if (navEl) navEl.style.display = '';
+        }
+      };
+      window.visualViewport.addEventListener('resize', syncCoachViewport);
+      window.visualViewport.addEventListener('scroll', syncCoachViewport);
+    }
+
+
+
+    // ===== v22 REAL ANATOMICAL HUMAN BODY ENGINE (MIT react-native-body-highlighter + Offline Cache) =====
+    const ANAT_CACHE_KEY = 'cindy_anat_body_v22';
+    let anatBodyData = null;
+    let anatLoading = false;
+
+    // Map detailed anatomical slugs to our 7 recovery groups
+    const SLUG_TO_REC_GROUP = {
+      'chest': 'Chest',
+      'deltoids': 'Shoulders',
+      'abs': 'Core',
+      'obliques': 'Core',
+      'quadriceps': 'Quads',
+      'adductors': 'Quads',
+      'trapezius': 'Upper Back',
+      'upper-back': 'Lats',
+      'lower-back': 'Core',
+      'gluteal': 'Glutes',
+      'hamstring': 'Glutes',
+      'biceps': 'Lats',
+      'triceps': 'Chest',
+      'forearm': 'Shoulders',
+      'calves': 'Quads',
+      'tibialis': 'Quads',
+      'neck': 'Upper Back'
+    };
+
+    const SLUG_LABELS = {
+      'chest': 'Chest (Pectorals)', 'deltoids': 'Shoulders (Deltoids)', 'abs': 'Abs (Core)',
+      'obliques': 'Obliques (Core)', 'quadriceps': 'Quads', 'adductors': 'Inner Thighs',
+      'trapezius': 'Traps (Upper Back)', 'upper-back': 'Lats & Upper Back', 'lower-back': 'Lower Back',
+      'gluteal': 'Glutes', 'hamstring': 'Hamstrings', 'biceps': 'Biceps', 'triceps': 'Triceps',
+      'forearm': 'Forearms', 'calves': 'Calves', 'neck': 'Neck & Traps'
+    };
+
+    function parseBodyAssetTs(tsText) {
+      // Extract each { slug: "...", path: { common/left/right: [...] } } block reliably from bodyFront.ts / bodyBack.ts
+      const items = [];
+      const slugRe = /slug\s*:\s*["']([^"']+)["']/g;
+      const matches = [];
+      let m;
+      while ((m = slugRe.exec(tsText)) !== null) {
+        matches.push({ slug: m[1], idx: m.index });
+      }
+      for (let i = 0; i < matches.length; i++) {
+        const start = matches[i].idx;
+        const end = (i + 1 < matches.length) ? matches[i + 1].idx : tsText.length;
+        const block = tsText.slice(start, end);
+        const pathStart = block.indexOf('path');
+        if (pathStart === -1) continue;
+        const pathSlice = block.slice(pathStart);
+        // Extract all SVG path d strings (they start with M or m and contain coordinates)
+        const dStrings = [];
+        const strRe = /["'](M[^"']{8,})["']/gi;
+        let sm;
+        while ((sm = strRe.exec(pathSlice)) !== null) {
+          dStrings.push(sm[1]);
+        }
+        if (dStrings.length) {
+          items.push({ slug: matches[i].slug, paths: dStrings });
+        }
+      }
+      return items;
+    }
+
+    function parseSilhouetteTsx(tsxText) {
+      // Extract the body outline path d strings for front & back from SvgMaleWrapper.tsx
+      const dStrings = [];
+      const dRe = /d\s*=\s*["'](M[^"']{40,})["']/gi;
+      let m;
+      while ((m = dRe.exec(tsxText)) !== null) {
+        dStrings.push(m[1]);
+      }
+      return {
+        frontOutline: dStrings[0] || '',
+        backOutline: dStrings[1] || dStrings[0] || ''
+      };
+    }
+
+    async function loadRealAnatBody() {
+      if (anatBodyData || anatLoading) return;
+      try {
+        const cached = JSON.parse(localStorage.getItem(ANAT_CACHE_KEY) || 'null');
+        if (cached && cached.front && cached.front.length > 8 && cached.back && cached.back.length > 8) {
+          anatBodyData = cached;
+          return;
+        }
+      } catch {}
+
+      if (!navigator.onLine) return;
+      anatLoading = true;
+
+      const bases = [
+        'https://cdn.jsdelivr.net/npm/react-native-body-highlighter@3.1.4',
+        'https://cdn.jsdelivr.net/npm/react-native-body-highlighter@latest',
+        'https://cdn.jsdelivr.net/gh/HichamELBSI/react-native-body-highlighter@master'
+      ];
+
+      for (const base of bases) {
+        try {
+          const [fRes, bRes, wRes] = await Promise.all([
+            fetch(`${base}/assets/bodyFront.ts`),
+            fetch(`${base}/assets/bodyBack.ts`),
+            fetch(`${base}/components/SvgMaleWrapper.tsx`)
+          ]);
+          if (!fRes.ok || !bRes.ok) continue;
+          const [fTxt, bTxt, wTxt] = await Promise.all([
+            fRes.text(),
+            bRes.text(),
+            wRes.ok ? wRes.text() : Promise.resolve('')
+          ]);
+          const front = parseBodyAssetTs(fTxt);
+          const back = parseBodyAssetTs(bTxt);
+          const outlines = wTxt ? parseSilhouetteTsx(wTxt) : { frontOutline: '', backOutline: '' };
+          if (front.length > 8 && back.length > 8) {
+            anatBodyData = { front, back, frontOutline: outlines.frontOutline, backOutline: outlines.backOutline };
+            try { localStorage.setItem(ANAT_CACHE_KEY, JSON.stringify(anatBodyData)); } catch {}
+            anatLoading = false;
+            // Re-render Body tab immediately if currently open
+            const bodyPanel = document.getElementById('tab-body');
+            if (bodyPanel && bodyPanel.classList.contains('active')) renderBodyTab();
+            return;
+          }
+        } catch {}
+      }
+      anatLoading = false;
+    }
+
+    function onTapAnatMuscle(slug) {
+      const grp = SLUG_TO_REC_GROUP[slug];
+      if (!grp) return;
+      const rec = computeMuscleRecovery();
+      const pct = rec[grp] ?? 100;
+      const lbl = SLUG_LABELS[slug] || grp;
+      const status = pct >= 85 ? 'Fresh — Ready for full load' : (pct >= 60 ? 'Recovering — Light/moderate work' : 'Fatigued — Prioritize rest & mobility');
+      const pill = document.getElementById('muscleTapPill');
+      if (pill) {
+        pill.classList.add('show');
+        pill.innerHTML = `<span><strong>${escapeHtml(lbl)}</strong> · <strong style="color:${pct >= 85 ? '#10b981' : (pct >= 60 ? '#f59e0b' : '#ef4444')};">${pct}%</strong> — ${status}</span>
+          <button class="btn btn-sm" style="padding:2px 7px;" onclick="document.getElementById('muscleTapPill').classList.remove('show')">✕</button>`;
+      }
+      beep(780, 0.05);
+    }
+
+    function renderRealAnatSvg(side, rec) {
+      const col = (p) => p >= 85 ? '#10b981' : (p >= 60 ? '#f59e0b' : '#ef4444');
+      const isFront = (side === 'front');
+      const parts = anatBodyData ? (isFront ? anatBodyData.front : anatBodyData.back) : null;
+      const outline = anatBodyData ? (isFront ? anatBodyData.frontOutline : anatBodyData.backOutline) : '';
+      const vb = isFront ? '0 0 724 1448' : '724 0 724 1448';
+
+      if (!parts) return '';
+
+      const outlineHtml = outline
+        ? `<path d="${outline}" fill="#222631" stroke="#363c4d" stroke-width="4"/>`
+        : '';
+
+      const musclesHtml = parts.map(item => {
+        const sl = item.slug;
+        const grp = SLUG_TO_REC_GROUP[sl];
+        const isBase = !grp || sl === 'head' || sl === 'hands' || sl === 'feet' || sl === 'knees' || sl === 'ankles' || sl === 'hair';
+        const fill = isBase ? '#2e3443' : col(rec[grp] ?? 100);
+        const opacity = isBase ? '0.95' : ((sl === 'biceps' || sl === 'triceps' || sl === 'forearm' || sl === 'calves' || sl === 'obliques' || sl === 'adductors' || sl === 'tibialis') ? '0.78' : '0.96');
+        const cls = isBase ? '' : 'muscle-part';
+        const clickAttr = isBase ? '' : `onclick="onTapAnatMuscle('${sl}')"`;
+        return item.paths.map(d =>
+          `<path class="${cls}" d="${d}" fill="${fill}" fill-opacity="${opacity}" stroke="#12151c" stroke-width="2.5" ${clickAttr}/>`
+        ).join('');
+      }).join('');
+
+      return `<svg class="real-body-svg" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg">${outlineHtml}${musclesHtml}</svg>`;
+    }
+
+    // Override renderBodyTab to render the REAL anatomical human body (with smooth human fallback while loading)
+    const _v21RenderBody = renderBodyTab;
+    renderBodyTab = function() {
+      _v21RenderBody();
+      const rec = computeMuscleRecovery();
+      const col = (p) => p >= 85 ? '#10b981' : (p >= 60 ? '#f59e0b' : '#ef4444');
+
+      if (!anatBodyData) loadRealAnatBody();
+
+      const fEl = document.getElementById('heatmapFront');
+      const bEl = document.getElementById('heatmapBack');
+      if (anatBodyData && fEl && bEl) {
+        fEl.innerHTML = `<div class="anat-wrap">
+          ${renderRealAnatSvg('front', rec)}
+          <div class="anat-tags">
+            <span class="anat-tag" style="color:${col(rec.Shoulders)};">Sh ${rec.Shoulders}%</span>
+            <span class="anat-tag" style="color:${col(rec.Chest)};">Chest ${rec.Chest}%</span>
+            <span class="anat-tag" style="color:${col(rec.Quads)};">Quads ${rec.Quads}%</span>
+          </div>
+        </div>`;
+        bEl.innerHTML = `<div class="anat-wrap">
+          ${renderRealAnatSvg('back', rec)}
+          <div class="anat-tags">
+            <span class="anat-tag" style="color:${col(rec['Upper Back'])};">Traps ${rec['Upper Back']}%</span>
+            <span class="anat-tag" style="color:${col(rec.Lats)};">Lats ${rec.Lats}%</span>
+            <span class="anat-tag" style="color:${col(rec.Glutes)};">Glutes ${rec.Glutes}%</span>
+          </div>
+        </div>`;
+      }
+    };
+
+    // Preload real anatomical body paths immediately on app boot so Tab 4 is instant!
+    loadRealAnatBody();
+
+
+
+    // ===== v23 NATURAL-LANGUAGE MEAL LOGGER IN AI COACH + IMPROVED INDIAN PARSER =====
+    const coachUndoBatches = {};
+
+    // Shared high-accuracy Gemini & Offline parser for complex Indian meal descriptions
+    async function parseIndianMealTextSmart(inputStr, defaultMealSlot = 'Lunch') {
+      const apiKey = (localStorage.getItem(GEMINI_KEY_STORE) || '').trim();
+      if (apiKey && navigator.onLine) {
+        const prompt = `You are a precision Indian nutrition parser. Extract EVERY individual food and drink item eaten from the user's text into a JSON array.
+Rules:
+1. Assign each item to "Breakfast", "Lunch", "Snacks", or "Dinner" based on context (morning/breakfast -> "Breakfast", afternoon/lunch -> "Lunch", evening/snack -> "Snacks", night/dinner -> "Dinner", otherwise "${defaultMealSlot}").
+2. Split compound phrases accurately! Example: "4 dosa out of which 2 are egg dosa and one omlet" MUST become 3 separate items:
+   - {"meal":"Dinner","name":"Plain Dosa","unit":"2 medium dosas","kcal":330,"p":9.0,"c":56.0,"f":7.6}
+   - {"meal":"Dinner","name":"Egg Dosa","unit":"2 egg dosas","kcal":470,"p":22.0,"c":57.0,"f":18.0}
+   - {"meal":"Dinner","name":"Omelette","unit":"1 egg omelette","kcal":105,"p":6.5,"c":1.0,"f":8.0}
+3. Use realistic Indian home-cooked macros (Upma 1 bowl ~220 kcal/5.5g P, Carrot Curry 1 katori ~115 kcal/2.2g P, White Rice 1 katori ~195 kcal/4g P, Curd Rice 1 bowl ~265 kcal/8.5g P, Chicken Pickle 3 small pcs + oil ~155 kcal/12g P, Tomato Chutney 2 tbsp ~55 kcal/1.2g P).
+4. Return ONLY valid JSON array, no markdown or explanation:
+[{"meal":"Breakfast","name":"Dish Name","unit":"1 bowl","kcal":220,"p":5.5,"c":36,"f":6}]
+
+User text: "${inputStr.replace(/"/g, '\\"')}"`;
+
+        const out = await callGeminiSmart(apiKey, prompt);
+        if (out.ok) {
+          const match = out.text.match(/\[[\s\S]*\]/);
+          if (match) {
+            try {
+              const arr = JSON.parse(match[0]);
+              if (Array.isArray(arr) && arr.length > 0) {
+                return {
+                  usedGemini: true,
+                  items: arr.map(it => ({
+                    meal: ['Breakfast', 'Lunch', 'Snacks', 'Dinner'].includes(it.meal) ? it.meal : defaultMealSlot,
+                    name: String(it.name || 'Indian Dish').trim(),
+                    unit: String(it.unit || '1 serving').trim(),
+                    kcal: Math.round(Number(it.kcal) || 0),
+                    p: +(Number(it.p) || 0).toFixed(1),
+                    c: +(Number(it.c) || 0).toFixed(1),
+                    f: +(Number(it.f) || 0).toFixed(1)
+                  })).filter(x => x.kcal > 0)
+                };
+              }
+            } catch {}
+          }
+        }
+      }
+
+      // Improved offline fallback parser (handles meal sections + "out of which" splits)
+      const cleaned = inputStr
+        .replace(/today\s+(morning|afternoon|evening|night)/gi, '$1:')
+        .replace(/\b(i\s+ate|i\s+had|ate|had|for\s+breakfast|for\s+lunch|for\s+snacks?|for\s+dinner)\b/gi, ', ')
+        .replace(/out\s+of\s+which/gi, ', ');
+      const items = offlineParseMultiItems(cleaned);
+      return { usedGemini: false, items };
+    }
+
+    // Upgrade Tab 2 aiAutoFillDish to use the same precision parser
+    aiAutoFillDish = async function() {
+      const raw = (document.getElementById('dietSearchInput').value || '').trim();
+      const inputStr = raw || prompt('Describe what you ate (e.g. "3 boiled eggs, 1 glass milk, 1.5 katori rice and carrot curry"):');
+      if (!inputStr) return;
+
+      const box = document.getElementById('aiAutoFillBox');
+      box.classList.add('show');
+      box.innerHTML = `<span style="color:var(--accent);font-weight:800;">✨ Gemini calculating calories &amp; macros for all items...</span>`;
+
+      const parsed = await parseIndianMealTextSmart(inputStr, dietState.meal);
+      pendingMultiItems = parsed.items;
+      renderMultiParsedBox(box, parsed.usedGemini);
+    };
+
+    // Detect if the user's message in AI Coach is logging/telling what they ate vs asking a question
+    function isCoachMealLogIntent(text) {
+      const t = text.trim();
+      if (!t) return false;
+      const lower = t.toLowerCase();
+      // Pure questions without "i ate / i had"
+      if (t.endsWith('?') && !/\b(i\s+ate|i\s+had|ate|had|eaten|logged)\b/i.test(lower)) return false;
+      if (/^(how|what|why|when|should|can|suggest|give|my\s+arm|my\s+neck|improve)\b/i.test(lower) && !/\b(i\s+ate|i\s+had)\b/i.test(lower)) return false;
+
+      const hasEatVerb = /\b(i\s+ate|i\s+had|ate|had|eaten|consumed|breakfast|morning|afternoon|lunch|dinner|snacks?|log\s+)\b/i.test(lower);
+      const hasIndianFood = /\b(egg|eggs|omlet|omelette|upma|idli|dosa|pesarattu|poha|rice|curd|curry|carrot|brinjal|dal|pappu|sambar|rasam|chicken|fish|mutton|prawn|paneer|chapati|roti|phulka|milk|tea|coffee|banana|biryani|chutney|pickle|sprouts)\b/i.test(lower);
+      return hasEatVerb && hasIndianFood;
+    }
+
+    function undoCoachLoggedBatch(batchId) {
+      const ids = coachUndoBatches[batchId];
+      if (!ids || !ids.length) return;
+      const idSet = new Set(ids);
+      const logs = loadDietLogs();
+      const iso = localISO();
+      if (logs[iso]) {
+        logs[iso] = logs[iso].filter(e => !idSet.has(e.entryId));
+        localStorage.setItem(DIET_LOGS_KEY, JSON.stringify(logs));
+      }
+      delete coachUndoBatches[batchId];
+      renderNutritionTab();
+      renderActivityTab();
+      const el = document.getElementById('coachBatch_' + batchId);
+      if (el) {
+        el.innerHTML = `<span style="color:var(--muted);font-size:11.5px;">↺ Undone — items removed from today's Nutrition log.</span>`;
+      }
+      beep(540, 0.08);
+    }
+
+    // Override sendCoachQuestion so telling AI Coach what you ate LOGS EVERY ITEM directly into today's log!
+    sendCoachQuestion = async function() {
+      const inp = document.getElementById('coachChatInput');
+      const q = inp.value.trim(); if (!q) return;
+      inp.value = '';
+      chatHistory.push({ role: 'user', html: escapeHtml(q) });
+      renderCoachTab();
+
+      const apiKey = (localStorage.getItem(GEMINI_KEY_STORE) || '').trim();
+      const goal = loadDietGoal();
+      const rec = computeMuscleRecovery();
+
+      // CASE A: User is logging food they ate!
+      if (isCoachMealLogIntent(q)) {
+        chatHistory.push({ role: 'ai', html: '<span style="color:var(--accent);">✨ Parsing &amp; logging your exact meals into today’s tracker...</span>' });
+        renderCoachTab();
+
+        const parsed = await parseIndianMealTextSmart(q, 'Lunch');
+        if (parsed.items && parsed.items.length > 0) {
+          const logs = loadDietLogs();
+          const iso = localISO();
+          if (!logs[iso]) logs[iso] = [];
+          const custom = loadCustomFoods();
+          const batchId = 'b_' + Date.now();
+          const addedIds = [];
+
+          parsed.items.forEach(it => {
+            const eid = Date.now() + Math.random();
+            addedIds.push(eid);
+            logs[iso].push({
+              entryId: eid,
+              meal: it.meal,
+              name: it.name,
+              unit: it.unit,
+              kcal: it.kcal,
+              p: it.p,
+              c: it.c,
+              f: it.f
+            });
+            if (![...custom, ...DEFAULT_INDIAN_FOODS].some(f => f.name.toLowerCase() === it.name.toLowerCase())) {
+              custom.unshift({ id: 'cust_' + Date.now() + Math.random(), cat: 'Custom', name: it.name, unit: it.unit, kcal: it.kcal, p: it.p, c: it.c, f: it.f });
+            }
+          });
+
+          localStorage.setItem(DIET_LOGS_KEY, JSON.stringify(logs));
+          localStorage.setItem(DIET_CUSTOM_KEY, JSON.stringify(custom.slice(0, 50)));
+          coachUndoBatches[batchId] = addedIds;
+
+          // Recompute updated daily totals after logging!
+          const allToday = logs[iso];
+          const totEaten = Math.round(allToday.reduce((s, e) => s + e.kcal, 0));
+          const totProt = Math.round(allToday.reduce((s, e) => s + e.p, 0));
+          const burnt = getTotalBurnForISO(iso);
+          const remKcal = Math.max(0, (goal.kcal + burnt) - totEaten);
+          const remProt = Math.max(0, goal.prot - totProt);
+
+          const addedKcal = Math.round(parsed.items.reduce((s, x) => s + x.kcal, 0));
+          const addedProt = +(parsed.items.reduce((s, x) => s + x.p, 0)).toFixed(1);
+
+          const receiptHtml = `
+            <div class="coach-log-card" id="coachBatch_${batchId}">
+              <div class="coach-log-hdr">
+                <span>✓ Logged ${parsed.items.length} items (+${addedKcal} kcal · +${addedProt}g P)</span>
+                <button class="btn btn-sm btn-nowrap" style="padding:2px 8px;font-size:10.5px;" onclick="undoCoachLoggedBatch('${batchId}')">↺ Undo</button>
+              </div>
+              ${parsed.items.map(it => `
+                <div class="coach-log-row">
+                  <span><span class="meal-tag-mini">${escapeHtml(it.meal)}</span><strong>${escapeHtml(it.name)}</strong> <span style="color:var(--muted);">(${escapeHtml(it.unit)})</span></span>
+                  <span style="white-space:nowrap;"><strong>${it.kcal}</strong> kcal · <strong style="color:var(--accent-text);">${it.p}g P</strong></span>
+                </div>
+              `).join('')}
+            </div>
+            <div style="margin-top:8px;font-size:12.5px;">
+              <strong>Updated Today's Total:</strong> ${totEaten} / ${goal.kcal + burnt} kcal · <strong>${totProt}g / ${goal.prot}g</strong> protein (${remProt > 0 ? `${remProt}g protein &amp; ${remKcal} kcal left` : 'Protein goal hit!'}).
+            </div>
+            ${remProt > 15 ? `<div class="chat-actions-row">
+              <button class="chat-act-pill primary" onclick="quickLogFromCoach('3 Boiled Eggs','3 large eggs',234,18.9,1.8,15.9,'Snacks')">+ Add 3 Boiled Eggs (+19g P)</button>
+              <button class="chat-act-pill" onclick="switchNav('nutrition')">View Nutrition →</button>
+            </div>` : `<div class="chat-actions-row"><button class="chat-act-pill" onclick="switchNav('nutrition')">View Nutrition →</button></div>`}
+          `;
+
+          chatHistory[chatHistory.length - 1].html = receiptHtml;
+          chime();
+          renderNutritionTab();
+          renderActivityTab();
+          renderCoachTab();
+          return;
+        }
+      }
+
+      // CASE B: Normal Coaching / Q&A Question
+      const entries = loadDietLogs()[localISO()] || [];
+      const prot = Math.round(entries.reduce((s, e) => s + e.p, 0));
+      const eaten = Math.round(entries.reduce((s, e) => s + e.kcal, 0));
+
+      if (apiKey && navigator.onLine) {
+        chatHistory.push({ role: 'ai', html: '<span style="color:var(--accent);">Thinking...</span>' });
+        renderCoachTab();
+        const prompt = `Concise Indian fitness & cricket coach. Live data: Cindy ${state.config.pull}/${state.config.push}/${state.config.squat}, Weight ${state.config.weightKg}kg, Eaten ${eaten}/${goal.kcal} kcal, Protein ${prot}/${goal.prot}g, Recovery Chest ${rec.Chest}%, Lats ${rec.Lats}%. Question: "${q}". Reply in 3-4 short crisp bullet points.`;
+        const out = await callGeminiSmart(apiKey, prompt);
+        const bodyHtml = out.ok
+          ? escapeHtml(out.text).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>')
+          : `<strong>Offline Coach:</strong> ${offlineReply(q, eaten, prot, goal, rec)}`;
+        chatHistory[chatHistory.length - 1].html = bodyHtml + buildCoachInlineActions(q, out.ok ? out.text : bodyHtml);
+        renderCoachTab();
+      } else {
+        const reply = offlineReply(q, eaten, prot, goal, rec);
+        chatHistory.push({ role: 'ai', html: reply + buildCoachInlineActions(q, reply) });
+        renderCoachTab();
+      }
+    };
+
+
+
+    // ===== v24 MULTI-SIGNATURE HAPTICS, REAL EXERCISE VIDEOS & 48+ EXERCISES =====
+
+    // 1. Multi-Signature Haptic + Web Audio Tactile Click Engine
+    function playTactileClick(type = 'tick') {
+      if (!state.soundOn) return;
+      try {
+        const ctx = getCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        if (type === 'tick') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(1400, now);
+          osc.frequency.exponentialRampToValueAtTime(380, now + 0.012);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.014);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now); osc.stop(now + 0.015);
+        } else if (type === 'lock') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(880, now);
+          osc.frequency.setValueAtTime(1320, now + 0.045);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now); osc.stop(now + 0.095);
+        } else if (type === 'undo') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(560, now);
+          osc.frequency.exponentialRampToValueAtTime(340, now + 0.08);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.085);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now); osc.stop(now + 0.09);
+        }
+      } catch {}
+    }
+
+    function haptic(kind = 'tick') {
+      if (kind === 'tick') {
+        vib(10);
+        playTactileClick('tick');
+      } else if (kind === 'lock') {
+        vib([15, 40, 25]);
+        playTactileClick('lock');
+      } else if (kind === 'round') {
+        vib([30, 50, 30, 50, 60]);
+        chime();
+      } else if (kind === 'undo') {
+        vib([40, 30, 40]);
+        playTactileClick('undo');
+      } else if (kind === 'hold') {
+        vib(6);
+        playTactileClick('tick');
+      }
+    }
+
+    // Global tactile micro-click on every interactive button/pill/nav tap
+    document.addEventListener('pointerdown', (ev) => {
+      const target = ev.target && ev.target.closest('.btn, .btn-cta, .pill, .step-btn, .nav-btn, .day-btn, .slot-btn, .chat-act-pill, .habit-card, .lib-row, .path-item');
+      if (target && !target.classList.contains('hold-finish-btn')) {
+        haptic('tick');
+      }
+    }, { passive: true });
+
+    // Hold-to-Finish 0.6s Ring Interaction
+    let holdFinishTimer = null;
+    let holdFinishStart = 0;
+    function startHoldFinish(ev, mode) {
+      cancelHoldFinish();
+      const btn = ev.currentTarget;
+      const fill = btn.querySelector('.hold-finish-fill');
+      holdFinishStart = performance.now();
+      haptic('hold');
+      holdFinishTimer = setInterval(() => {
+        const pct = Math.min(100, ((performance.now() - holdFinishStart) / 600) * 100);
+        if (fill) fill.style.width = pct + '%';
+        if (Math.round(pct) % 25 === 0) haptic('hold');
+        if (pct >= 100) {
+          cancelHoldFinish();
+          haptic('round');
+          if (mode === 'cindy') finishCindyEarly();
+          else finishGuidedNow();
+        }
+      }, 45);
+    }
+    function cancelHoldFinish() {
+      if (holdFinishTimer) {
+        clearInterval(holdFinishTimer);
+        holdFinishTimer = null;
+      }
+      document.querySelectorAll('.hold-finish-fill').forEach(el => { el.style.width = '0%'; });
+    }
+
+    // 2. Add 4 New Complete Guided Programs & 18+ New Exercises (48 Total Exercises)
+    Object.assign(ROUTINES, {
+      hiit_cardio: {
+        title: 'Cricket Agility & Fat-Burn HIIT', mins: 8,
+        steps: [
+          { name: 'Explosive Jumping Jacks', dur: 45, slug: 'jumping-jacks', equip: 'Bodyweight', cues: ['Soft balls-of-feet landings, full overhead arm reach.', 'Keep steady nasal breathing rhythm.'], tip: 'Raises heart rate fast without joint pounding.' },
+          { name: 'Fast Mountain Climbers', dur: 45, slug: 'mountain-climbers', equip: 'Yoga Mat', cues: ['Hands under shoulders, drive knees straight toward chest.', 'Keep hips level without bouncing.'], tip: 'Builds core & sprint stamina.' },
+          { name: 'Athletic Burpees', dur: 45, slug: 'burpees', equip: 'Bodyweight', cues: ['Step or hop back to firm plank, pop feet wide, stand tall.'], tip: 'Full-body conditioning & fat burn.' },
+          { name: 'Sprint High Knees', dur: 45, slug: 'high-knees', equip: 'Bodyweight', cues: ['Pump arms fast like running between wickets, knees to hip height.'], tip: 'Improves quick singles & twos.' },
+          { name: 'Lateral Crease Skater Hops', dur: 45, slug: 'skater-hops', equip: 'Bodyweight', cues: ['Bound side-to-side, stick 1s single-leg balance on each landing.'], tip: 'Fielding agility & ankle stability.' },
+          { name: 'Explosive Crease Split-Pop', dur: 45, slug: 'bat-split-pop', equip: 'Bodyweight', cues: ['Drop 4 inches in batting stance, pop onto balls of feet.'], tip: 'Sharpens crease footwork.' }
+        ]
+      },
+      upper_pump: {
+        title: 'Dumbbell & Band Upper Sculpt', mins: 9,
+        steps: [
+          { name: 'Dumbbell Alternating Bicep Curls', dur: 60, slug: 'dumbbell-bicep-curl', equip: 'Dumbbells', cues: ['Elbows pinned by ribs, curl with palm-up rotation, 2s lower.'], tip: 'Builds arm strength for pull-ups & bat control.' },
+          { name: 'Dumbbell Hammer Curls', dur: 60, slug: 'dumbbell-hammer-curl', equip: 'Dumbbells', cues: ['Neutral thumbs-up grip, no torso swing, squeeze forearms at top.'], tip: 'Strengthens brachioradialis & heavy-bat grip.' },
+          { name: 'Standing Dumbbell Shoulder Press', dur: 60, slug: 'dumbbell-overhead-press', equip: 'Dumbbells', cues: ['Brace abs & glutes, press smoothly overhead without arching back.'], tip: 'Deltoid & tricep pressing power.' },
+          { name: 'Dumbbell Tricep Kickbacks', dur: 60, slug: 'dumbbell-tricep-kickback', equip: 'Dumbbells', cues: ['Hinge torso 45°, upper arms locked parallel, extend elbows fully.'], tip: 'Balances push-up lockout strength.' },
+          { name: 'Standing Resistance Band Row', dur: 60, slug: 'band-row', equip: 'Resistance Band', cues: ['Pull handles toward lower ribs, pause 2s squeezing shoulder blades.'], tip: 'Posture & upper-back thickness.' },
+          { name: 'Band Overhead Y-Raise', dur: 45, slug: 'band-y-raise', equip: 'Resistance Band', cues: ['Raise arms in a wide Y with shoulders packed down away from ears.'], tip: 'Lower-trap & shoulder health.' }
+        ]
+      },
+      core_armor: {
+        title: 'Rotational Core & Anti-Twist Armor', mins: 7,
+        steps: [
+          { name: 'Seated Russian Twists', dur: 60, slug: 'russian-twist', equip: 'Mat / Light DB', cues: ['Lean back 45° with long spine, rotate ribcage side-to-side slowly.'], tip: 'Rotational power for lofted drives & pulls.' },
+          { name: 'Hollow Body Core Lock', dur: 45, slug: 'hollow-body-hold', equip: 'Yoga Mat', cues: ['Press lower back firmly into mat, lift shoulder blades & legs 6 inches.'], tip: 'Gymnastics core tension for chin-ups.' },
+          { name: 'Lying Straight Leg Raises', dur: 60, slug: 'leg-raises', equip: 'Yoga Mat', cues: ['Hands under hips, lower straight legs slowly over 3s without back arch.'], tip: 'Lower-ab & hip-flexor endurance.' },
+          { name: 'Slow Bicycle Crunches', dur: 60, slug: 'bicycle-crunch', equip: 'Yoga Mat', cues: ['Fingertips light behind ears, bring opposite elbow toward knee slowly.'], tip: 'Zero neck pulling.' },
+          { name: 'Side Plank + Hip Abduction', dur: 60, slug: 'bowl-side-plank', equip: 'Yoga Mat', halfway: 'Switch sides.', cues: ['Straight body line, lift top leg cleanly without hip drop.'], tip: 'Lateral trunk stability.' },
+          { name: 'Dead Bug Core', dur: 60, slug: 'dead-bug', equip: 'Yoga Mat', cues: ['Lower back glued to floor, extend opposite arm & leg slowly.'], tip: 'Deep core reset.' }
+        ]
+      },
+      lower_power: {
+        title: 'Explosive Legs, Calves & Glutes', mins: 8,
+        steps: [
+          { name: 'Dumbbell Goblet Squats', dur: 60, slug: 'goblet-squat', equip: 'Dumbbell', cues: ['Hold dumbbell at chest, elbows inside knees, sit deep with upright torso.'], tip: 'Builds quad & core strength safely.' },
+          { name: 'Glute-Ham Bridge March', dur: 60, slug: 'bowl-hamstring-march', equip: 'Yoga Mat', cues: ['Hold high glute bridge, alternate slow controlled knee marches.'], tip: 'Hamstring resilience for bowling & sprints.' },
+          { name: 'Standing Weighted Calf Raises', dur: 60, slug: 'calf-raises', equip: 'Dumbbells', cues: ['Rise high onto big toes, hold 1s peak squeeze, lower over 2s.'], tip: 'Ankle spring & Achilles protection.' },
+          { name: 'Dumbbell Romanian Deadlift', dur: 60, slug: 'dumbbell-rdl', equip: 'Dumbbells', cues: ['Soft knees, flat spine, push hips back until deep hamstring stretch.'], tip: 'Posterior chain power.' },
+          { name: 'Dumbbell Reverse Lunges', dur: 60, slug: 'dumbbell-reverse-lunge', equip: 'Dumbbells', cues: ['Step back softly, drive through front heel to stand tall.'], tip: 'Single-leg balance.' },
+          { name: 'Isometric Wall Sit Hold', dur: 45, slug: 'wall-sit', equip: 'Wall', cues: ['Back flat against wall, knees at 90°, steady breathing.'], tip: 'Mental & quad endurance.' }
+        ]
+      }
+    });
+
+    Object.assign(ROUTINE_META, {
+      hiit_cardio: { met: 8.2, muscles: ['Quads', 'Glutes', 'Core', 'Shoulders'] },
+      upper_pump:  { met: 5.6, muscles: ['Lats', 'Shoulders', 'Chest', 'Upper Back'] },
+      core_armor:  { met: 5.2, muscles: ['Core', 'Glutes'] },
+      lower_power: { met: 6.2, muscles: ['Quads', 'Glutes', 'Core'] }
+    });
+
+    // 3. Expanded MoveKit 3D MP4 Video Keywords + ExerciseGymGifsDB Looping GIF Loader!
+    Object.assign(MOVEKIT_KEYWORDS, {
+      'jumping-jacks': ['jumping jack'],
+      'mountain-climbers': ['mountain climber'],
+      'burpees': ['burpee'],
+      'high-knees': ['high knee', 'running in place'],
+      'skater-hops': ['skater', 'lateral bound'],
+      'dumbbell-bicep-curl': ['dumbbell bicep curl', 'dumbbell curl'],
+      'dumbbell-hammer-curl': ['dumbbell hammer curl', 'hammer curl'],
+      'dumbbell-overhead-press': ['dumbbell shoulder press', 'dumbbell overhead press'],
+      'dumbbell-tricep-kickback': ['dumbbell tricep kickback', 'tricep kickback'],
+      'band-y-raise': ['band y raise', 'front raise'],
+      'russian-twist': ['russian twist'],
+      'hollow-body-hold': ['hollow hold', 'hollow body'],
+      'leg-raises': ['lying leg raise', 'leg raise'],
+      'goblet-squat': ['goblet squat', 'dumbbell squat'],
+      'calf-raises': ['standing calf raise', 'calf raise'],
+      'wall-sit': ['wall sit'],
+      'inchworm-walkout': ['inchworm'],
+      'scapular-pullups': ['scapular pull'],
+      'side-lying-external-rotation': ['external rotation']
+    });
+
+    Object.assign(REPDB_KEYWORDS, {
+      'jumping-jacks': ['jumping jack'],
+      'mountain-climbers': ['mountain climber'],
+      'burpees': ['burpee'],
+      'high-knees': ['high knee'],
+      'dumbbell-bicep-curl': ['dumbbell curl', 'bicep curl'],
+      'dumbbell-hammer-curl': ['hammer curl'],
+      'dumbbell-overhead-press': ['dumbbell shoulder press', 'overhead press'],
+      'dumbbell-tricep-kickback': ['tricep kickback'],
+      'russian-twist': ['russian twist'],
+      'leg-raises': ['lying leg raise', 'leg raise'],
+      'goblet-squat': ['goblet squat'],
+      'calf-raises': ['calf raise'],
+      'wall-sit': ['wall sit']
+    });
+
+    // Fetch ExerciseGymGifsDB (1,323 real looping exercise GIFs via jsDelivr CDN) as Video Layer 2!
+    const gymGifMap = {};
+    (function fetchExerciseGymGifsDB() {
+      if (!navigator.onLine) return;
+      const base = 'https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0';
+      fetch(`${base}/api/index.json`)
+        .then(r => r.ok ? r.json() : null)
+        .then(data => {
+          const list = Array.isArray(data) ? data : (data?.exercises || data?.data || []);
+          if (!Array.isArray(list) || !list.length) return;
+          const allKw = { ...MOVEKIT_KEYWORDS, ...REPDB_KEYWORDS };
+          Object.keys(allKw).forEach(slug => {
+            const kws = allKw[slug];
+            const found = list.find(ex => {
+              const nm = (ex.name || ex.title || '').toLowerCase();
+              const fl = (ex.file || ex.gifUrl || '').toLowerCase();
+              return kws.some(k => nm.includes(k) || fl.includes(k.replace(/\s+/g, '-')));
+            });
+            if (found) {
+              const url = found.gifUrl || (found.file ? `${base}/${found.file.replace(/^\/+/, '')}` : '');
+              if (url) gymGifMap[slug] = url;
+            }
+          });
+          if (state.homePreviewSlug) {
+            const lbl = document.getElementById('homeStageLabel');
+            const curName = lbl ? lbl.textContent.split('·')[0].trim() : 'Exercise';
+            setHomePose(state.homePreviewSlug, curName);
+          }
+          if (state.playerOpen) {
+            state.mountedSlug = null;
+            refreshPlayerExercise();
+          }
+        }).catch(() => {});
+    })();
+
+    // Re-run MoveKit fetch with the expanded 45+ keyword map so MP4 videos match all new exercises too!
+    (function refreshMoveKitExpanded() {
+      if (!navigator.onLine) return;
+      fetch('https://cdn.jsdelivr.net/gh/movekit-dev/exercise-database@main/data/exercises.json')
+        .then(r => r.ok ? r.json() : null)
+        .then(data => {
+          if (!data || !Array.isArray(data.exercises)) return;
+          Object.keys(MOVEKIT_KEYWORDS).forEach(slug => {
+            const found = data.exercises.find(ex => {
+              const nm = (ex.name || '').toLowerCase(), sl = (ex.slug || '').toLowerCase();
+              return MOVEKIT_KEYWORDS[slug].some(k => nm === k || sl.includes(k.replace(/\s+/g, '-')) || nm.includes(k));
+            });
+            if (found && found.preview) movekitMap[slug] = { preview: found.preview, poster: found.poster || '' };
+          });
+          if (state.homePreviewSlug) {
+            const lbl = document.getElementById('homeStageLabel');
+            const curName = lbl ? lbl.textContent.split('·')[0].trim() : 'Exercise';
+            setHomePose(state.homePreviewSlug, curName);
+          }
+        }).catch(() => {});
+    })();
+
+    // 4. Unified 3-Layer Video / Animation / 3D Stage Renderer (MP4 Video -> Looping GIF -> RepDB Motion -> 3D Athlete)
+    state.stageVisualMode = 'auto'; // 'auto' (Video/GIF -> RepDB -> 3D), 'repdb', '3d'
+
+    function cycleStageVisualMode() {
+      const order = ['auto', 'repdb', '3d'];
+      state.stageVisualMode = order[(order.indexOf(state.stageVisualMode) + 1) % 3];
+      haptic('tick');
+      if (state.homePreviewSlug) {
+        const lbl = document.getElementById('homeStageLabel');
+        const curName = lbl ? lbl.textContent.split('·')[0].trim() : 'Exercise';
+        setHomePose(state.homePreviewSlug, curName);
+      }
+      if (state.playerOpen) {
+        state.mountedSlug = null;
+        refreshPlayerExercise();
+      }
+    }
+
+    function mountBestExerciseMedia(container, slug, title, heightPx = 256, loopKey = 'home') {
+      stopStudio3D(loopKey);
+      stopRepDBAnim(loopKey);
+
+      const online = navigator.onLine;
+      const mp4Url = (online && movekitMap[slug]) ? movekitMap[slug].preview : '';
+      const gifUrl = (online && gymGifMap[slug]) ? gymGifMap[slug] : '';
+      const hasRep = Boolean(online && repdbMap[slug]);
+      const mode = state.stageVisualMode;
+
+      // Mode 1: Real 3D H.264 MP4 Video Loop (MoveKit)
+      if (mode === 'auto' && mp4Url) {
+        container.innerHTML = `
+          <div class="repdb-stage" style="height:${heightPx}px;">
+            <video class="stage-media-video" src="${mp4Url}" autoplay loop muted playsinline></video>
+            <button class="media-mode-badge" onclick="event.stopPropagation();cycleStageVisualMode()">🎬 3D Video · Switch ↻</button>
+          </div>`;
+        const v = container.querySelector('video');
+        v.onerror = () => {
+          delete movekitMap[slug];
+          mountBestExerciseMedia(container, slug, title, heightPx, loopKey);
+        };
+        return '3D Video';
+      }
+
+      // Mode 2: Real Looping Exercise GIF (ExerciseGymGifsDB)
+      if (mode === 'auto' && gifUrl) {
+        container.innerHTML = `
+          <div class="repdb-stage" style="height:${heightPx}px;">
+            <img class="stage-media-gif" src="${gifUrl}" alt="${escapeHtml(title)} animation" />
+            <button class="media-mode-badge" onclick="event.stopPropagation();cycleStageVisualMode()">🎞️ Form Loop · Switch ↻</button>
+          </div>`;
+        const img = container.querySelector('img');
+        img.onerror = () => {
+          delete gymGifMap[slug];
+          mountBestExerciseMedia(container, slug, title, heightPx, loopKey);
+        };
+        return 'Form Loop';
+      }
+
+      // Mode 3: RepDB 512px Start <-> Peak Animated Motion
+      if ((mode === 'auto' || mode === 'repdb') && hasRep) {
+        mountRepDBMotion(container, slug, heightPx, loopKey);
+        return 'RepDB Motion';
+      }
+
+      // Mode 4: Interactive 3D Athlete with Form HUD
+      mount3DMannequin(container, slug, heightPx, loopKey);
+      return '3D Studio';
+    }
+
+    setHomePose = function(slug, label) {
+      state.homePreviewSlug = slug;
+      document.querySelectorAll('[data-pslug]').forEach(b => b.classList.toggle('active', b.dataset.pslug === slug));
+      const box = document.getElementById('home3DStage');
+      if (!box) return;
+      const modeLabel = mountBestExerciseMedia(box, slug, label, 256, 'home');
+      const lbl = document.getElementById('homeStageLabel');
+      if (lbl) lbl.textContent = `${label} · ${modeLabel}`;
+    };
+
+    mountPlayerStage = function(slug, title) {
+      const key = `${slug}|${state.stageVisualMode}|${Boolean(movekitMap[slug])}|${Boolean(gymGifMap[slug])}|${Boolean(repdbMap[slug])}`;
+      if (state.mountedSlug === key) return;
+      state.mountedSlug = key;
+      const mount = document.getElementById('plStageMount');
+      const modeLabel = mountBestExerciseMedia(mount, slug, title, 264, 'player');
+      const ytUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(title + ' proper form shorts')}`;
+
+      document.getElementById('plVideoStrip').innerHTML = `
+        <span style="font-size:12px;font-weight:700;">Active: ${modeLabel}</span>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-sm" onclick="cycleStageVisualMode()">↻ Video / RepDB / 3D</button>
+          <a class="btn btn-sm" style="text-decoration:none;" href="${ytUrl}" target="_blank" rel="noopener noreferrer">▶ YouTube</a>
+        </div>`;
+    };
+
+    // 5. Searchable 48+ Single-Exercise Quick-Start Directory in Library Drawer
+    let exDirCat = 'All';
+    const EX_CAT_MAP = {
+      'Cindy': ['chinup', 'pullup', 'scapular-pullups', 'pushup', 'air-squat', 'inchworm-walkout'],
+      'Cricket': ['bat-swing-control', 'bat-rotational-drive', 'bat-wrist-roller', 'bat-split-drive', 'bat-pallof-press', 'bat-split-pop', 'bowl-overhead-pull', 'bowl-front-brace', 'bowl-hip-separation', 'bowl-cuff-90', 'bowl-side-plank', 'bowl-hamstring-march'],
+      'Dumbbells': ['dumbbell-bicep-curl', 'dumbbell-hammer-curl', 'dumbbell-overhead-press', 'dumbbell-tricep-kickback', 'dumbbell-rdl', 'dumbbell-reverse-lunge', 'dumbbell-scaption', 'dumbbell-bent-over-row', 'str-bulgarian-squat', 'str-floor-press', 'str-renegade-row', 'str-farmer-calf', 'goblet-squat', 'calf-raises', 'side-lying-external-rotation'],
+      'Bands': ['band-pull-apart', 'band-face-pull', 'band-no-money', 'band-row', 'band-y-raise'],
+      'Core & HIIT': ['jumping-jacks', 'mountain-climbers', 'burpees', 'high-knees', 'skater-hops', 'russian-twist', 'hollow-body-hold', 'leg-raises', 'bicycle-crunch', 'dead-bug', 'forearm-plank', 'bird-dog', 'glute-bridge', 'wall-sit'],
+      'Mobility': ['chin-tucks', 'neck-tilt', 'cat-cow', 'thread-the-needle', 'wall-slides', 'childs-pose-lat-reach', 'arm-circles']
+    };
+
+    function getAllUniqueExercises() {
+      const list = [], seen = new Set();
+      Object.keys(ROUTINES).forEach(rk => {
+        if (rk === 'ai_morning') return;
+        (ROUTINES[rk].steps || []).forEach(st => {
+          if (!seen.has(st.slug)) {
+            seen.add(st.slug);
+            list.push(st);
+          }
+        });
+      });
+      return list;
+    }
+
+    function launchSingleExerciseDrill(slug) {
+      const ex = getAllUniqueExercises().find(x => x.slug === slug);
+      if (!ex) return;
+      ROUTINES.single_drill = {
+        title: ex.name,
+        mins: 1,
+        steps: [{ ...ex, dur: 60 }]
+      };
+      ROUTINE_META.single_drill = { met: 5.5, muscles: ['Core', 'Shoulders', 'Quads'] };
+      closeWorkoutsDrawer();
+      launchGuidedRoutine('single_drill');
+    }
+
+    function renderExerciseDirectory() {
+      const cats = ['All', ...Object.keys(EX_CAT_MAP)];
+      const pillsEl = document.getElementById('exLibCatPills');
+      if (pillsEl) {
+        pillsEl.innerHTML = cats.map(c =>
+          `<button class="pill ${exDirCat === c ? 'active' : ''}" onclick="exDirCat='${c}';renderExerciseDirectory();">${c}</button>`
+        ).join('');
+      }
+      const q = (document.getElementById('exLibSearch')?.value || '').toLowerCase().trim();
+      const allowedSlugs = exDirCat === 'All' ? null : new Set(EX_CAT_MAP[exDirCat] || []);
+      const filtered = getAllUniqueExercises().filter(ex =>
+        (!allowedSlugs || allowedSlugs.has(ex.slug)) &&
+        (!q || ex.name.toLowerCase().includes(q) || (ex.equip || '').toLowerCase().includes(q))
+      );
+      const listEl = document.getElementById('exDirectoryList');
+      if (listEl) {
+        listEl.innerHTML = filtered.length === 0
+          ? `<div style="font-size:12px;color:var(--muted);padding:6px;">No matching exercise found.</div>`
+          : filtered.map(ex => {
+              const hasVid = Boolean(movekitMap[ex.slug] || gymGifMap[ex.slug]);
+              return `<div class="lib-row" style="margin-bottom:0;padding:9px 11px;" onclick="launchSingleExerciseDrill('${ex.slug}')">
+                <div>
+                  <strong>${escapeHtml(ex.name)} ${hasVid ? '🎬' : ''}</strong>
+                  <small>${escapeHtml(ex.equip || 'Bodyweight')} · 60s Drill</small>
+                </div>
+                <span class="btn btn-accent btn-sm">▶ 1m</span>
+              </div>`;
+            }).join('');
+      }
+    }
+
+    // Upgrade renderWorkoutsDrawer so builderExList includes ALL 48+ exercises & renders directory
+    renderWorkoutsDrawer = function() {
+      const saved = loadCustomRoutines();
+      document.getElementById('customRoutinesList').innerHTML = Object.keys(saved).map(k =>
+        `<div class="lib-row" onclick="closeWorkoutsDrawer(); launchGuidedRoutine('${k}');">
+          <div><strong>🛠️ ${escapeHtml(saved[k].title)}</strong><small>${saved[k].steps.length} moves · ${saved[k].mins} min</small></div>
+          <span class="btn btn-accent btn-sm">Start</span>
+        </div>`
+      ).join('');
+
+      const pool = getAllUniqueExercises();
+      document.getElementById('builderExList').innerHTML = pool.map(st => {
+        const on = builderSlugs.has(st.slug);
+        return `<div class="lib-row" style="margin-bottom:0;padding:8px 10px;border-color:${on ? 'var(--accent)' : 'var(--border)'};" onclick="if(builderSlugs.has('${st.slug}')) builderSlugs.delete('${st.slug}'); else builderSlugs.add('${st.slug}'); renderWorkoutsDrawer();">
+          <span style="font-size:12px;font-weight:700;">${escapeHtml(st.name)}</span>
+          <strong style="color:var(--accent-text);">${on ? '✓' : '+'}</strong>
+        </div>`;
+      }).join('');
+
+      renderExerciseDirectory();
+    };
+
+    // Upgrade saveCustomRoutine to pull from all 48+ exercises
+    saveCustomRoutine = function() {
+      const name = document.getElementById('custRoutineName').value.trim();
+      if (!name || builderSlugs.size === 0) return alert('Enter a name and select exercises.');
+      const steps = getAllUniqueExercises().filter(st => builderSlugs.has(st.slug)).map(st => ({ ...st, dur: 45 }));
+      const key = 'cust_rt_' + Date.now();
+      const rt = { title: name, mins: steps.length, steps };
+      const saved = loadCustomRoutines(); saved[key] = rt;
+      localStorage.setItem(CUSTOM_ROUTINES_KEY, JSON.stringify(saved));
+      ROUTINES[key] = rt; ROUTINE_META[key] = { met: 5.8, muscles: ['Shoulders', 'Core', 'Lats', 'Quads'] };
+      document.getElementById('custRoutineName').value = '';
+      haptic('lock');
+      closeWorkoutsDrawer();
+      launchGuidedRoutine(key);
+    };
+
+    // 6. Wire Multi-Signature Haptics + Dynamic Readiness Glow into Navigation & Actions
+    const _v23SwitchNav = switchNav;
+    switchNav = function(tab) {
+      _v23SwitchNav(tab);
+      const rec = computeMuscleRecovery();
+      const vals = Object.values(rec);
+      const avg = vals.reduce((s, v) => s + v, 0) / Math.max(1, vals.length);
+      document.body.classList.remove('readiness-fresh', 'readiness-low');
+      if (avg >= 82) document.body.classList.add('readiness-fresh');
+      else if (avg < 65) document.body.classList.add('readiness-low');
+    };
+
+    // Wire 'lock' haptic to meal logging & 'undo' haptic to undo actions
+    const _v23LogFoodObj = logFoodObj;
+    logFoodObj = function(item) {
+      _v23LogFoodObj(item);
+      haptic('lock');
+    };
+    const _v23UndoLastAutoLog = undoLastAutoLog;
+    undoLastAutoLog = function() {
+      _v23UndoLastAutoLog();
+      haptic('undo');
+    };
+    const _v23UndoCoachBatch = undoCoachLoggedBatch;
+    undoCoachLoggedBatch = function(batchId) {
+      _v23UndoCoachBatch(batchId);
+      haptic('undo');
     };
 
 

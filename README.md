@@ -1,19 +1,18 @@
-# Cindy Timer v20 — Final 4-Tab Hybrid Pro
+# Cindy Timer v24 — Tactile Hardware UI, Real Exercise Videos & 48+ Drills
 
-## What's Fixed & Upgraded in v20
-- **Tab 1 (`Activity` — Editorial Daylight Pro + RepDB):**
-  - RepDB 512px animated Start-to-Peak exercise motion loops with 3D athlete fallback (fixed `forearm-plank`, `bowl-side-plank`, `chin-tucks`, `neck-tilt`, `wall-slides`, and `childs-pose-lat-reach` poses).
-  - Clean left-aligned horizontal pills, compact `AI Pick ▾` dropdown, and hides the *Yesterday's Food* morning banner when previewing future days.
-- **Tab 2 (`Nutrition` — Stealth Obsidian & Amber):**
-  - **Instant Gemini Auto-Log + Undo:** Typing or speaking a meal (`✨ AI Log` / `🎙️ Speak Meal`) calculates all macros and logs immediately with a 1-tap **`↺ Undo`** button.
-  - **1-Tap `↻ Repeat Yesterday`:** Copies yesterday's meals into today in one tap.
-  - **Decluttered Layout:** Fixed the wrapped `✨ AI Log` button and collapsed the 85+ Indian foods list behind **`Browse 85+ Indian Foods ▾`**.
-- **Tab 3 (`AI Coach` — Stealth Obsidian & Amber):**
-  - Fixed the chat composer sitting behind the floating bottom navigation bar.
-  - Added **1-Tap Inline Action Pills** inside AI replies (`+ Log 2 Phulkas & Egg Curry`, `+ Log 3 Boiled Eggs`, `▶ Start 6m Neck Relief`, `▶ Start Cricket Batting`).
-- **Tab 4 (`Body` — Stealth Obsidian & Amber):**
-  - Unified calorie burn calculation (`getEntryBurnKcal`) so Tabs 1, 2, and 4 always display identical burn numbers.
-  - Shaded Front/Back Anatomical Musculature SVG with `%` callout badges, smooth amber area weight trend chart, and a 7-day burn bar chart.
+## What's New in v24
+- **Multi-Signature Haptic + Audio-Tactile Feedback Engine:**
+  - Distinct haptic & Web Audio micro-click signatures for **Micro-Ticks** (`10ms` on tabs, steppers, pills), **Double-Pulse Locks** (`[15, 40, 25]` on meal & set logs), **Round/Rest Cadences** (`[30, 50, 30, 50, 60]`), and **Soft Undo Buzzes** (`[40, 30, 40]`).
+  - **Hold-to-Finish (`0.6s`)** progress ring on workout completion buttons to prevent accidental taps mid-set.
+- **Stylish Tactile Button Shapes & Layered Backgrounds:**
+  - **3D Beveled Hero Buttons** (`Start Morning Workout ▶`, `✨ AI Log`, `Log & Next →`) with specular top light rim, solid bottom lip, and spring press depression.
+  - **Sport-Cut Chamfered Pills** (`clip-path` angled corners) on utility controls & quick-action chips.
+  - **Concentric Brushed-Metal / Neon Dials** on `+`/`-` rep steppers and voice mic controls.
+  - **Atmospheric Layered Backgrounds:** Studio micro-dot grid on Tab 1 (`Activity`), and top-lit frosted dark glass + dynamic muscle-readiness spotlight glow on Tabs 2–4.
+- **3-Layer Real Exercise Videos & Animations:**
+  - Automatically plays **MoveKit 3D H.264 MP4 videos** → **ExerciseGymGifsDB looping GIF animations** (1,323 exercises via jsDelivr CDN) → **RepDB 512px motion loops** → **Interactive 3D Athlete with Form HUD**, plus a 1-tap cycler (`↻ Video / RepDB / 3D`).
+- **48+ Exercises Across 10 Guided Programs + Searchable Directory:**
+  - Added 4 complete guided programs (**Cricket Agility & Fat-Burn HIIT**, **Dumbbell & Band Upper Sculpt**, **Rotational Core & Anti-Twist Armor**, **Explosive Legs, Calves & Glutes**) plus a searchable **48+ Exercise Directory** inside `Library ▾` to launch any exercise as a 1-minute video drill.
 
 ## Update on GitHub Pages
-Unzip `cindy-timer-pwa-v20.zip` and upload all 8 files to your `cindy-timer` repository root (overwriting older versions). `sw.js` (`v20`) refreshes automatically while preserving all your saved workouts, diet logs, and Gemini API key.
+Unzip `cindy-timer-pwa-v24.zip` and upload all 8 files to your `cindy-timer` repository root (overwriting older files).
