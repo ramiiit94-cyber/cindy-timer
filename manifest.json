@@ -1,13 +1,13 @@
 {
-  "name": "Cindy Workout Timer",
+  "name": "Cindy Workout & 3D Fitness PWA",
   "short_name": "Cindy Timer",
-  "description": "Guided 3-minute pre-workout warm-up, 20-minute Cindy AMRAP timer, neck & upper-back relief routine, flexible rep logging, audio cues, and fatigue analysis.",
+  "description": "Auto-playing 3D exercise videos + built-in 360-degree interactive 3D shaded mannequin (100% offline), Cindy AMRAP, Tue/Thu Mat/DB/Band routines, Neck Relief, and Indian Diet Tracker.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0f172a",
-  "theme_color": "#0f172a",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120",
   "categories": [
     "fitness",
     "health",

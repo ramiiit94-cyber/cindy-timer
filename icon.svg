@@ -1,12 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#0f172a"/>
+  <rect width="512" height="512" rx="112" fill="#0b1120"/>
   <rect x="14" y="14" width="484" height="484" rx="100" fill="none" stroke="#1e293b" stroke-width="8"/>
   <rect x="216" y="28" width="80" height="24" rx="12" fill="#38bdf8"/>
   <circle cx="256" cy="264" r="176" fill="none" stroke="#1e293b" stroke-width="32"/>
-  <circle cx="256" cy="264" r="176" fill="none" stroke="#10b981" stroke-width="32"
-          stroke-dasharray="830 1106" stroke-linecap="round" transform="rotate(-90 256 264)"/>
-  <circle cx="256" cy="264" r="176" fill="none" stroke="#f97316" stroke-width="32"
-          stroke-dasharray="120 1106" stroke-dashoffset="-865" stroke-linecap="round" transform="rotate(-90 256 264)"/>
+  <circle cx="256" cy="264" r="176" fill="none" stroke="#38bdf8" stroke-width="32" stroke-dasharray="360 1106" stroke-linecap="round" transform="rotate(-90 256 264)"/>
+  <circle cx="256" cy="264" r="176" fill="none" stroke="#10b981" stroke-width="32" stroke-dasharray="360 1106" stroke-dashoffset="-375" stroke-linecap="round" transform="rotate(-90 256 264)"/>
+  <circle cx="256" cy="264" r="176" fill="none" stroke="#f97316" stroke-width="32" stroke-dasharray="220 1106" stroke-dashoffset="-750" stroke-linecap="round" transform="rotate(-90 256 264)"/>
   <text x="256" y="274" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="136" fill="#f8fafc">20</text>
   <text x="256" y="346" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="48" letter-spacing="6" fill="#34d399">CINDY</text>
 </svg>
