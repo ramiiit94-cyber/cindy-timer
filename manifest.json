@@ -1,13 +1,13 @@
 {
-  "name": "Cindy Timer v14 \u2014 All-Rounder 3D & AI Coach",
+  "name": "Cindy Timer v16 \u2014 Gemini Nutrition & Morning AI Planner",
   "short_name": "Cindy Timer",
-  "description": "All-Rounder 3D Fitness & Cricket Conditioning PWA: AI Auto-Coach, Cricket Batting & Bowling 3D Drills, Strength Builder, Glowing 3D Muscles, AI Plate Photo Scanner, Custom Combos, Hands-Free Voice Logging, Tempo Metronome, Custom Routine Builder, Sports Burn Logger, and Athlete Ranks.",
+  "description": "4-Tab Hybrid Fitness & Nutrition PWA: Gemini Multi-Item Indian Meal Logger + Yesterday-Food-Driven Morning Routine Designer + 3D Workout Studio + Complete Body Recovery Analysis.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0b1326",
-  "theme_color": "#0b1326",
+  "background_color": "#f6f7f5",
+  "theme_color": "#f6f7f5",
   "categories": [
     "fitness",
     "health",

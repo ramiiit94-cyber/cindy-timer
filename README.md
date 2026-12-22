@@ -1,15 +1,12 @@
-# Cindy Timer v14 — All-Rounder 3D Studio & AI Coach PWA
+# Cindy Timer v16 — Gemini Nutrition Parser & Yesterday-Food Morning Routine Planner
 
-## What's New in v14
-- **✨ AI Auto-Decide Best Routine (`Plan` Tab):** Automatically evaluates the day of the week, your 72-hour Muscle Recovery Heatmap, and your readiness to select and explain the highest-value session for today (Cindy AMRAP, Post-Cindy Recovery, Cricket Batting/Bowling, or Full-Body Strength).
-- **🏏 Specific Cricket Batting, Cricket Bowling & Strength Building Modules (`Library` + Home 3D Stage):**
-  - **Cricket Batting Power & Wrists (6m):** Top-Hand Bat Swing (with 3D English willow bat animation), Off-Side Band Rotational Drive, Wrist Pronation/Supination, Front-Foot Drive Lunge Hold, Pallof Sweep Anti-Rotation, and Crease Split-Pop.
-  - **Cricket Bowling Pace & Shoulder (6m):** Band Overhead Bowling Whip Pull, Single-Leg Front-Foot Landing Brace, Hip-to-Shoulder Separation Coils, 90/90 Overhead Rotator Cuff Armor, Side Plank + Hip Abduction, and Glute-Ham Bridge March.
-  - **Full-Body Strength Builder (8m):** Tempo Pike Push-Ups, Dumbbell Split Squats, Iso-Hold Chin-Ups + 4s Negatives, Dumbbell Floor Press, Renegade Rows, and Loaded Farmer Holds + Calf Raises.
-- **Real-Time Glowing Muscles on the 3D Athlete:** Target muscle groups glow and pulse directly on the 3D athlete during every exercise.
-- **📷 AI Plate & Thali Photo Scanner + ★ Save Combo + Smart Protein/Hydration Nudges:** Snap a photo of your Indian plate using your saved Gemini API key to auto-detect items and log calories/protein, or save any day's meal into a permanent 1-tap combo button.
-- **🎙️ Hands-Free Voice Control & ⏱️ Tempo Metronome (`2s lower / 1s drive`):** Say *"Next"*, *"Done"*, or *"Round"* during workouts to log sets hands-free, and toggle the rhythmic audio tempo pacer.
-- **🛠️ Custom Circuit Builder + Weekend Cricket/Sports Burn Logger + Athlete Ranks & Streak Shield.**
+## What's New in v16
+- **✨ Gemini Multi-Item & Full-Day Calorie Parser (`Nutrition` Tab):** Type or speak an entire meal or whole day in plain English (e.g., *"3 boiled eggs, 1 glass milk for breakfast; curd rice and carrot curry for lunch; 2 chapatis and egg curry for dinner"*) and tap **✨ AI Log** (or **🎙️ Speak Full Meal**). Gemini automatically breaks down every dish, meal slot, portion, calories, protein, carbs, and fat—and logs everything in 1 tap.
+- **✨ Yesterday-Food-Driven Morning Routine Designer (`Activity` Tab):** Reads yesterday's actual logged food (calories eaten, protein gap, carb surplus) alongside your 72-hour Muscle Recovery Heatmap to design tomorrow morning's workout and breakfast prescription automatically:
+  - *High-Calorie / High-Carb Surplus Yesterday* → **Morning Glycogen & Fat-Burn Circuit** + high-protein/low-carb breakfast target.
+  - *Low Protein Yesterday (`< 78%` target)* → **Morning Muscle-Sparing Mobility & Cuff Flow** + protein-first morning target.
+  - *Well-Fueled & Recovered* → **Progressive Cindy AMRAP**, **Full-Body Strength**, or **Weekend Cricket Bat & Bowl Primer**.
+  - Includes a **↻ AI Refresh** button powered by Gemini (`gemini-4-hydrogen` / `gemini-3.8-flash` / `gemini-3.5-flash-lite`) to craft custom 3D-guided morning circuits directly from yesterday's meals.
 
 ## Update on GitHub Pages
-Unzip `cindy-timer-pwa-v14.zip` and upload all 8 files to your `cindy-timer` repository root (overwriting v13). `sw.js` is bumped to `v14`, preserving all your saved workouts, diet logs, and Gemini API key.
+Unzip `cindy-timer-pwa-v16.zip` and upload all 8 files to your `cindy-timer` repository root (overwriting v15). `sw.js` is bumped to `v16` and keeps all saved logs and your Gemini API key intact.
