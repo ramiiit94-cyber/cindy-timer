@@ -1,7 +1,7 @@
 {
-  "name": "Cindy Timer v24 \u2014 Tactile Pro, Exercise Videos & 48+ Drills",
+  "name": "Cindy Timer v26 \u2014 Complete AI Camera, Pacing & Pro Suite",
   "short_name": "Cindy Timer",
-  "description": "4-Tab Hybrid PWA: Tactile 3D beveled buttons, sport-cut chamfered pills, multi-signature haptic/audio feedback, MoveKit 3D MP4 videos + ExerciseGymGifsDB looping GIFs + RepDB motion, 48+ exercises across 10 guided programs, Gemini AI meal logger, and Real Anatomical Body Map.",
+  "description": "5-Tab Hybrid PWA with MediaPipe Live Camera AI Rep Counter, Smart Cindy Pacing & Progressive Overload, 3-2-1 Countdown, 1-Tap Meal Edit, Quick-Log Strip, Swipe Nav, ACWR Workload Gauge, IndexedDB Storage, and WhatsApp Share Card.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

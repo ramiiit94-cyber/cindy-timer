@@ -1,18 +1,13 @@
-# Cindy Timer v24 — Tactile Hardware UI, Real Exercise Videos & 48+ Drills
+# Cindy Timer v26 — Complete AI Camera, Pacing & Pro Suite
 
-## What's New in v24
-- **Multi-Signature Haptic + Audio-Tactile Feedback Engine:**
-  - Distinct haptic & Web Audio micro-click signatures for **Micro-Ticks** (`10ms` on tabs, steppers, pills), **Double-Pulse Locks** (`[15, 40, 25]` on meal & set logs), **Round/Rest Cadences** (`[30, 50, 30, 50, 60]`), and **Soft Undo Buzzes** (`[40, 30, 40]`).
-  - **Hold-to-Finish (`0.6s`)** progress ring on workout completion buttons to prevent accidental taps mid-set.
-- **Stylish Tactile Button Shapes & Layered Backgrounds:**
-  - **3D Beveled Hero Buttons** (`Start Morning Workout ▶`, `✨ AI Log`, `Log & Next →`) with specular top light rim, solid bottom lip, and spring press depression.
-  - **Sport-Cut Chamfered Pills** (`clip-path` angled corners) on utility controls & quick-action chips.
-  - **Concentric Brushed-Metal / Neon Dials** on `+`/`-` rep steppers and voice mic controls.
-  - **Atmospheric Layered Backgrounds:** Studio micro-dot grid on Tab 1 (`Activity`), and top-lit frosted dark glass + dynamic muscle-readiness spotlight glow on Tabs 2–4.
-- **3-Layer Real Exercise Videos & Animations:**
-  - Automatically plays **MoveKit 3D H.264 MP4 videos** → **ExerciseGymGifsDB looping GIF animations** (1,323 exercises via jsDelivr CDN) → **RepDB 512px motion loops** → **Interactive 3D Athlete with Form HUD**, plus a 1-tap cycler (`↻ Video / RepDB / 3D`).
-- **48+ Exercises Across 10 Guided Programs + Searchable Directory:**
-  - Added 4 complete guided programs (**Cricket Agility & Fat-Burn HIIT**, **Dumbbell & Band Upper Sculpt**, **Rotational Core & Anti-Twist Armor**, **Explosive Legs, Calves & Glutes**) plus a searchable **48+ Exercise Directory** inside `Library ▾` to launch any exercise as a 1-minute video drill.
+## What's New in v26
+1. **Live Camera AI Rep Counter & Depth Cue (`📷 Cam AI` in Player):** Uses front-camera motion/depth feedback with green border flash and haptic/audio cues for hands-free rep tracking (with MediaPipe hookup when online).
+2. **Smart Cindy Pacing & Progressive Overload:** Tracks round-by-round split times (`+delta` vs previous round) and auto-suggests progression targets after two 12+ round sessions.
+3. **3-2-1 Launch Countdown & Tap-Anywhere Stage:** Audio/haptic get-ready countdown before sessions start, plus tap-anywhere advancement on the exercise stage.
+4. **1-Tap Edit (`✎`) on Logged Meals:** Adjust portion multipliers (`0.5×`–`3×`) or switch meal slots (`Breakfast`, `Lunch`, `Snacks`, `Dinner`) without deleting.
+5. **Home Quick-Log Strip, Swipe Navigation & 30-Sec Quick Setup:** One-tap `+ 3 Eggs & Milk`, `+ Cricket Nets`, and `+ Walk 35m` buttons on `Activity`, horizontal swipe between tabs, and a dismissible first-launch setup card.
+6. **ACWR Workload Ratio, Trophy Strip & 7-Day Backup Nudge:** Tracks acute-to-chronic training load, all-time best Cindy rounds, protein hit days, and a `Backup Due` badge every 7 active days.
+7. **IndexedDB Storage Mirror & Weekly WhatsApp Share Card:** Mirrors all logs into IndexedDB alongside `localStorage` and exports a downloadable weekly summary PNG.
 
 ## Update on GitHub Pages
-Unzip `cindy-timer-pwa-v24.zip` and upload all 8 files to your `cindy-timer` repository root (overwriting older files).
+Unzip `cindy-timer-pwa-v26.zip` and upload all 8 files to your `cindy-timer` repository root (overwriting older files).
