@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Cindy Timer v17 — Human 3D Athlete</title>
+  <title>Cindy Timer v20 — Final Pro</title>
   <meta name="description" content="4-Tab Hybrid Design: Editorial Daylight Pro for Daily Activities & 3D Workouts + Stealth Obsidian & Amber for Nutrition, AI Coach Chat, and Complete Body & Muscle Recovery Analysis." />
   <meta name="theme-color" id="metaTheme" content="#f6f7f5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -371,6 +371,101 @@
       margin-bottom: 10px; flex-wrap: wrap;
     }
 
+    
+    /* ===== v19 REPDB ANIMATED POSE STAGE & DECLUTTERED TAB 1 ===== */
+    .repdb-stage {
+      position: relative; width: 100%; height: 100%; display: flex;
+      align-items: center; justify-content: center; overflow: hidden;
+      background: #f5f6f4;
+    }
+    [data-mode="obsidian"] .repdb-stage { background: #161920; }
+    .repdb-img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: contain; padding: 6px;
+      transition: opacity 0.65s ease-in-out;
+      user-select: none; -webkit-user-drag: none;
+    }
+    .repdb-img.peak { opacity: 0; }
+    .repdb-stage.show-peak .repdb-img.peak { opacity: 1; }
+    .repdb-phase-pill {
+      position: absolute; bottom: 9px; left: 10px; z-index: 4;
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 800;
+      background: rgba(17, 24, 39, 0.80); color: #ffffff; backdrop-filter: blur(6px);
+    }
+    .repdb-phase-dot {
+      width: 6px; height: 6px; border-radius: 50%; background: #10b981;
+    }
+    .repdb-credit {
+      text-align: center; font-size: 11px; color: var(--muted);
+      margin: 14px 0 4px;
+    }
+    .repdb-credit a { color: var(--accent-text); text-decoration: none; font-weight: 700; }
+    .mode-select {
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      border-radius: 10px; padding: 6px 9px; font-size: 11.5px; font-weight: 700;
+      cursor: pointer; outline: none;
+    }
+
+    
+    /* ===== v20 FINAL POLISH & BUG FIXES ===== */
+    .pose-row {
+      justify-content: flex-start;
+      padding: 2px 2px 5px;
+      scroll-padding-left: 4px;
+    }
+    .btn-nowrap {
+      white-space: nowrap !important;
+      flex-shrink: 0 !important;
+    }
+    /* Fix Tab 3 Chat Composer covered by bottom nav */
+    .chat-shell {
+      height: calc(100vh - 260px);
+      height: calc(100dvh - 260px);
+      min-height: 310px;
+      max-height: 540px;
+    }
+    .chat-actions-row {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px;
+    }
+    .chat-act-pill {
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--accent-text);
+      border-radius: 999px; padding: 6px 11px;
+      font-size: 11px; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .chat-act-pill.primary {
+      background: var(--accent); color: #0b0c0f; border-color: var(--accent);
+    }
+    .chat-act-pill:active { transform: scale(0.96); }
+    .browse-drawer {
+      margin-top: 10px; border: 1px solid var(--border);
+      border-radius: 14px; background: var(--surface-2); overflow: hidden;
+    }
+    .browse-drawer summary {
+      padding: 11px 13px; font-size: 12.5px; font-weight: 800;
+      cursor: pointer; list-style: none;
+      display: flex; align-items: center; justify-content: space-between;
+      color: var(--text);
+    }
+    .browse-drawer summary::-webkit-details-marker { display: none; }
+    .browse-drawer-body {
+      padding: 10px 12px 12px; border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .anat-wrap {
+      position: relative; display: flex; flex-direction: column; align-items: center;
+    }
+    .anat-tags {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin-top: 6px;
+    }
+    .anat-tag {
+      font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border);
+    }
+
     /* ===== FULL-SCREEN WORKOUT PLAYER ===== */
     .player-overlay {
       position: fixed; inset: 0; z-index: 80; display: none;
@@ -454,7 +549,7 @@
       <div class="brand">
         <div>
           <h1>Cindy Timer <span class="live-dot"></span></h1>
-          <small id="offlineStatus">v17 · Human 3D Athlete &amp; Coach</small>
+          <small id="offlineStatus">v20 · Final 4-Tab Pro</small>
         </div>
       </div>
       <div class="hdr-actions">
@@ -468,7 +563,7 @@
     </header>
 
     <div class="install-banner" id="installBanner">
-      <span><strong>Install Cindy Timer v17</strong> for full-screen offline workouts.</span>
+      <span><strong>Install Cindy Timer v20</strong> for full-screen offline workouts.</span>
       <button class="btn btn-accent btn-sm" id="btnInstallApp">Install</button>
     </div>
 
@@ -480,9 +575,18 @@
 
       <!-- SECTION 1: TODAY'S SESSION HERO (APPLE FITNESS+ / NIKE STUDIO STYLE) -->
       <div class="card">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-          <span class="sec-eyebrow"><span class="live-dot"></span> <span id="actEyebrow">TODAY'S SESSION</span></span>
-          <button class="btn btn-sm" onclick="openWorkoutsDrawer()">All Workouts ▾</button>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+          <span class="sec-eyebrow" style="margin-bottom:0;"><span class="live-dot"></span> <span id="actEyebrow">TODAY'S SESSION</span></span>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <select id="coachModeSelect" class="mode-select" onchange="setCoachAdapt(this.value)" aria-label="Workout Mode">
+              <option value="ai_auto">✨ AI Pick</option>
+              <option value="cricket">🏏 Cricket</option>
+              <option value="strength">💪 Strength</option>
+              <option value="neck">🧘 Neck Safe</option>
+              <option value="express">⚡ 10 Min</option>
+            </select>
+            <button class="btn btn-sm" onclick="openWorkoutsDrawer()">Library ▾</button>
+          </div>
         </div>
         <h2 class="hero-h2" id="actTitle">Post-Cindy Mix</h2>
         <div class="hero-meta" id="actMeta">16 min · Core &amp; Strength · ~95 kcal</div>
@@ -504,14 +608,7 @@
           <span style="color:var(--accent-text);font-size:11px;">Log →</span>
         </div>
 
-        <!-- Compact Coach Mode Pills -->
-        <div class="pose-row" style="margin-bottom:14px;">
-          <button class="pill active" data-adapt="ai_auto" onclick="setCoachAdapt('ai_auto')">✨ AI Pick</button>
-          <button class="pill" data-adapt="cricket" onclick="setCoachAdapt('cricket')">🏏 Cricket</button>
-          <button class="pill" data-adapt="strength" onclick="setCoachAdapt('strength')">💪 Strength</button>
-          <button class="pill" data-adapt="neck" onclick="setCoachAdapt('neck')">🧘 Neck Safe</button>
-          <button class="pill" data-adapt="express" onclick="setCoachAdapt('express')">⚡ 10 Min</button>
-        </div>
+
 
         <button class="btn-cta" onclick="startSelectedDayMain()">Start Morning Workout ▶</button>
         <div class="yest-bridge" id="yestMorningBox">
@@ -550,6 +647,7 @@
           <span style="font-weight:900;font-size:13px;color:var(--accent-text);">+1</span>
         </div>
       </div>
+      <div class="repdb-credit">Exercise data &amp; illustrations by <a href="https://repdb.co" target="_blank" rel="nofollow noopener noreferrer">RepDB (repdb.co)</a></div>
     </section>
 
     <!-- ===================================================================== -->
@@ -577,11 +675,14 @@
         <div class="bar-track" style="margin-bottom:0;"><div class="bar-fill" id="ntFatBar" style="width:0%;background:#ef4444;"></div></div>
       </div>
 
-      <!-- Smart Indian Food Search + AI Auto-Fill + Combos + Photo Scan -->
+      <!-- Streamlined Gemini AI Meal Logger + Collapsed 85+ Indian Food Catalog -->
       <div class="card">
         <div class="card-hdr">
-          <h3>Log Indian Meal</h3>
-          <button class="btn btn-sm" onclick="saveDayAsCustomCombo()">★ Save Combo</button>
+          <h3>✨ Gemini AI Log</h3>
+          <div style="display:flex;gap:5px;">
+            <button class="btn btn-sm btn-nowrap" onclick="repeatYesterdaysMeals()" title="Copy yesterday's meals into today">↻ Repeat Yesterday</button>
+            <button class="btn btn-sm btn-nowrap" onclick="saveDayAsCustomCombo()">★ Save Combo</button>
+          </div>
         </div>
 
         <div class="slot-tabs">
@@ -591,31 +692,38 @@
           <button class="slot-btn" data-meal="Dinner" onclick="setDietMeal('Dinner')">Dinner</button>
         </div>
 
-        <div class="pose-row" style="margin-bottom:10px;">
-          <span style="font-size:11.5px;color:var(--muted);font-weight:700;align-self:center;">Portion:</span>
-          <button class="pill" data-qty="0.5" onclick="setDietQty(0.5)">0.5×</button>
-          <button class="pill active" data-qty="1" onclick="setDietQty(1)">1×</button>
-          <button class="pill" data-qty="1.5" onclick="setDietQty(1.5)">1.5×</button>
-          <button class="pill" data-qty="2" onclick="setDietQty(2)">2×</button>
-          <button class="pill" data-qty="3" onclick="setDietQty(3)">3×</button>
-        </div>
-
-        <!-- 1-Tap Combos -->
-        <div class="pose-row" id="dietComboStrip" style="margin-bottom:10px;"></div>
-
-        <!-- Gemini Multi-Item / Full-Day Meal Parser + Search + Mic + Camera Scan -->
+        <!-- Instant Gemini Multi-Item / Full-Day Meal Parser -->
         <div class="search-row">
-          <input type="text" id="dietSearchInput" class="inp" placeholder="Type or speak full meal (e.g. 3 eggs, rice, carrot curry)..." oninput="renderFoodCatalog()" onkeydown="if(event.key==='Enter') aiAutoFillDish()" />
-          <button class="btn btn-accent btn-sm" onclick="aiAutoFillDish()" title="Gemini Auto-Calculate All Items">✨ AI Log</button>
+          <input type="text" id="dietSearchInput" class="inp" placeholder="3 eggs, curd rice, carrot curry..." oninput="onDietSearchType()" onkeydown="if(event.key==='Enter') aiAutoFillDish()" />
+          <button class="btn btn-accent btn-sm btn-nowrap" onclick="aiAutoFillDish()" title="Instant Gemini Auto-Log">✨ AI Log</button>
         </div>
-        <div style="display:flex;gap:6px;margin-bottom:8px;">
-          <button class="btn btn-sm" id="dietMicBtn" style="flex:1;" onclick="startVoiceMealLog()">🎙️ Speak Full Meal</button>
-          <label class="btn btn-sm" style="flex:1;margin:0;cursor:pointer;">📷 Scan Plate Photo<input type="file" accept="image/*" capture="environment" style="display:none;" onchange="scanMealPhoto(event)"/></label>
+
+        <div style="display:flex;gap:6px;margin-bottom:10px;">
+          <button class="btn btn-sm" id="dietMicBtn" style="flex:1;" onclick="startVoiceMealLog()">🎙️ Speak Meal</button>
+          <label class="btn btn-sm" style="flex:1;margin:0;cursor:pointer;">📷 Scan Plate<input type="file" accept="image/*" capture="environment" style="display:none;" onchange="scanMealPhoto(event)"/></label>
         </div>
 
         <div class="autofill-box" id="aiAutoFillBox"></div>
-        <div class="pose-row" id="dietCatChips"></div>
-        <div class="food-scroll" id="foodCatalogList"></div>
+
+        <!-- 1-Tap Combos -->
+        <div class="pose-row" id="dietComboStrip" style="margin-bottom:4px;"></div>
+
+        <!-- Collapsed 85+ Indian Foods Drawer (Opens automatically when browsing or searching) -->
+        <details class="browse-drawer" id="browseFoodsDrawer">
+          <summary><span>Browse 85+ Indian Foods</span><span style="color:var(--accent-text);font-size:11.5px;">Open ▾</span></summary>
+          <div class="browse-drawer-body">
+            <div class="pose-row" style="margin-bottom:8px;">
+              <span style="font-size:11.5px;color:var(--muted);font-weight:700;align-self:center;">Portion:</span>
+              <button class="pill" data-qty="0.5" onclick="setDietQty(0.5)">0.5×</button>
+              <button class="pill active" data-qty="1" onclick="setDietQty(1)">1×</button>
+              <button class="pill" data-qty="1.5" onclick="setDietQty(1.5)">1.5×</button>
+              <button class="pill" data-qty="2" onclick="setDietQty(2)">2×</button>
+              <button class="pill" data-qty="3" onclick="setDietQty(3)">3×</button>
+            </div>
+            <div class="pose-row" id="dietCatChips"></div>
+            <div class="food-scroll" id="foodCatalogList"></div>
+          </div>
+        </details>
       </div>
 
       <!-- Logged Meals & Honest Coach -->
@@ -2553,7 +2661,7 @@
       st.textContent = out.ok ? `✓ Connected (${out.model})` : `⚠ ${out.error}`;
     }
     function exportFullBackupJSON() {
-      const payload = { version: 'v15', config: state.config, history: loadHistory(), dietLogs: loadDietLogs(), dietGoal: loadDietGoal(), customFoods: loadCustomFoods(), customCombos: loadCustomCombos(), habits: loadHabits(), bodyMetrics: loadBodyMetrics() };
+      const payload = { version: 'v20', config: state.config, history: loadHistory(), dietLogs: loadDietLogs(), dietGoal: loadDietGoal(), customFoods: loadCustomFoods(), customCombos: loadCustomCombos(), habits: loadHabits(), bodyMetrics: loadBodyMetrics() };
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
       a.download = `cindy_backup_${localISO()}.json`; a.click();
     }
@@ -2583,7 +2691,7 @@
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js', { scope: './' })
-          .then(() => { document.getElementById('offlineStatus').textContent = 'v17 · Human 3D Ready'; })
+          .then(() => { document.getElementById('offlineStatus').textContent = 'v20 · Offline Ready'; })
           .catch(() => {});
       });
     }
@@ -2989,7 +3097,7 @@ Return ONLY a valid JSON array with no extra text:
         </div>
         ${pendingMultiItems.map((it, idx) => `
           <div class="parsed-item-row">
-            <div><span class="meal-tag-mini">${it.meal}</span><strong>${it.name}</strong> <span style="color:var(--muted);">(${it.unit})</span></div>
+            <div><span class="meal-tag-mini">${escapeHtml(it.meal)}</span><strong>${escapeHtml(it.name)}</strong> <span style="color:var(--muted);">(${escapeHtml(it.unit)})</span></div>
             <div style="text-align:right;white-space:nowrap;">
               <strong>${it.kcal} kcal</strong> · <span style="color:var(--accent-text);">${it.p}g P</span>
               <button class="btn btn-sm" style="padding:1px 6px;margin-left:4px;" onclick="pendingMultiItems.splice(${idx},1);renderMultiParsedBox(document.getElementById('aiAutoFillBox'),${usedGemini});">✕</button>
@@ -3375,7 +3483,7 @@ Return ONLY a valid JSON array with no extra text:
             ctx.font = '700 9.5px system-ui';
             const tw = ctx.measureText(text).width + 10;
             ctx.fillStyle = labelBg;
-            ctx.beginPath(); ctx.roundRect(tx - 4, ty - 13, tw, 16, 5); ctx.fill();
+            ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(tx - 4, ty - 13, tw, 16, 5); else ctx.rect(tx - 4, ty - 13, tw, 16); ctx.fill();
             ctx.fillStyle = labelFg;
             ctx.fillText(text, tx + 1, ty - 2);
           };
@@ -3415,7 +3523,7 @@ Return ONLY a valid JSON array with no extra text:
           const loadInfo = MUSCLE_LOAD_LABELS[slug] || ['Target Muscles', 80];
           const loadPct = Math.round(loadInfo[1] * (0.75 + 0.25 * e));
           ctx.fillStyle = labelBg;
-          ctx.beginPath(); ctx.roundRect(10, ch - 30, 178, 22, 8); ctx.fill();
+          ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(10, ch - 30, 178, 22, 8); else ctx.rect(10, ch - 30, 178, 22); ctx.fill();
           ctx.fillStyle = labelFg; ctx.font = '700 9.5px system-ui';
           ctx.fillText(`${loadInfo[0]} · ${loadPct}%`, 16, ch - 16);
           ctx.restore();
@@ -3486,6 +3594,648 @@ Return ONLY a valid JSON array with no extra text:
           <path d="M53 148 L64 148 L61 182 L55 182 Z" fill="#6b7280"/>
           <path d="M76 148 L87 148 L85 182 L79 182 Z" fill="#6b7280"/>
         </svg>`;
+      }
+    };
+
+
+    function escapeHtml(s) {
+      return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+    window.addEventListener('pagehide', () => {
+      try { if (handsFreeRec) handsFreeRec.stop(); } catch {}
+      clearInterval(tempoTimer);
+      unlockScreen();
+    });
+
+
+    // ===== v19 REPDB VISUAL STUDIO ENGINE (512PX ANIMATED START <-> PEAK MOTION LOOPS) =====
+    const REPDB_CDN_BASE = 'https://cdn.jsdelivr.net/npm/@repdb/exercises@2026.11.1';
+    const REPDB_GH_BASE = 'https://cdn.jsdelivr.net/gh/RepDB/exercise-dataset@main';
+
+    const REPDB_KEYWORDS = {
+      'chinup': ['chin-up', 'chin up'],
+      'pullup': ['pull-up', 'pull up'],
+      'scapular-pullups': ['scapular pull', 'pull-up'],
+      'str-iso-chinup': ['chin-up', 'chin up'],
+      'pushup': ['push-up', 'push up'],
+      'str-pike-pushup': ['pike push-up', 'pike push up'],
+      'str-floor-press': ['dumbbell floor press', 'floor press'],
+      'inchworm-walkout': ['inchworm', 'walkout'],
+      'air-squat': ['bodyweight squat', 'air squat', 'squat'],
+      'dumbbell-reverse-lunge': ['dumbbell reverse lunge', 'reverse lunge'],
+      'str-bulgarian-squat': ['bulgarian split squat', 'dumbbell split squat', 'split squat'],
+      'bat-split-drive': ['forward lunge', 'lunge'],
+      'bat-split-pop': ['split squat', 'jump squat'],
+      'glute-bridge': ['glute bridge'],
+      'dumbbell-rdl': ['dumbbell romanian deadlift', 'romanian deadlift'],
+      'dead-bug': ['dead bug'],
+      'bird-dog': ['bird dog', 'bird-dog'],
+      'forearm-plank': ['forearm plank', 'plank'],
+      'bicycle-crunch': ['bicycle crunch'],
+      'str-renegade-row': ['renegade row', 'dumbbell bent-over row'],
+      'str-farmer-calf': ['farmer walk', 'farmers carry', 'calf raise'],
+      'band-pull-apart': ['band pull-apart', 'band pull apart'],
+      'band-face-pull': ['band face pull', 'face pull'],
+      'band-external-rotation': ['band external rotation', 'external rotation'],
+      'band-no-money': ['external rotation', 'band pull-apart'],
+      'band-y-raise': ['y-raise', 'band front raise'],
+      'band-row': ['band row', 'seated band row'],
+      'dumbbell-reverse-fly': ['dumbbell reverse fly', 'bent-over reverse fly', 'rear delt fly'],
+      'dumbbell-scaption': ['dumbbell lateral raise', 'dumbbell front raise'],
+      'dumbbell-lateral-raise': ['dumbbell lateral raise', 'lateral raise'],
+      'dumbbell-bent-over-row': ['dumbbell bent-over row', 'dumbbell row'],
+      'side-lying-external-rotation': ['external rotation'],
+      'posture-carry': ['farmer walk', 'farmers carry'],
+      'cat-cow': ['cat-cow', 'cat cow'],
+      'thread-the-needle': ['thread the needle'],
+      'childs-pose-lat-reach': ['child pose', "child's pose"],
+      'chin-tucks': ['chin tuck', 'neck'],
+      'neck-tilt': ['neck stretch', 'neck'],
+      'wall-slides': ['wall slide', 'wall angel'],
+      'arm-circles': ['arm circle', 'shoulder circle'],
+      'bat-pallof-press': ['pallof press'],
+      'bat-wrist-roller': ['wrist curl', 'dumbbell wrist'],
+      'bowl-side-plank': ['side plank'],
+      'bowl-hamstring-march': ['single-leg glute bridge', 'glute bridge'],
+      'bowl-front-brace': ['single-leg romanian deadlift', 'single leg']
+    };
+
+    const repdbMap = {};
+    let repdbLoaded = false;
+    const repdbAnimTimers = {};
+
+    function stopRepDBAnim(key) {
+      if (repdbAnimTimers[key]) {
+        clearInterval(repdbAnimTimers[key]);
+        delete repdbAnimTimers[key];
+      }
+    }
+
+    function resolveRepDBImgUrl(relPath, baseUrl) {
+      if (!relPath) return '';
+      if (relPath.startsWith('http')) return relPath;
+      return `${baseUrl}/${relPath.replace(/^\/+/, '')}`;
+    }
+
+    async function loadRepDBCatalog() {
+      if (!navigator.onLine || repdbLoaded) return;
+      const sources = [
+        { json: `${REPDB_CDN_BASE}/exercises.json`, base: REPDB_CDN_BASE },
+        { json: `${REPDB_GH_BASE}/exercises.json`, base: REPDB_GH_BASE },
+        { json: 'https://exercise-dataset.com/exercises.json', base: 'https://exercise-dataset.com' }
+      ];
+      for (const src of sources) {
+        try {
+          const res = await fetch(src.json);
+          if (!res.ok) continue;
+          const data = await res.json();
+          const list = Array.isArray(data) ? data : (data.exercises || []);
+          if (!list.length) continue;
+
+          Object.keys(REPDB_KEYWORDS).forEach(slug => {
+            const keys = REPDB_KEYWORDS[slug];
+            let found = null;
+            // Exact or close English name / ID match
+            for (const k of keys) {
+              const kn = k.toLowerCase();
+              found = list.find(ex => {
+                const nm = (ex.name_en || (typeof ex.name === 'string' ? ex.name : ex.name?.en) || '').toLowerCase();
+                const id = (ex.id || '').toLowerCase();
+                return nm === kn || id === kn.replace(/\s+/g, '-') || id === kn.replace(/\s+/g, '_');
+              });
+              if (found) break;
+            }
+            if (!found) {
+              for (const k of keys) {
+                const kn = k.toLowerCase();
+                found = list.find(ex => {
+                  const nm = (ex.name_en || (typeof ex.name === 'string' ? ex.name : ex.name?.en) || '').toLowerCase();
+                  return nm.includes(kn);
+                });
+                if (found) break;
+              }
+            }
+            if (found && found.images && found.images.flat) {
+              const fl = found.images.flat;
+              const startPath = fl.start || fl.main || '';
+              const peakPath = fl.peak || '';
+              if (startPath) {
+                repdbMap[slug] = {
+                  id: found.id,
+                  name: found.name_en || (typeof found.name === 'string' ? found.name : found.name?.en) || slug,
+                  start: resolveRepDBImgUrl(startPath, src.base),
+                  peak: peakPath ? resolveRepDBImgUrl(peakPath, src.base) : ''
+                };
+              }
+            }
+          });
+
+          repdbLoaded = true;
+          // Refresh active Tab 1 stage immediately once RepDB loads!
+          if (state.homePreviewSlug) {
+            const lbl = document.getElementById('homeStageLabel');
+            const curName = lbl ? lbl.textContent.split('·')[0].trim() : 'Exercise';
+            setHomePose(state.homePreviewSlug, curName);
+          }
+          if (state.playerOpen) {
+            state.mountedSlug = null;
+            refreshPlayerExercise();
+          }
+          return;
+        } catch {}
+      }
+    }
+
+    // Smooth animated RepDB Start <-> Peak crossfade player (works identically on Tab 1 Hero & Active Player)
+    function mountRepDBMotion(container, slug, heightPx = 256, loopKey = 'home') {
+      stopStudio3D(loopKey);
+      stopRepDBAnim(loopKey);
+      const item = repdbMap[slug];
+      if (!item || !item.start) {
+        mount3DMannequin(container, slug, heightPx, loopKey);
+        return false;
+      }
+
+      const hasTwoPoses = Boolean(item.peak && item.peak !== item.start);
+      container.innerHTML = `
+        <div class="repdb-stage" style="height:${heightPx}px;">
+          <img class="repdb-img start" src="${item.start}" alt="${escapeHtml(item.name)} start" />
+          ${hasTwoPoses ? `<img class="repdb-img peak" src="${item.peak}" alt="${escapeHtml(item.name)} peak" />` : ''}
+          <span class="repdb-phase-pill">
+            <span class="repdb-phase-dot"></span>
+            <span class="repdb-phase-txt">${hasTwoPoses ? 'Start Pose' : 'Hold / Stretch'}</span>
+          </span>
+        </div>
+      `;
+
+      const stage = container.querySelector('.repdb-stage');
+      const startImg = container.querySelector('.repdb-img.start');
+      const phaseTxt = container.querySelector('.repdb-phase-txt');
+
+      startImg.onerror = () => {
+        stopRepDBAnim(loopKey);
+        mount3DMannequin(container, slug, heightPx, loopKey);
+      };
+
+      if (hasTwoPoses) {
+        let isPeak = false;
+        const tickMs = () => (loopKey === 'player' && state.slowMo) ? 2400 : 1250;
+        const runLoop = () => {
+          stopRepDBAnim(loopKey);
+          repdbAnimTimers[loopKey] = setInterval(() => {
+            if (!document.body.contains(stage)) { stopRepDBAnim(loopKey); return; }
+            isPeak = !isPeak;
+            stage.classList.toggle('show-peak', isPeak);
+            if (phaseTxt) phaseTxt.textContent = isPeak ? 'Peak Rep' : 'Start Pose';
+          }, tickMs());
+        };
+        runLoop();
+      }
+      return true;
+    }
+
+    // Override setHomePose on Tab 1 to use RepDB Motion first (with clean 3D fallback for cricket-only drills)
+    setHomePose = function(slug, label) {
+      state.homePreviewSlug = slug;
+      const hasRep = Boolean(repdbMap[slug] && navigator.onLine && state.prefer3DVideo);
+      const lbl = document.getElementById('homeStageLabel');
+      if (lbl) lbl.textContent = `${label} · ${hasRep ? 'RepDB Motion' : '3D Studio'}`;
+      document.querySelectorAll('[data-pslug]').forEach(b => b.classList.toggle('active', b.dataset.pslug === slug));
+      const box = document.getElementById('home3DStage');
+      if (!box) return;
+      if (hasRep) mountRepDBMotion(box, slug, 256, 'home');
+      else mount3DMannequin(box, slug, 256, 'home');
+    };
+
+    // Override mountPlayerStage so Active Workout Player also uses RepDB Motion first with 1-tap toggle to 3D Model
+    mountPlayerStage = function(slug, title) {
+      const key = `${slug}|${state.prefer3DVideo}|${Boolean(repdbMap[slug])}`;
+      if (state.mountedSlug === key) return;
+      state.mountedSlug = key;
+      const mount = document.getElementById('plStageMount');
+      const hasRep = Boolean(slug && repdbMap[slug] && navigator.onLine);
+      const ytUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(title + ' proper form shorts')}`;
+
+      document.getElementById('plVideoStrip').innerHTML = `
+        <span style="font-size:12px;font-weight:700;">${state.prefer3DVideo && hasRep ? 'RepDB Motion Loop' : 'Interactive 3D Athlete'}</span>
+        <div style="display:flex;gap:6px;">
+          ${hasRep ? `<button class="btn btn-sm" onclick="state.prefer3DVideo=!state.prefer3DVideo;state.mountedSlug=null;refreshPlayerExercise();">${state.prefer3DVideo ? '3D Model' : 'RepDB Motion'}</button>` : ''}
+          <a class="btn btn-sm" style="text-decoration:none;" href="${ytUrl}" target="_blank" rel="noopener noreferrer">▶ Form Video</a>
+        </div>`;
+
+      if (state.prefer3DVideo && hasRep) {
+        mountRepDBMotion(mount, slug, 264, 'player');
+      } else {
+        stopRepDBAnim('player');
+        mount3DMannequin(mount, slug, 264, 'player');
+      }
+    };
+
+    // Sync compact dropdown with coachAdapt state
+    const _v18SetCoachAdapt = setCoachAdapt;
+    setCoachAdapt = function(m) {
+      _v18SetCoachAdapt(m);
+      const sel = document.getElementById('coachModeSelect');
+      if (sel && sel.value !== m) sel.value = m;
+    };
+
+    const _v18ClosePlayer = closePlayer;
+    closePlayer = function() {
+      stopRepDBAnim('player');
+      _v18ClosePlayer();
+    };
+
+    // Kick off RepDB catalog load right away
+    loadRepDBCatalog();
+
+
+
+    // ===== v20 FINAL BUG FIXES & PRO UPGRADES =====
+
+    // FIX 1: Unified Calorie Burn Calculation (eliminates 120 vs 150 kcal mismatch between Tabs 1/2 and Tab 4!)
+    function getEntryBurnKcal(h) {
+      if (!h) return 0;
+      if (typeof h.kcal === 'number' && !isNaN(h.kcal)) return Math.round(h.kcal);
+      return Math.max(120, Math.round((h.rounds || 0) * 18 + (h.all || 0) * 0.5));
+    }
+    getTotalBurnForISO = function(iso) {
+      return loadHistory().reduce((sum, h) => sum + (h.isoDate === iso ? getEntryBurnKcal(h) : 0), 0);
+    };
+
+    // FIX 2: Add missing 3D floor/mobility poses (forearm-plank, bowl-side-plank, chin-tucks, neck-tilt, wall-slides, etc.)
+    const _v19Get3DPose = get3DPose;
+    get3DPose = function(slug, e, phase) {
+      const L = (a, b, t) => a + (b - a) * t;
+      let p = _v19Get3DPose(slug, e, phase);
+      if (slug === 'forearm-plank') {
+        p.camYaw = 0.72; p.prop = { type: 'mat' };
+        p.lFt = [-0.12, 0.04, -0.82]; p.rFt = [0.12, 0.04, -0.82];
+        p.lKn = [-0.12, 0.18, -0.40]; p.rKn = [0.12, 0.18, -0.40];
+        p.pelvis = [0, 0.32 + Math.sin(phase * Math.PI * 2) * 0.015, -0.02];
+        p.lHip = [-0.12, p.pelvis[1], -0.02]; p.rHip = [0.12, p.pelvis[1], -0.02];
+        p.chest = [0, 0.36, 0.34]; p.neck = [0, 0.38, 0.52]; p.head = [0, 0.39, 0.67];
+        p.lSh = [-0.20, 0.34, 0.46]; p.rSh = [0.20, 0.34, 0.46];
+        p.lEl = [-0.20, 0.05, 0.46]; p.rEl = [0.20, 0.05, 0.46];
+        p.lHa = [-0.13, 0.05, 0.72]; p.rHa = [0.13, 0.05, 0.72];
+      } else if (slug === 'bowl-side-plank') {
+        p.camYaw = 0.42; p.prop = { type: 'mat' };
+        p.lFt = [-0.78, 0.06, 0]; p.rFt = [-0.78, L(0.14, 0.40, e), 0];
+        p.lKn = [-0.38, 0.14, 0]; p.rKn = [-0.38, L(0.22, 0.36, e), 0];
+        p.pelvis = [0.02, 0.26, 0]; p.lHip = [0.02, 0.22, 0]; p.rHip = [0.02, 0.32, 0];
+        p.chest = [0.38, 0.36, 0]; p.neck = [0.56, 0.40, 0]; p.head = [0.70, 0.44, 0];
+        p.lSh = [0.44, 0.30, 0]; p.lEl = [0.44, 0.05, 0]; p.lHa = [0.44, 0.05, 0.26];
+        p.rSh = [0.44, 0.48, 0]; p.rEl = [0.44, 0.72, 0]; p.rHa = [0.44, 0.94, 0];
+      } else if (slug === 'chin-tucks' || slug === 'neck-tilt') {
+        p.camYaw = slug === 'chin-tucks' ? 1.15 : 0.18;
+        if (slug === 'chin-tucks') p.head = [0, 1.62, L(0.12, -0.02, e)];
+        else p.head = [L(-0.11, 0.11, e), 1.58, 0];
+      } else if (slug === 'wall-slides') {
+        p.camYaw = 0.22;
+        p.lEl = [L(-0.34, -0.42, e), L(1.18, 1.50, e), 0.02]; p.rEl = [L(0.34, 0.42, e), L(1.18, 1.50, e), 0.02];
+        p.lHa = [L(-0.40, -0.48, e), L(1.48, 1.82, e), 0.02]; p.rHa = [L(0.40, 0.48, e), L(1.48, 1.82, e), 0.02];
+      } else if (slug === 'childs-pose-lat-reach') {
+        p.camYaw = 0.72; p.prop = { type: 'mat' };
+        p.lFt = [-0.14, 0.04, -0.68]; p.rFt = [0.14, 0.04, -0.68];
+        p.lKn = [-0.16, 0.06, -0.28]; p.rKn = [0.16, 0.06, -0.28];
+        p.pelvis = [0, 0.24, -0.46]; p.lHip = [-0.14, 0.24, -0.46]; p.rHip = [0.14, 0.24, -0.46];
+        p.chest = [0, 0.22, -0.06]; p.neck = [0, 0.18, 0.18]; p.head = [0, 0.14, 0.34];
+        const side = L(-0.22, 0.22, e);
+        p.lSh = [-0.18, 0.20, 0.14]; p.rSh = [0.18, 0.20, 0.14];
+        p.lEl = [-0.18 + side * 0.5, 0.10, 0.46]; p.rEl = [0.18 + side * 0.5, 0.10, 0.46];
+        p.lHa = [-0.16 + side, 0.05, 0.78]; p.rHa = [0.16 + side, 0.05, 0.78];
+      }
+      return p;
+    };
+
+    // FIX 3: Hide the "Yesterday's Food" Morning Box when previewing non-today days on Tab 1
+    const _v19RenderActivity = renderActivityTab;
+    renderActivityTab = function() {
+      _v19RenderActivity();
+      const todayIdx = (new Date().getDay() + 6) % 7;
+      const yBox = document.getElementById('yestMorningBox');
+      if (yBox) {
+        yBox.style.display = (state.selectedDay === todayIdx) ? 'block' : 'none';
+      }
+    };
+
+    // FIX 4: Tab 2 Instant Auto-Log with 1-Tap Undo + Repeat Yesterday + Auto-Open Browse Drawer on Search
+    let lastAutoLoggedIds = [];
+
+    function onDietSearchType() {
+      renderFoodCatalog();
+      const q = (document.getElementById('dietSearchInput').value || '').trim();
+      const dr = document.getElementById('browseFoodsDrawer');
+      // Only auto-open the catalog drawer for short single-word lookups (not full multi-item sentences)
+      if (dr && q.length >= 2 && !q.includes(',') && q.split(/\s+/).length <= 2) {
+        dr.open = true;
+      }
+    }
+
+    function repeatYesterdaysMeals() {
+      const yIso = getYesterdayISO();
+      const logs = loadDietLogs();
+      const yEntries = logs[yIso] || [];
+      if (!yEntries.length) {
+        alert('No meals logged yesterday yet—log today’s meals and you can repeat them in 1 tap tomorrow!');
+        return;
+      }
+      if (!logs[dietState.isoDate]) logs[dietState.isoDate] = [];
+      const addedIds = [];
+      yEntries.forEach(e => {
+        const eid = Date.now() + Math.random();
+        addedIds.push(eid);
+        logs[dietState.isoDate].push({ ...e, entryId: eid });
+      });
+      localStorage.setItem(DIET_LOGS_KEY, JSON.stringify(logs));
+      lastAutoLoggedIds = addedIds;
+      chime();
+      renderNutritionTab();
+      renderActivityTab();
+      const box = document.getElementById('aiAutoFillBox');
+      if (box) {
+        box.classList.add('show');
+        box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span><strong>✓ Repeated ${yEntries.length} items from yesterday!</strong></span>
+          <button class="btn btn-sm btn-nowrap" onclick="undoLastAutoLog()">↺ Undo</button>
+        </div>`;
+      }
+    }
+
+    function undoLastAutoLog() {
+      if (!lastAutoLoggedIds.length) return;
+      const idSet = new Set(lastAutoLoggedIds);
+      const logs = loadDietLogs();
+      if (logs[dietState.isoDate]) {
+        logs[dietState.isoDate] = logs[dietState.isoDate].filter(e => !idSet.has(e.entryId));
+        localStorage.setItem(DIET_LOGS_KEY, JSON.stringify(logs));
+      }
+      lastAutoLoggedIds = [];
+      const box = document.getElementById('aiAutoFillBox');
+      if (box) box.classList.remove('show');
+      renderNutritionTab();
+      renderActivityTab();
+    }
+
+    // Upgrade renderMultiParsedBox -> Instant Auto-Log! Saves immediately with a clear breakdown + Undo button!
+    renderMultiParsedBox = function(box, usedGemini) {
+      if (!pendingMultiItems.length) {
+        box.innerHTML = 'Could not parse items—try typing e.g. "2 chapatis and egg curry".';
+        return;
+      }
+      const logs = loadDietLogs();
+      if (!logs[dietState.isoDate]) logs[dietState.isoDate] = [];
+      const custom = loadCustomFoods();
+      const loggedItems = [...pendingMultiItems];
+      const addedIds = [];
+
+      loggedItems.forEach(it => {
+        const eid = Date.now() + Math.random();
+        addedIds.push(eid);
+        logs[dietState.isoDate].push({
+          entryId: eid,
+          meal: it.meal || dietState.meal,
+          name: it.name,
+          unit: it.unit,
+          kcal: it.kcal,
+          p: it.p,
+          c: it.c,
+          f: it.f
+        });
+        if (![...custom, ...DEFAULT_INDIAN_FOODS].some(f => f.name.toLowerCase() === it.name.toLowerCase())) {
+          custom.unshift({ id: 'cust_' + Date.now() + Math.random(), cat: 'Custom', name: it.name, unit: it.unit, kcal: it.kcal, p: it.p, c: it.c, f: it.f });
+        }
+      });
+
+      localStorage.setItem(DIET_LOGS_KEY, JSON.stringify(logs));
+      localStorage.setItem(DIET_CUSTOM_KEY, JSON.stringify(custom.slice(0, 50)));
+      lastAutoLoggedIds = addedIds;
+      pendingMultiItems = [];
+      document.getElementById('dietSearchInput').value = '';
+
+      const totK = Math.round(loggedItems.reduce((s, x) => s + x.kcal, 0));
+      const totP = +(loggedItems.reduce((s, x) => s + x.p, 0)).toFixed(1);
+
+      box.classList.add('show');
+      box.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+          <div>
+            <strong style="color:#10b981;">✓ ${usedGemini ? 'Gemini Logged' : 'Auto-Logged'} ${loggedItems.length} item${loggedItems.length > 1 ? 's' : ''}</strong>
+            <div style="font-size:11px;color:var(--accent-text);font-weight:800;">+${totK} kcal · +${totP}g Protein</div>
+          </div>
+          <button class="btn btn-sm btn-nowrap" onclick="undoLastAutoLog()">↺ Undo</button>
+        </div>
+        ${loggedItems.map(it => `
+          <div class="parsed-item-row">
+            <div><span class="meal-tag-mini">${escapeHtml(it.meal)}</span><strong>${escapeHtml(it.name)}</strong> <span style="color:var(--muted);">(${escapeHtml(it.unit)})</span></div>
+            <div style="white-space:nowrap;"><strong>${it.kcal} kcal</strong> · <span style="color:var(--accent-text);">${it.p}g P</span></div>
+          </div>
+        `).join('')}
+      `;
+      chime();
+      renderNutritionTab();
+      renderActivityTab();
+    };
+
+    // FIX 5: Tab 3 (AI Coach) 1-Tap Inline Action Buttons (Log Suggested Meal / Start Recovery Drill straight from Chat!)
+    function quickLogFromCoach(name, unit, kcal, p, c, f, mealSlot = 'Dinner') {
+      const logs = loadDietLogs();
+      const iso = localISO();
+      if (!logs[iso]) logs[iso] = [];
+      logs[iso].push({ entryId: Date.now() + Math.random(), meal: mealSlot, name, unit, kcal, p, c, f });
+      localStorage.setItem(DIET_LOGS_KEY, JSON.stringify(logs));
+      chime();
+      renderNutritionTab();
+      renderActivityTab();
+      chatHistory.push({ role: 'ai', html: `✓ Logged <strong>${escapeHtml(name)}</strong> (${kcal} kcal · ${p}g P) to today's ${mealSlot}!` });
+      renderCoachTab();
+    }
+
+    function buildCoachInlineActions(q, replyText) {
+      const txt = (q + ' ' + replyText).toLowerCase();
+      const btns = [];
+      if (txt.includes('egg') || txt.includes('protein') || txt.includes('dinner') || txt.includes('phulka')) {
+        btns.push(`<button class="chat-act-pill primary" onclick="quickLogFromCoach('2 Phulkas + Egg Curry','2 phulkas + 2 eggs',495,21,48,22.6,'Dinner')">+ Log 2 Phulkas &amp; Egg Curry</button>`);
+        btns.push(`<button class="chat-act-pill" onclick="quickLogFromCoach('3 Boiled Eggs','3 large eggs',234,18.9,1.8,15.9,'Snacks')">+ Log 3 Boiled Eggs</button>`);
+      }
+      if (txt.includes('chicken') || txt.includes('fish')) {
+        btns.push(`<button class="chat-act-pill" onclick="quickLogFromCoach('Homestyle Chicken Curry','1 katori (150 g)',265,26,6,15,'Dinner')">+ Log Chicken Curry</button>`);
+      }
+      if (txt.includes('neck') || txt.includes('sore') || txt.includes('arm') || txt.includes('recovery') || txt.includes('mobility')) {
+        btns.push(`<button class="chat-act-pill" onclick="launchGuidedRoutine('bodyweight')">▶ Start 6m Neck Relief</button>`);
+      }
+      if (txt.includes('cindy') || txt.includes('cricket')) {
+        btns.push(`<button class="chat-act-pill" onclick="launchGuidedRoutine('cricket_bat')">▶ Start Cricket Batting</button>`);
+      }
+      return btns.length ? `<div class="chat-actions-row">${btns.slice(0, 2).join('')}</div>` : '';
+    }
+
+    sendCoachQuestion = async function() {
+      const inp = document.getElementById('coachChatInput');
+      const q = inp.value.trim(); if (!q) return;
+      inp.value = '';
+      chatHistory.push({ role: 'user', html: escapeHtml(q) });
+      renderCoachTab();
+
+      const apiKey = (localStorage.getItem(GEMINI_KEY_STORE) || '').trim();
+      const goal = loadDietGoal(), entries = loadDietLogs()[localISO()] || [];
+      const prot = Math.round(entries.reduce((s, e) => s + e.p, 0));
+      const eaten = Math.round(entries.reduce((s, e) => s + e.kcal, 0));
+      const rec = computeMuscleRecovery();
+
+      if (apiKey && navigator.onLine) {
+        chatHistory.push({ role: 'ai', html: '<span style="color:var(--accent);">Thinking...</span>' });
+        renderCoachTab();
+        const prompt = `Concise Indian fitness & cricket coach. Live data: Cindy ${state.config.pull}/${state.config.push}/${state.config.squat}, Weight ${state.config.weightKg}kg, Eaten ${eaten}/${goal.kcal} kcal, Protein ${prot}/${goal.prot}g, Recovery Chest ${rec.Chest}%, Lats ${rec.Lats}%. Question: "${q}". Reply in 3-4 short crisp bullet points.`;
+        const out = await callGeminiSmart(apiKey, prompt);
+        const bodyHtml = out.ok
+          ? escapeHtml(out.text).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>')
+          : `<strong>Offline Coach:</strong> ${offlineReply(q, eaten, prot, goal, rec)}`;
+        chatHistory[chatHistory.length - 1].html = bodyHtml + buildCoachInlineActions(q, out.ok ? out.text : bodyHtml);
+        renderCoachTab();
+      } else {
+        const reply = offlineReply(q, eaten, prot, goal, rec);
+        chatHistory.push({ role: 'ai', html: reply + buildCoachInlineActions(q, reply) });
+        renderCoachTab();
+      }
+    };
+
+    // FIX 6: Tab 4 (Body) Unified Burn Math + Shaded Anatomical Musculature SVG + Amber Area Weight Chart + 7-Day Burn Chart
+    const _v19RenderBody = renderBodyTab;
+    renderBodyTab = function() {
+      _v19RenderBody();
+      const rec = computeMuscleRecovery();
+      const col = (p) => p >= 85 ? '#10b981' : (p >= 60 ? '#f59e0b' : '#ef4444');
+      const colDark = (p) => p >= 85 ? '#065f46' : (p >= 60 ? '#92400e' : '#991b1b');
+
+      // 1. Shaded Anatomical Front & Back Musculature SVGs + Direct % Callout Badges
+      const fEl = document.getElementById('heatmapFront');
+      const bEl = document.getElementById('heatmapBack');
+      if (fEl) {
+        fEl.innerHTML = `<div class="anat-wrap">
+          <svg viewBox="0 0 140 192" width="118">
+            <defs>
+              <linearGradient id="fgSh" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${col(rec.Shoulders)}"/><stop offset="100%" stop-color="${colDark(rec.Shoulders)}"/></linearGradient>
+              <linearGradient id="fgCh" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${col(rec.Chest)}"/><stop offset="100%" stop-color="${colDark(rec.Chest)}"/></linearGradient>
+              <linearGradient id="fgCo" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${col(rec.Core)}"/><stop offset="100%" stop-color="${colDark(rec.Core)}"/></linearGradient>
+              <linearGradient id="fgQu" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${col(rec.Quads)}"/><stop offset="100%" stop-color="${colDark(rec.Quads)}"/></linearGradient>
+              <linearGradient id="fgBase" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4b5563"/><stop offset="100%" stop-color="#1f2937"/></linearGradient>
+            </defs>
+            <ellipse cx="70" cy="19" rx="11" ry="13" fill="url(#fgBase)"/>
+            <path d="M58 31 L82 31 L88 41 L52 41 Z" fill="url(#fgBase)"/>
+            <ellipse cx="42" cy="48" rx="11" ry="13" fill="url(#fgSh)"/>
+            <ellipse cx="98" cy="48" rx="11" ry="13" fill="url(#fgSh)"/>
+            <path d="M48 40 Q70 43 69 62 Q53 64 46 53 Z" fill="url(#fgCh)"/>
+            <path d="M92 40 Q70 43 71 62 Q87 64 94 53 Z" fill="url(#fgCh)"/>
+            <rect x="55" y="65" width="13" height="9" rx="3" fill="url(#fgCo)"/>
+            <rect x="72" y="65" width="13" height="9" rx="3" fill="url(#fgCo)"/>
+            <rect x="55" y="76" width="13" height="9" rx="3" fill="url(#fgCo)"/>
+            <rect x="72" y="76" width="13" height="9" rx="3" fill="url(#fgCo)"/>
+            <rect x="56" y="87" width="12" height="9" rx="3" fill="url(#fgCo)"/>
+            <rect x="72" y="87" width="12" height="9" rx="3" fill="url(#fgCo)"/>
+            <path d="M34 58 L44 60 L40 86 L31 83 Z" fill="url(#fgBase)"/>
+            <path d="M106 58 L96 60 L100 86 L109 83 Z" fill="url(#fgBase)"/>
+            <path d="M31 87 L39 88 L35 113 L28 111 Z" fill="url(#fgBase)"/>
+            <path d="M109 87 L101 88 L105 113 L112 111 Z" fill="url(#fgBase)"/>
+            <path d="M49 100 L68 100 L65 144 L51 144 Z" fill="url(#fgQu)"/>
+            <path d="M72 100 L91 100 L89 144 L75 144 Z" fill="url(#fgQu)"/>
+            <path d="M52 148 L64 148 L61 184 L55 184 Z" fill="url(#fgBase)"/>
+            <path d="M76 148 L88 148 L85 184 L79 184 Z" fill="url(#fgBase)"/>
+          </svg>
+          <div class="anat-tags">
+            <span class="anat-tag" style="color:${col(rec.Shoulders)};">Sh ${rec.Shoulders}%</span>
+            <span class="anat-tag" style="color:${col(rec.Chest)};">Chest ${rec.Chest}%</span>
+            <span class="anat-tag" style="color:${col(rec.Quads)};">Quads ${rec.Quads}%</span>
+          </div>
+        </div>`;
+      }
+      if (bEl) {
+        bEl.innerHTML = `<div class="anat-wrap">
+          <svg viewBox="0 0 140 192" width="118">
+            <defs>
+              <linearGradient id="bgTr" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${col(rec['Upper Back'])}"/><stop offset="100%" stop-color="${colDark(rec['Upper Back'])}"/></linearGradient>
+              <linearGradient id="bgLa" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${col(rec.Lats)}"/><stop offset="100%" stop-color="${colDark(rec.Lats)}"/></linearGradient>
+              <linearGradient id="bgGl" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${col(rec.Glutes)}"/><stop offset="100%" stop-color="${colDark(rec.Glutes)}"/></linearGradient>
+              <linearGradient id="bgBase" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4b5563"/><stop offset="100%" stop-color="#1f2937"/></linearGradient>
+            </defs>
+            <ellipse cx="70" cy="19" rx="11" ry="13" fill="url(#bgBase)"/>
+            <path d="M51 34 L89 34 L95 53 L70 64 L45 53 Z" fill="url(#bgTr)"/>
+            <ellipse cx="40" cy="48" rx="9" ry="12" fill="url(#bgTr)"/>
+            <ellipse cx="100" cy="48" rx="9" ry="12" fill="url(#bgTr)"/>
+            <path d="M46 54 L68 65 L64 93 L51 87 Z" fill="url(#bgLa)"/>
+            <path d="M94 54 L72 65 L76 93 L89 87 Z" fill="url(#bgLa)"/>
+            <ellipse cx="59" cy="105" rx="12" ry="13" fill="url(#bgGl)"/>
+            <ellipse cx="81" cy="105" rx="12" ry="13" fill="url(#bgGl)"/>
+            <path d="M50 119 L67 119 L65 146 L52 146 Z" fill="url(#bgGl)" opacity="0.85"/>
+            <path d="M73 119 L90 119 L88 146 L75 146 Z" fill="url(#bgGl)" opacity="0.85"/>
+            <path d="M52 150 L64 150 L61 184 L55 184 Z" fill="url(#bgBase)"/>
+            <path d="M76 150 L88 150 L85 184 L79 184 Z" fill="url(#bgBase)"/>
+          </svg>
+          <div class="anat-tags">
+            <span class="anat-tag" style="color:${col(rec['Upper Back'])};">Traps ${rec['Upper Back']}%</span>
+            <span class="anat-tag" style="color:${col(rec.Lats)};">Lats ${rec.Lats}%</span>
+            <span class="anat-tag" style="color:${col(rec.Glutes)};">Glutes ${rec.Glutes}%</span>
+          </div>
+        </div>`;
+      }
+
+      // 2. Unified Burn Numbers (exact match with Tabs 1 & 2!)
+      const hist = loadHistory(), todayIso = localISO();
+      const last7Arr = Array.from({ length: 7 }, (_, i) => {
+        const d = new Date(); d.setDate(d.getDate() - (6 - i));
+        return { iso: localISO(d), lbl: d.toLocaleDateString(undefined, { weekday: 'short' }).slice(0, 3) };
+      });
+      const last7Set = new Set(last7Arr.map(x => x.iso));
+      let tBurn = 0, wBurn = 0, wSec = 0;
+      hist.forEach(h => {
+        const b = getEntryBurnKcal(h);
+        if (h.isoDate === todayIso) tBurn += b;
+        if (last7Set.has(h.isoDate)) { wBurn += b; wSec += (h.sec || ((h.rounds || 0) * 100) || 600); }
+      });
+      document.getElementById('anTodayBurn').textContent = tBurn;
+      document.getElementById('anWeekBurn').textContent = wBurn;
+      document.getElementById('anWeekMins').textContent = `${Math.round(wSec / 60)}m`;
+
+      // Update Workout History rows with unified burn kcal
+      document.getElementById('historyList').innerHTML = hist.length === 0
+        ? '<p style="font-size:12px;color:var(--muted);margin:0;">No workouts logged yet.</p>'
+        : hist.slice(0, 15).map(h => `<div class="food-row" style="margin-bottom:6px;">
+            <div><strong>${escapeHtml(h.date)} · ${escapeHtml(h.title || 'Cindy AMRAP')}</strong><small>${h.type === 'guided' ? `${h.exercisesDone}/${h.totalExercises} moves` : `${h.rounds} Rds (${h.all} reps)`} · 🔥 ${getEntryBurnKcal(h)} kcal</small></div>
+            <button class="btn btn-sm" onclick="deleteHistory(${h.id})">✕</button>
+          </div>`).join('');
+
+      // 3. Smooth Amber Area Weight Trend Chart
+      const pts = loadBodyMetrics().slice(0, 8).reverse();
+      if (pts.length >= 2) {
+        const w = 320, h = 92, mn = Math.min(...pts.map(p => p.weight)) - 0.5, mx = Math.max(...pts.map(p => p.weight)) + 0.5;
+        const cs = pts.map((p, i) => ({ x: 24 + i * ((w - 48) / (pts.length - 1)), y: 66 - ((p.weight - mn) / Math.max(0.5, mx - mn)) * 44, p }));
+        const linePath = cs.map((c, i) => `${i === 0 ? 'M' : 'L'}${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
+        const areaPath = `${linePath} L${cs[cs.length-1].x.toFixed(1)},74 L${cs[0].x.toFixed(1)},74 Z`;
+        document.getElementById('bwTrendChart').innerHTML = `<svg viewBox="0 0 ${w} ${h}" width="100%">
+          <defs><linearGradient id="ambArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="0.34"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.02"/></linearGradient></defs>
+          <path d="${areaPath}" fill="url(#ambArea)"/>
+          <path d="${linePath}" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+          ${cs.map(c => `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4" fill="#f59e0b" stroke="#0b0c0f" stroke-width="1.5"/>
+            <text x="${c.x.toFixed(1)}" y="${(c.y-7).toFixed(1)}" text-anchor="middle" fill="#f9fafb" font-size="9" font-weight="700">${c.p.weight}</text>`).join('')}
+        </svg>`;
+      }
+
+      // 4. 7-Day Activity Burn Bar Chart inside fatigueChart (so it's never blank!)
+      const fc = document.getElementById('fatigueChart');
+      if (fc) {
+        const dayVals = last7Arr.map(d => ({ ...d, kcal: getTotalBurnForISO(d.iso) }));
+        const maxB = Math.max(150, ...dayVals.map(d => d.kcal));
+        const w = 320, barW = 24;
+        fc.innerHTML = `<div style="font-size:11px;color:var(--muted);font-weight:700;margin-bottom:4px;">7-Day Burn Trend (kcal)</div>
+          <svg viewBox="0 0 ${w} 92" width="100%">
+            ${dayVals.map((d, i) => {
+              const x = 18 + i * 42;
+              const bh = Math.max(4, Math.round((d.kcal / maxB) * 56));
+              const fill = d.kcal > 0 ? '#f59e0b' : '#272b36';
+              return `<rect x="${x}" y="${66 - bh}" width="${barW}" height="${bh}" rx="6" fill="${fill}"/>
+                ${d.kcal > 0 ? `<text x="${x + barW/2}" y="${62 - bh}" text-anchor="middle" fill="#fbbf24" font-size="8.5" font-weight="700">${d.kcal}</text>` : ''}
+                <text x="${x + barW/2}" y="82" text-anchor="middle" fill="#8b93a7" font-size="9">${d.lbl}</text>`;
+            }).join('')}
+          </svg>`;
       }
     };
 

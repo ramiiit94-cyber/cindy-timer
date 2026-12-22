@@ -1,7 +1,7 @@
 {
-  "name": "Cindy Timer v17 \u2014 Human 3D Athlete & Coach",
+  "name": "Cindy Timer v20 \u2014 Final 4-Tab Pro",
   "short_name": "Cindy Timer",
-  "description": "Human-Like 3D Athlete & Biomechanical Coach PWA: Anatomically sculpted 3D human athlete with natural skin/apparel/facial orientation, active muscle highlights, 360-degree orbit, Slow-Mo 0.5x, live joint-angle & cricket swing path HUD, Gemini Multi-Item Nutrition Parser, and Yesterday-Food Morning Routine Planner.",
+  "description": "Finalized 4-Tab Hybrid PWA: Editorial Daylight Pro Activity with RepDB Motion Loops, Stealth Obsidian & Amber Nutrition with Instant Gemini Auto-Log & Repeat Yesterday, AI Coach with 1-Tap Actions, and Shaded Anatomical Body Recovery & Trend Analytics.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
