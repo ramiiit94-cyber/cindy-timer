@@ -1,14 +1,15 @@
-# Cindy Timer v8 — Concept 3 Neon HUD PWA
+# Cindy Timer v11 Pro — Neon HUD, Smart AI Coach & Muscle Heatmap PWA
 
-## What's New & Fixed in v8
-- **Concept 3 Design (Dynamic Ambient Depth & Neon HUD):** Drifting cyan/emerald/violet ambient glow, subtle dot-grid background, frosted glass cards, glowing Hero HUD ring, **Mon–Sun Day Strip**, vertical **THE PATH** timeline, and a floating **4-Tab Bottom Navigation Bar** (`Plan`, `Library`, `Diet`, `Progress`).
-- **Fixed 1-Second Animation Reset Bug:** The timer tick now updates ONLY the clock and progress ring—so 3D videos and the interactive 3D mannequin loop smoothly from start to finish without ever twitching or restarting.
-- **Automatic 15-Second Rest & Prep Timer:** Automatically gives you a 15-second rest countdown between every guided exercise (with `+10s`, `Skip Rest →`, and voice announcements for the next move & equipment). Configurable in the ⚙️ Settings sheet.
-- **Decluttered Full-Screen Active Player:** Keeps the clock, progress bar, and full 3D video/model cleanly on one screen with collapsible Form Cues.
-- **All Data Preserved:** Keeps all your saved Cindy workouts, Indian Diet logs (43 dishes + custom dish adder), and PNG Scorecard.
+## What's New in v11 Pro
+- **Pro UI & Tactile Polish (Crisp SVG Icons):** Replaced raw header/bottom-nav emojis with glowing Lucide-style SVG vector icons, springy press animations, and a dark-vignette video stage frame so online 3D exercise videos blend seamlessly into the Neon HUD.
+- **Adaptive Smart AI Coach (`Plan` Tab + Chat Sheet):**
+  - **1-Tap Adaptation:** Choose `Normal`, `Neck Tight`, `Low Energy`, or `10 Min Only` to automatically adapt today's workout without breaking your green-circle streak.
+  - **Live Data-Driven Callouts:** Analyzes your 72-hour muscle recovery, remaining calories, and protein gap to give specific daily recommendations.
+  - **Ask Coach Chat:** Works 100% offline with a smart built-in coach, plus an optional **Gemini API Key** field in Settings to unlock live conversational AI Q&A.
+- **Interactive Front/Back Muscle Recovery Heatmap (`Progress` Tab):** Color-codes Chest, Lats, Shoulders, Core, Quads, Glutes, and Upper Back (Fresh / Recovering / Fatigued) using a 72-hour decay model from your logged workouts.
+- **Weight & Waist Tracker + Weekly Fat-Loss Projection:** Log weekly weight & waist with a trend chart and automatic 7-day average calorie deficit → projected weekly fat loss (`kg/wk`).
+- **1-Tap Indian Meal Combos + Voice-to-Log Mic:** Log full meals like *3 Eggs + Toned Milk*, *Curd Rice + Brinjal*, *Rice + Chicken/Fish Curry*, or *2 Phulkas + Egg Curry* in 1 tap—or tap the mic icon and speak your meal.
+- **Full JSON Backup & Restore:** Export and restore all workouts, diet logs, habits, and body metrics from Settings.
 
-## How to Update on GitHub Pages
-1. Unzip `cindy-timer-pwa-v8.zip`.
-2. Open your `cindy-timer` repository on GitHub → **Add file → Upload files**.
-3. Drop all 8 files into the root (overwriting v7) → **Commit changes**.
-4. Wait ~1 minute, open your installed **Cindy Timer** app on Android, and refresh once!
+## Update on GitHub Pages
+Unzip `cindy-timer-pwa-v11.zip` and upload all 8 files to your `cindy-timer` repository root (overwriting v10). `sw.js` is bumped to `v11`, so your installed Android app refreshes automatically while preserving all saved history.

@@ -1,7 +1,7 @@
 {
-  "name": "Cindy Timer v8 \u2014 Neon HUD Fitness",
+  "name": "Cindy Timer v11 \u2014 Pro HUD & AI Coach",
   "short_name": "Cindy Timer",
-  "description": "Concept 3 Dynamic Ambient Depth & Neon HUD PWA: Mon-Sun guided workout paths, smooth non-resetting 3D videos + interactive 3D mannequin, automatic 15s rest timer, Neck Relief, and Indian Diet Tracker.",
+  "description": "Pro Neon HUD Fitness PWA with Adaptive Smart Coach, Interactive Front/Back Muscle Recovery Heatmap, 1-Tap Indian Meal Combos + Voice Meal Logger, Weight/Waist & Fat-Loss Analytics, smooth 3D videos, 15s auto-rest, and JSON Backup.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

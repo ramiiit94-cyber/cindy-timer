@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Cindy Timer v8</title>
+  <title>Cindy Timer v11 Pro</title>
   <meta name="description" content="Concept 3 Neon HUD Fitness PWA: Mon-Sun guided workout paths, smooth 3D videos + 360-degree interactive 3D mannequin, automatic 15s rest timer, Neck Relief, and Indian Diet Tracker." />
   <meta name="theme-color" content="#070b16" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -509,6 +509,255 @@
       border: 1px solid var(--border); background: var(--glass-2); color: var(--muted);
       padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; cursor: pointer;
     }
+    
+    /* ===== v9 GREEN COMPLETION CIRCLES & EXERCISE ANALYSIS ===== */
+    .day-tab {
+      width: 40px; height: 40px; margin: 0 auto; padding: 0;
+      border-radius: 50%; border: 2px solid transparent;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+    }
+    .day-tab.done {
+      border-color: #10b981;
+      background: rgba(16, 185, 129, 0.22);
+      color: #6ee7b7;
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.48), inset 0 0 8px rgba(16, 185, 129, 0.24);
+    }
+    .day-tab.done .d-check {
+      font-size: 9px; font-weight: 900; color: #34d399; line-height: 1;
+    }
+    .day-tab.active {
+      background: linear-gradient(135deg, var(--cyan), #38bdf8);
+      color: #06101e; border-color: #a5f3fc;
+      box-shadow: 0 0 16px rgba(34, 211, 238, 0.5);
+    }
+    .day-tab.done.active {
+      background: linear-gradient(135deg, #10b981, #34d399);
+      color: #042014; border-color: #a7f3d0;
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.65);
+    }
+    .day-tab.done.active .d-check { color: #042014; }
+    .burn-live-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800;
+      background: rgba(249, 115, 22, 0.16); border: 1px solid rgba(249, 115, 22, 0.42);
+      color: #fdba74; white-space: nowrap;
+    }
+    .muscle-pill {
+      font-size: 10.5px; font-weight: 800; padding: 4px 9px; border-radius: 999px;
+      background: rgba(139, 92, 246, 0.16); border: 1px solid rgba(139, 92, 246, 0.38);
+      color: #ddd6fe;
+    }
+    .analysis-hero {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px;
+    }
+    .an-kpi {
+      background: linear-gradient(145deg, rgba(16, 30, 56, 0.72), rgba(11, 18, 36, 0.8));
+      border: 1px solid var(--border); border-radius: 14px; padding: 11px 6px; text-align: center;
+    }
+    .an-kpi .val { font-size: 21px; font-weight: 900; line-height: 1.1; }
+    .an-kpi .lbl { font-size: 10px; color: var(--muted); font-weight: 700; margin-top: 3px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .ex-log-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 10px; border-radius: 11px; background: var(--glass-2);
+      border: 1px solid var(--border); margin-bottom: 6px; font-size: 12px;
+    }
+    .complete-modal {
+      position: fixed; inset: 0; z-index: 110; display: none; align-items: center; justify-content: center;
+      background: rgba(3, 6, 14, 0.82); backdrop-filter: blur(8px); padding: 16px;
+    }
+    .complete-modal.open { display: flex; }
+    .complete-card {
+      width: 100%; max-width: 420px; background: #0c1528;
+      border: 1.5px solid rgba(16, 185, 129, 0.52); border-radius: 22px; padding: 20px 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65); text-align: center;
+    }
+
+    
+    /* ===== v10 UNIFIED DAY COMMAND CENTER ===== */
+    .energy-hud {
+      background: linear-gradient(145deg, rgba(14, 26, 48, 0.82), rgba(10, 17, 34, 0.88));
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      padding: 13px 14px;
+    }
+    .energy-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 10px;
+    }
+    .energy-status {
+      font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+    .energy-status.warn {
+      background: rgba(249, 115, 22, 0.16); color: #fdba74; border-color: rgba(249, 115, 22, 0.45);
+    }
+    .energy-status.neutral {
+      background: rgba(34, 211, 238, 0.14); color: #a5f3fc; border-color: rgba(34, 211, 238, 0.35);
+    }
+    .energy-cols {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px;
+    }
+    .energy-box {
+      background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border);
+      border-radius: 12px; padding: 8px 6px; text-align: center;
+    }
+    .energy-box .e-val { font-size: 17px; font-weight: 900; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .energy-box .e-lbl { font-size: 9.5px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 3px; }
+    .prot-mini-row {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 11px; font-weight: 700; color: var(--text-soft); margin-bottom: 4px;
+    }
+    .habits-strip {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 13px;
+    }
+    .habit-pill {
+      background: var(--glass); border: 1px solid var(--border); border-radius: 15px;
+      padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      cursor: pointer; backdrop-filter: blur(14px); transition: border-color 0.2s, background 0.2s;
+    }
+    .habit-pill.done {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: rgba(16, 185, 129, 0.14);
+    }
+    .habit-pill strong { display: block; font-size: 12px; }
+    .habit-pill small { display: block; font-size: 10.5px; color: var(--muted); }
+    .day-meal-group {
+      border: 1px solid var(--border); border-radius: 13px; background: var(--glass-2);
+      margin-bottom: 8px; overflow: hidden;
+    }
+    .day-meal-hdr {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 7px 10px; background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid var(--border); font-size: 11.5px; font-weight: 800;
+    }
+    .day-meal-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 7px 10px; border-bottom: 1px solid rgba(148, 163, 184, 0.1); font-size: 12px;
+    }
+    .day-meal-row:last-child { border-bottom: none; }
+    .day-done-ex {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 11px; border-radius: 12px; background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35); margin-bottom: 7px; font-size: 12px;
+    }
+
+    
+    /* ===== v11 PRO HUD, SVG ICONS, AI COACH, HEATMAP & COMBOS ===== */
+    .svg-ico { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; display: block; }
+    .svg-ico-sm { width: 15px; height: 15px; }
+    .btn, .btn-neon, .icon-btn, .nav-btn, .day-tab {
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s, border-color 0.2s, background 0.2s;
+    }
+    .btn-neon:hover, .btn-cyan:hover { box-shadow: 0 8px 26px rgba(34, 211, 238, 0.45); }
+    .btn-neon:active { transform: scale(0.96); }
+
+    /* Soft dark vignette frame around online 3D videos so white studio backgrounds blend into Neon HUD */
+    .stage-card {
+      background: radial-gradient(circle at 50% 25%, #162645 0%, #070d1a 100%);
+      border: 1px solid rgba(34, 211, 238, 0.26);
+      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.45);
+    }
+    .stage-vid-frame {
+      position: relative; width: 100%; height: 224px; background: #0a1222;
+      display: flex; align-items: center; justify-content: center; padding: 6px;
+    }
+    .stage-vid {
+      width: 100%; height: 100%; object-fit: contain; border-radius: 13px;
+      background: #f1f5f9; filter: contrast(1.03) brightness(0.95);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Smart AI Coach Card */
+    .coach-card {
+      background: linear-gradient(145deg, rgba(20, 28, 58, 0.84), rgba(14, 18, 38, 0.90));
+      border: 1px solid rgba(139, 92, 246, 0.42);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      padding: 13px 14px;
+    }
+    .coach-hdr {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px;
+    }
+    .coach-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11px; font-weight: 850; letter-spacing: 0.06em; text-transform: uppercase;
+      color: #c4b5fd;
+    }
+    .coach-msg {
+      font-size: 12.5px; color: #e2e8f0; line-height: 1.45; margin-bottom: 9px;
+      padding: 9px 11px; border-radius: 12px;
+      background: rgba(139, 92, 246, 0.10); border-left: 3px solid #8b5cf6;
+    }
+    .adapt-row {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
+    }
+    .adapt-btn {
+      border: 1px solid var(--border); background: rgba(255, 255, 255, 0.04);
+      color: var(--muted); border-radius: 10px; padding: 6px 3px;
+      font-size: 10.5px; font-weight: 800; cursor: pointer; text-align: center;
+    }
+    .adapt-btn.active {
+      border-color: #a78bfa; background: rgba(139, 92, 246, 0.22); color: #ede9fe;
+      box-shadow: 0 0 12px rgba(139, 92, 246, 0.3);
+    }
+
+    /* 1-Tap Meal Combos & Voice Mic */
+    .combo-strip {
+      display: flex; gap: 7px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .combo-strip::-webkit-scrollbar { display: none; }
+    .combo-card {
+      flex: 0 0 auto; min-width: 158px; padding: 8px 10px; border-radius: 12px;
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.12), rgba(16, 185, 129, 0.10));
+      border: 1px solid rgba(34, 211, 238, 0.3); cursor: pointer; text-align: left;
+      color: var(--text);
+    }
+    .combo-card strong { display: block; font-size: 11.5px; font-weight: 800; }
+    .combo-card small { display: block; font-size: 10px; color: #a5f3fc; margin-top: 2px; }
+    .search-mic-row {
+      display: flex; gap: 6px; align-items: center; margin-bottom: 6px;
+    }
+    .mic-btn {
+      width: 38px; height: 38px; flex-shrink: 0; border-radius: 11px;
+      border: 1px solid rgba(34, 211, 238, 0.4); background: rgba(34, 211, 238, 0.14);
+      color: var(--cyan); display: grid; place-items: center; cursor: pointer;
+    }
+    .mic-btn.listening {
+      background: #ef4444; border-color: #fca5a5; color: #fff;
+      box-shadow: 0 0 16px rgba(239, 68, 68, 0.6);
+    }
+
+    /* Front/Back Muscle Recovery Heatmap */
+    .heatmap-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: center; margin-bottom: 10px;
+    }
+    .heatmap-box {
+      background: rgba(6, 11, 22, 0.55); border: 1px solid var(--border);
+      border-radius: 14px; padding: 8px; text-align: center;
+    }
+    .heatmap-box small { display: block; font-size: 10px; font-weight: 800; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 4px; }
+    .rec-bar-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 11.5px; margin-bottom: 5px;
+    }
+    .rec-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 5px; }
+
+    /* AI Coach Chat Modal */
+    .coach-chat-log {
+      max-height: 280px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;
+      margin-bottom: 10px; padding-right: 2px;
+    }
+    .chat-bubble {
+      padding: 9px 11px; border-radius: 13px; font-size: 12.5px; line-height: 1.42; max-width: 92%;
+    }
+    .chat-bubble.ai {
+      align-self: flex-start; background: rgba(139, 92, 246, 0.16);
+      border: 1px solid rgba(139, 92, 246, 0.35); color: #f1f5f9;
+    }
+    .chat-bubble.user {
+      align-self: flex-end; background: rgba(34, 211, 238, 0.18);
+      border: 1px solid rgba(34, 211, 238, 0.35); color: #ecfeff;
+    }
+
     .s-chip.active { border-color: var(--cyan); background: rgba(34, 211, 238, 0.16); color: #a5f3fc; }
   </style>
 </head>
@@ -524,24 +773,76 @@
     <header>
       <div class="brand">
         <div>
-          <h1>Cindy Timer v8 <span class="live-dot"></span></h1>
+          <h1>Cindy Timer v11 <span class="live-dot"></span></h1>
           <small id="offlineStatus">Offline HUD · Ready</small>
         </div>
       </div>
       <div class="hdr-actions">
-        <button class="icon-btn active" id="btnSoundQuick" onclick="toggleSound()" title="Sound">🔊</button>
-        <button class="icon-btn" onclick="openSettings()" title="Settings">⚙️</button>
+        <button class="icon-btn" onclick="openCoachChat()" title="Ask AI Coach" style="border-color:rgba(139,92,246,0.45);color:#c4b5fd;">
+          <svg class="svg-ico" viewBox="0 0 24 24"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg>
+        </button>
+        <button class="icon-btn active" id="btnSoundQuick" onclick="toggleSound()" title="Sound">
+          <svg class="svg-ico" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        </button>
+        <button class="icon-btn" onclick="openSettings()" title="Settings">
+          <svg class="svg-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
       </div>
     </header>
 
     <div class="install-banner" id="installBanner">
-      <span><strong>Install Cindy v8</strong> for full-screen offline HUD workouts.</span>
+      <span><strong>Install Cindy v11 Pro</strong> for full-screen offline HUD workouts.</span>
       <button class="btn btn-cyan btn-sm" id="btnInstallApp">Install</button>
     </div>
 
     <!-- ===== TAB 1: PLAN (CONCEPT 3 HOME SCREEN) ===== -->
     <section id="tab-plan" class="panel active">
       <div class="day-strip" id="dayStrip"></div>
+
+      <!-- UNIFIED DAILY ENERGY HUD (EATEN - BURNT = NET + PROTEIN) -->
+      <div class="card energy-hud">
+        <div class="energy-top">
+          <strong id="energyDayTitle" style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--cyan);">TODAY'S BALANCE</strong>
+          <span class="energy-status neutral" id="energyStatusBadge">Start Logging</span>
+        </div>
+        <div class="energy-cols">
+          <div class="energy-box">
+            <div class="e-val" style="color:var(--cyan);" id="enEaten">0</div>
+            <div class="e-lbl">Eaten kcal</div>
+          </div>
+          <div class="energy-box">
+            <div class="e-val" style="color:var(--orange);" id="enBurnt">0</div>
+            <div class="e-lbl">Burnt kcal</div>
+          </div>
+          <div class="energy-box">
+            <div class="e-val" style="color:var(--emerald);" id="enLeft">1800</div>
+            <div class="e-lbl" id="enLeftLbl">Left kcal</div>
+          </div>
+        </div>
+        <div class="prot-mini-row">
+          <span>Protein Target</span>
+          <span id="enProtText">0 / 110g (0%)</span>
+        </div>
+        <div class="bar-track" style="margin:0;"><div class="bar-fill" id="enProtBar" style="width:0%;background:linear-gradient(90deg,#10b981,#22d3ee);"></div></div>
+      </div>
+
+      <!-- ADAPTIVE SMART AI COACH CARD -->
+      <div class="card coach-card">
+        <div class="coach-hdr">
+          <span class="coach-badge">
+            <svg class="svg-ico svg-ico-sm" viewBox="0 0 24 24"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/></svg>
+            SMART AI COACH
+          </span>
+          <button class="pill-toggle" style="border-color:rgba(139,92,246,0.45);color:#ddd6fe;background:rgba(139,92,246,0.16);" onclick="openCoachChat()">Ask Coach</button>
+        </div>
+        <div class="coach-msg" id="aiCoachMessage">Analyzing your workouts, recovery, and today's meals...</div>
+        <div class="adapt-row">
+          <button class="adapt-btn active" data-adapt="normal" onclick="setCoachAdapt('normal')">Normal</button>
+          <button class="adapt-btn" data-adapt="neck" onclick="setCoachAdapt('neck')">Neck Tight</button>
+          <button class="adapt-btn" data-adapt="low" onclick="setCoachAdapt('low')">Low Energy</button>
+          <button class="adapt-btn" data-adapt="express" onclick="setCoachAdapt('express')">10 Min Only</button>
+        </div>
+      </div>
 
       <div class="card hero-hud">
         <div class="hero-grid">
@@ -587,21 +888,50 @@
         <div id="pathList"></div>
       </div>
 
-      <div class="duo-grid">
-        <div class="duo-card" onclick="switchNav('diet')">
-          <div class="duo-icon">🍽️</div>
-          <div>
-            <strong>Fuel</strong>
-            <span id="homeFuelSub">0 / 1800 kcal</span>
-          </div>
+      <!-- COMPLETED WORKOUTS FOR SELECTED DAY -->
+      <div class="card" id="dayWorkoutsCard" style="display:none;margin-top:12px;">
+        <div class="card-title">
+          <span id="dayWorkoutsTitle">Completed Exercises</span>
+          <span style="color:var(--orange);font-size:11px;" id="dayWorkoutsBurn">🔥 0 kcal</span>
         </div>
-        <div class="duo-card" onclick="cycleReadiness()">
-          <div class="duo-icon" style="border-color:rgba(16,185,129,0.4);background:rgba(16,185,129,0.14);">⚡</div>
-          <div>
-            <strong>Body Prep</strong>
-            <span id="homeReadySub">Mild DOMS · Ready</span>
-          </div>
+        <div id="dayWorkoutsList"></div>
+      </div>
+
+      <!-- DAY'S INDIAN MEALS (ALL IN ONE TAB) -->
+      <div class="card" style="margin-top:12px;">
+        <div class="card-title">
+          <span id="dayMealsTitle">Day's Indian Meals</span>
+          <button class="btn btn-cyan btn-sm" onclick="openQuickFoodSheet()">+ Add Food</button>
         </div>
+        <div id="dayMealsList"></div>
+      </div>
+
+      <!-- DAILY STEPS & WATER CHECKLIST -->
+      <div class="habits-strip">
+        <div class="habit-pill" id="habitStepsBtn" onclick="toggleDaySteps()">
+          <div>
+            <strong>🚶 7,000+ Steps</strong>
+            <small id="habitStepsSub">Tap when done</small>
+          </div>
+          <span id="habitStepsIcon" style="font-size:17px;">○</span>
+        </div>
+        <div class="habit-pill" id="habitWaterBtn" onclick="bumpDayWater()">
+          <div>
+            <strong>💧 Water</strong>
+            <small id="habitWaterSub">0 / 8 glasses</small>
+          </div>
+          <span style="font-size:15px;font-weight:900;color:var(--cyan);">+1</span>
+        </div>
+      </div>
+
+      <!-- BODY READINESS MINI BAR -->
+      <div class="duo-card" onclick="cycleReadiness()" style="margin-bottom:4px;">
+        <div class="duo-icon" style="border-color:rgba(16,185,129,0.4);background:rgba(16,185,129,0.14);">⚡</div>
+        <div style="flex:1;">
+          <strong>Body Readiness</strong>
+          <span id="homeReadySub">Mild DOMS · Ready</span>
+        </div>
+        <span style="font-size:11px;color:var(--muted);font-weight:700;">Tap ↻</span>
       </div>
     </section>
 
@@ -696,7 +1026,14 @@
           <button class="q-pill" data-qty="3" onclick="setDietQty(3)">3×</button>
         </div>
 
-        <input type="text" id="dietSearchInput" class="diet-search" placeholder="Search rice, idli, dosa, pappu, chicken, egg, chapati..." oninput="renderFoodCatalog()" />
+                <div style="font-size:10.5px;font-weight:800;color:var(--cyan);letter-spacing:0.05em;text-transform:uppercase;margin-bottom:5px;">1-Tap Indian Combos</div>
+        <div class="combo-strip" id="dietComboStrip"></div>
+        <div class="search-mic-row">
+          <input type="text" id="dietSearchInput" class="diet-search" placeholder="Search or speak meal..." oninput="renderFoodCatalog()" />
+          <button class="mic-btn" id="dietMicBtn" onclick="startVoiceMealLog('diet')" title="Speak Meal">
+            <svg class="svg-ico" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+          </button>
+        </div>
         <div class="chip-row" id="dietCatChips"></div>
         <div class="food-list" id="foodCatalogList"></div>
 
@@ -727,11 +1064,91 @@
       </div>
     </section>
 
-    <!-- ===== TAB 4: PROGRESS & ANALYSIS ===== -->
+    <!-- ===== TAB 4: PROGRESS & EXERCISE ANALYSIS ===== -->
     <section id="tab-progress" class="panel">
+      <!-- Weekly & Today's Burn KPIs -->
       <div class="card">
         <div class="card-title">
-          <span>Cindy Session Analysis</span>
+          <span>Exercise &amp; Calorie Burn Analysis</span>
+          <span style="color:var(--emerald);font-size:11px;" id="anWeekDaysBadge">0/7 Days</span>
+        </div>
+        <div class="analysis-hero">
+          <div class="an-kpi">
+            <div class="val" style="color:var(--orange);" id="anTodayBurn">0</div>
+            <div class="lbl">Today kcal</div>
+          </div>
+          <div class="an-kpi">
+            <div class="val" style="color:var(--cyan);" id="anWeekBurn">0</div>
+            <div class="lbl">7-Day kcal</div>
+          </div>
+          <div class="an-kpi">
+            <div class="val" style="color:var(--emerald);" id="anWeekMins">0m</div>
+            <div class="lbl">Active Time</div>
+          </div>
+        </div>
+        <div id="anMuscleBreakdown"></div>
+      </div>
+
+      <!-- INTERACTIVE FRONT/BACK MUSCLE RECOVERY HEATMAP (72H) -->
+      <div class="card">
+        <div class="card-title">
+          <span>Muscle Recovery Heatmap (72h)</span>
+          <span style="font-size:10.5px;color:var(--emerald);">Fresh · Recovering · Fatigued</span>
+        </div>
+        <div class="heatmap-grid">
+          <div class="heatmap-box">
+            <small>Front Body</small>
+            <div id="heatmapFront"></div>
+          </div>
+          <div class="heatmap-box">
+            <small>Back Body</small>
+            <div id="heatmapBack"></div>
+          </div>
+        </div>
+        <div id="heatmapBars"></div>
+      </div>
+
+      <!-- WEIGHT, WAIST & FAT-LOSS PROJECTION -->
+      <div class="card">
+        <div class="card-title">
+          <span>Weight, Waist &amp; Fat-Loss Rate</span>
+          <span style="font-size:11px;color:var(--cyan);" id="projFatLossBadge">-- kg/wk</span>
+        </div>
+        <div class="analysis-hero" style="margin-bottom:10px;">
+          <div class="an-kpi">
+            <div class="val" style="color:var(--cyan);" id="bwCurWeight">72.0</div>
+            <div class="lbl">Weight (kg)</div>
+          </div>
+          <div class="an-kpi">
+            <div class="val" style="color:var(--violet);" id="bwCurWaist">--</div>
+            <div class="lbl">Waist (in)</div>
+          </div>
+          <div class="an-kpi">
+            <div class="val" style="color:var(--emerald);" id="bwAvgDeficit">--</div>
+            <div class="lbl">Avg Deficit</div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:6px;margin-bottom:8px;">
+          <input type="number" step="0.1" id="inpWeightKg" class="custom-input" placeholder="Weight (kg)"/>
+          <input type="number" step="0.1" id="inpWaistIn" class="custom-input" placeholder="Waist (in)"/>
+          <button class="btn btn-cyan btn-sm" onclick="logBodyMetrics()">Log</button>
+        </div>
+        <div id="bwTrendChart"></div>
+      </div>
+
+      <!-- Latest Workout Breakdown -->
+      <div class="card">
+        <div class="card-title">
+          <span>Latest Workout Breakdown</span>
+          <span style="color:var(--cyan);font-size:11px;" id="anLatestDate">--</span>
+        </div>
+        <div id="anLatestDetail"></div>
+      </div>
+
+      <!-- Cindy AMRAP Live Session Card -->
+      <div class="card">
+        <div class="card-title">
+          <span>Cindy AMRAP Session</span>
           <button class="btn btn-ghost btn-sm" onclick="addManualRound()">+ Add Round</button>
         </div>
         <div class="stats-grid">
@@ -773,10 +1190,22 @@
 
   <!-- ===== FLOATING 4-TAB BOTTOM NAVIGATION ===== -->
   <nav class="bottom-nav">
-    <button class="nav-btn active" data-nav="plan" onclick="switchNav('plan')"><span class="n-ico">📅</span><span>Plan</span></button>
-    <button class="nav-btn" data-nav="library" onclick="switchNav('library')"><span class="n-ico">📖</span><span>Library</span></button>
-    <button class="nav-btn" data-nav="diet" onclick="switchNav('diet')"><span class="n-ico">🍎</span><span>Diet</span></button>
-    <button class="nav-btn" data-nav="progress" onclick="switchNav('progress')"><span class="n-ico">📊</span><span>Progress</span></button>
+    <button class="nav-btn active" data-nav="plan" onclick="switchNav('plan')">
+      <svg class="svg-ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>Plan</span>
+    </button>
+    <button class="nav-btn" data-nav="library" onclick="switchNav('library')">
+      <svg class="svg-ico" viewBox="0 0 24 24"><path d="M6.5 6.5h11"/><path d="M6.5 17.5h11"/><rect x="3" y="5" width="3.5" height="14" rx="1"/><rect x="17.5" y="5" width="3.5" height="14" rx="1"/><line x1="6.5" y1="12" x2="17.5" y2="12"/></svg>
+      <span>Library</span>
+    </button>
+    <button class="nav-btn" data-nav="diet" onclick="switchNav('diet')">
+      <svg class="svg-ico" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+      <span>Diet</span>
+    </button>
+    <button class="nav-btn" data-nav="progress" onclick="switchNav('progress')">
+      <svg class="svg-ico" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      <span>Progress</span>
+    </button>
   </nav>
 
   <!-- ===== FULL-SCREEN ACTIVE WORKOUT PLAYER (GUIDED + CINDY) ===== -->
@@ -784,8 +1213,8 @@
     <div class="player-inner">
       <div class="player-top">
         <button class="btn btn-ghost btn-sm" onclick="closePlayer()">✕ Close</button>
-        <strong id="plHeaderTitle" style="font-size:13px;letter-spacing:0.04em;text-transform:uppercase;color:var(--cyan);">WORKOUT</strong>
-        <button class="btn btn-ghost btn-sm" onclick="resetPlayer()">↺ Reset</button>
+        <strong id="plHeaderTitle" style="font-size:12.5px;letter-spacing:0.04em;text-transform:uppercase;color:var(--cyan);">WORKOUT</strong>
+        <span class="burn-live-pill" id="plLiveBurn">🔥 0 kcal</span>
       </div>
 
       <div class="prog-track"><div class="prog-fill" id="plProgFill" style="width:12%;"></div></div>
@@ -825,10 +1254,16 @@
       <div class="video-strip" id="plVideoStrip"></div>
 
       <!-- Playback Controls (Guided Mode) -->
-      <div class="player-controls" id="plGuidedControls">
-        <button class="btn btn-ghost" onclick="stepGuided(-1)">◀</button>
-        <button class="btn-neon" id="plPlayBtn" onclick="togglePlayerTimer()">▶ START</button>
-        <button class="btn btn-ghost" onclick="stepGuided(1)">▶</button>
+      <div id="plGuidedControls">
+        <div class="player-controls">
+          <button class="btn btn-ghost" onclick="stepGuided(-1)">◀</button>
+          <button class="btn-neon" id="plPlayBtn" onclick="togglePlayerTimer()">▶ START</button>
+          <button class="btn btn-ghost" onclick="stepGuided(1)">▶</button>
+        </div>
+        <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:10px;">
+          <button class="btn btn-ghost btn-sm" style="flex:1;" onclick="resetPlayer()">↺ Reset</button>
+          <button class="btn btn-primary btn-sm" style="flex:1.4;" onclick="finishGuidedNow()">✓ Finish &amp; Log Burn</button>
+        </div>
       </div>
 
       <!-- Cindy AMRAP Controls (Shown ONLY in Cindy Mode) -->
@@ -897,6 +1332,10 @@
           <div class="stepper"><button class="step-btn" onclick="adjCfg('rest',-5)">−</button><span class="step-val" id="cfgRest">15</span><button class="step-btn" onclick="adjCfg('rest',5)">+</button></div>
         </div>
       </div>
+      <div class="stepper-box" style="margin-bottom:10px;">
+        <label>Your Body Weight (kg — for Calorie Burn accuracy)</label>
+        <div class="stepper"><button class="step-btn" onclick="adjCfg('weightKg',-1)">−</button><span class="step-val" id="cfgWeight">72 kg</span><button class="step-btn" onclick="adjCfg('weightKg',1)">+</button></div>
+      </div>
 
       <div style="margin-bottom:10px;">
         <div style="font-size:11.5px;color:var(--muted);font-weight:700;margin-bottom:6px;">Bar Grip Mode (Low Rod)</div>
@@ -916,10 +1355,120 @@
         </div>
       </div>
 
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
-        <button class="btn btn-ghost btn-sm" id="setVoiceBtn" onclick="toggleVoice()">🗣️ Voice: ON</button>
-        <button class="btn btn-ghost btn-sm" id="setVibBtn" onclick="toggleVib()">📳 Vib: ON</button>
-        <button class="btn btn-cyan btn-sm" onclick="testAudio()">▶ Test Audio</button>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px;">
+        <button class="btn btn-ghost btn-sm" id="setVoiceBtn" onclick="toggleVoice()">Voice: ON</button>
+        <button class="btn btn-ghost btn-sm" id="setVibBtn" onclick="toggleVib()">Vib: ON</button>
+        <button class="btn btn-cyan btn-sm" onclick="testAudio()">Test Audio</button>
+      </div>
+
+      <div style="border-top:1px solid var(--border);padding-top:10px;margin-bottom:10px;">
+        <div style="font-size:11.5px;color:var(--muted);font-weight:700;margin-bottom:6px;">Data Backup &amp; Restore (Never Lose History)</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+          <button class="btn btn-ghost btn-sm" onclick="exportFullBackupJSON()">Export Backup (.json)</button>
+          <label class="btn btn-ghost btn-sm" style="margin:0;cursor:pointer;">Import Backup<input type="file" accept=".json" style="display:none;" onchange="importFullBackupJSON(event)"/></label>
+        </div>
+      </div>
+
+      <details class="drawer" style="margin-bottom:0;">
+        <summary><span>Optional: Live Gemini AI Key (Unlock Chat)</span><span>▾</span></summary>
+        <div class="drawer-body" style="padding-top:8px;">
+          <p style="margin:0 0 6px;font-size:11.5px;color:var(--muted);">Works 100% offline with built-in smart coaching. Optionally paste a free Gemini API key (stored only on your phone) for live conversational Q&amp;A.</p>
+          <div style="display:flex;gap:6px;">
+            <input type="password" id="inpGeminiKey" class="custom-input" placeholder="AIzaSy... (optional)"/>
+            <button class="btn btn-cyan btn-sm" onclick="saveGeminiKey()">Save</button>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+
+
+  
+  <!-- ===== QUICK SLIDE-UP INDIAN FOOD LOGGER (FOR PLAN TAB) ===== -->
+  <div class="sheet-backdrop" id="quickFoodSheet" onclick="if(event.target===this) closeQuickFoodSheet()">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="card-title">
+        <span id="qfSheetTitle">Add Indian Food · Today</span>
+        <button class="btn btn-ghost btn-sm" onclick="closeQuickFoodSheet()">Done</button>
+      </div>
+
+      <div class="meal-slot-tabs">
+        <button class="meal-slot-btn active" data-qfmeal="Breakfast" onclick="setQuickMeal('Breakfast')">🌅 Bfast</button>
+        <button class="meal-slot-btn" data-qfmeal="Lunch" onclick="setQuickMeal('Lunch')">🍛 Lunch</button>
+        <button class="meal-slot-btn" data-qfmeal="Snacks" onclick="setQuickMeal('Snacks')">☕ Snack</button>
+        <button class="meal-slot-btn" data-qfmeal="Dinner" onclick="setQuickMeal('Dinner')">🌙 Dinner</button>
+      </div>
+
+      <div class="chip-row" style="margin-top:0;">
+        <span style="font-size:11px;color:var(--muted);font-weight:700;align-self:center;">Qty:</span>
+        <button class="q-pill" data-qfqty="0.5" onclick="setQuickQty(0.5)">0.5×</button>
+        <button class="q-pill active" data-qfqty="1" onclick="setQuickQty(1)">1×</button>
+        <button class="q-pill" data-qfqty="1.5" onclick="setQuickQty(1.5)">1.5×</button>
+        <button class="q-pill" data-qfqty="2" onclick="setQuickQty(2)">2×</button>
+        <button class="q-pill" data-qfqty="3" onclick="setQuickQty(3)">3×</button>
+      </div>
+
+            <div style="font-size:10.5px;font-weight:800;color:var(--cyan);letter-spacing:0.05em;text-transform:uppercase;margin-bottom:5px;">1-Tap Indian Combos</div>
+      <div class="combo-strip" id="qfComboStrip"></div>
+      <div class="search-mic-row">
+        <input type="text" id="qfSearchInput" class="diet-search" placeholder="Search or tap mic: '2 chapatis and egg curry'..." oninput="renderQuickFoodList()" />
+        <button class="mic-btn" id="qfMicBtn" onclick="startVoiceMealLog('qf')" title="Speak Meal">
+          <svg class="svg-ico" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+        </button>
+      </div>
+      <div class="chip-row" id="qfCatChips"></div>
+      <div class="food-list" id="qfFoodList" style="max-height:270px;"></div>
+    </div>
+  </div>
+
+  
+  <!-- ===== AI COACH CHAT SHEET ===== -->
+  <div class="sheet-backdrop" id="coachChatSheet" onclick="if(event.target===this) closeCoachChat()">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="card-title">
+        <span style="color:#c4b5fd;">Smart AI Coach</span>
+        <button class="btn btn-ghost btn-sm" onclick="closeCoachChat()">Close</button>
+      </div>
+      <div class="chip-row" style="margin-top:0;margin-bottom:8px;">
+        <button class="s-chip" onclick="askCoachPreset('How can I hit my protein target today?')">Hit protein today?</button>
+        <button class="s-chip" onclick="askCoachPreset('My right arm or neck feels tight, what should I do?')">Arm / neck sore</button>
+        <button class="s-chip" onclick="askCoachPreset('How do I improve my Cindy rounds?')">Improve Cindy</button>
+      </div>
+      <div class="coach-chat-log" id="coachChatLog"></div>
+      <div style="display:flex;gap:6px;">
+        <input type="text" id="coachChatInput" class="custom-input" placeholder="Ask about meals, soreness, Cindy pace..." onkeydown="if(event.key==='Enter') sendCoachQuestion()"/>
+        <button class="btn btn-cyan btn-sm" onclick="sendCoachQuestion()">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== WORKOUT COMPLETE & EXERCISE ANALYSIS MODAL ===== -->
+  <div class="complete-modal" id="completeModal">
+    <div class="complete-card">
+      <div style="font-size:38px;line-height:1;margin-bottom:6px;">🎉</div>
+      <div style="font-size:11px;font-weight:800;letter-spacing:0.08em;color:var(--emerald);text-transform:uppercase;">WORKOUT COMPLETED</div>
+      <h2 id="cmTitle" style="margin:4px 0 12px;font-size:20px;font-weight:900;">Post-Cindy Mix</h2>
+      <div class="analysis-hero" style="margin-bottom:12px;">
+        <div class="an-kpi">
+          <div class="val" style="color:var(--orange);" id="cmBurn">68</div>
+          <div class="lbl">kcal Burnt</div>
+        </div>
+        <div class="an-kpi">
+          <div class="val" style="color:var(--cyan);" id="cmMins">8m</div>
+          <div class="lbl">Active Time</div>
+        </div>
+        <div class="an-kpi">
+          <div class="val" style="color:var(--emerald);" id="cmCount">8</div>
+          <div class="lbl">Exercises</div>
+        </div>
+      </div>
+      <div id="cmMuscles" class="chip-row" style="justify-content:center;margin-bottom:12px;"></div>
+      <div style="font-size:12px;color:#6ee7b7;margin-bottom:14px;">✅ Green circle unlocked for today &amp; burn synced to Diet!</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button class="btn btn-ghost" onclick="closeCompleteModal('plan')">Home Plan</button>
+        <button class="btn-neon" onclick="closeCompleteModal('progress')">Full Analysis →</button>
       </div>
     </div>
   </div>
@@ -1261,7 +1810,7 @@
       const entries = (loadDietLogs()[todayIso] || []);
       const kcal = Math.round(entries.reduce((s, e) => s + e.kcal, 0));
       const prot = Math.round(entries.reduce((s, e) => s + e.p, 0));
-      document.getElementById('homeFuelSub').textContent = `${kcal} / ${g.kcal} kcal · ${prot}g P`;
+      const hfEl = document.getElementById('homeFuelSub'); if (hfEl) hfEl.textContent = `${kcal} / ${g.kcal} kcal · ${prot}g P`;
       document.getElementById('homeReadySub').textContent = READINESS_STATES[state.readinessIdx];
     }
 
@@ -1534,7 +2083,7 @@
       state.stepDur = step.dur;
       state.timeLeft = step.dur;
 
-      document.getElementById('plGuidedControls').style.display = 'grid';
+      document.getElementById('plGuidedControls').style.display = 'block';
       document.getElementById('plCindyBox').style.display = 'none';
       document.getElementById('playerOverlay').classList.add('open');
       state.playerOpen = true;
@@ -2052,10 +2601,1122 @@
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js', { scope: './' })
-          .then(() => { document.getElementById('offlineStatus').textContent = 'Offline HUD · v8 Active'; })
+          .then(() => { document.getElementById('offlineStatus').textContent = 'Pro HUD · v11 Active'; })
           .catch(() => {});
       });
     }
+
+
+    // ===== v9 LOCAL DATE HELPER, CALORIE BURN ENGINE, EXERCISE ANALYSIS & GREEN COMPLETION CIRCLES =====
+    function localISO(dateObj = new Date()) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    if (!state.config.weightKg) { state.config.weightKg = 72; saveCfg(); }
+
+    const ROUTINE_META = {
+      warmup:     { met: 4.0, muscles: ['Shoulders', 'Lats', 'Hips', 'Core'] },
+      tuesday:    { met: 5.5, muscles: ['Glutes', 'Core', 'Hamstrings', 'Rear Delts', 'Upper Back'] },
+      thursday:   { met: 5.8, muscles: ['Core', 'Quads', 'Glutes', 'Rotator Cuff', 'Lats'] },
+      bodyweight: { met: 2.8, muscles: ['Neck', 'Upper Back', 'Shoulders', 'Lats'] },
+      bands:      { met: 4.6, muscles: ['Rear Delts', 'Rhomboids', 'Rotator Cuff', 'Shoulders'] },
+      dumbbells:  { met: 5.0, muscles: ['Shoulders', 'Rear Delts', 'Lats', 'Rotator Cuff'] },
+      weekend:    { met: 3.6, muscles: ['Neck', 'Upper Back', 'Glutes', 'Shoulders'] },
+      cindy:      { met: 8.5, muscles: ['Lats', 'Biceps', 'Chest', 'Triceps', 'Quads', 'Core'] }
+    };
+
+    function calcGuidedBurn(routineKey, activeSeconds) {
+      const meta = ROUTINE_META[routineKey] || { met: 4.5 };
+      const wt = state.config.weightKg || 72;
+      const mins = Math.max(0.5, activeSeconds / 60);
+      return Math.max(5, Math.round((meta.met * 3.5 * wt / 200) * mins));
+    }
+
+    function calcCindyBurn(rounds, totalReps, activeSeconds) {
+      const wt = state.config.weightKg || 72;
+      const mins = Math.max(1, activeSeconds / 60);
+      const timeBurn = (8.5 * 3.5 * wt / 200) * mins;
+      const repBurn = rounds * 16 + totalReps * 0.45;
+      return Math.min(520, Math.max(30, Math.round(Math.max(timeBurn, repBurn))));
+    }
+
+    state.activeElapsedSec = 0;
+
+    const _v8AdjCfg = adjCfg;
+    adjCfg = function(key, delta) {
+      if (key === 'weightKg') {
+        state.config.weightKg = Math.min(160, Math.max(40, (state.config.weightKg || 72) + delta));
+        saveCfg(); syncSettingsUI(); return;
+      }
+      _v8AdjCfg(key, delta);
+    };
+    const _v8SyncSettings = syncSettingsUI;
+    syncSettingsUI = function() {
+      _v8SyncSettings();
+      const wEl = document.getElementById('cfgWeight');
+      if (wEl) wEl.textContent = `${state.config.weightKg || 72} kg`;
+    };
+
+    const DAY_STEPS_KEY = 'cindy_day_steps_v9';
+    function loadDaySteps() { try { return JSON.parse(localStorage.getItem(DAY_STEPS_KEY) || '{}'); } catch { return {}; } }
+    function markRoutineCompletedToday(routineKey) {
+      const map = loadDaySteps(), iso = localISO();
+      if (!map[iso]) map[iso] = [];
+      if (!map[iso].includes(routineKey)) map[iso].push(routineKey);
+      localStorage.setItem(DAY_STEPS_KEY, JSON.stringify(map));
+    }
+
+    const _v8LaunchGuided = launchGuidedRoutine;
+    launchGuidedRoutine = function(key) {
+      state.activeElapsedSec = 0;
+      _v8LaunchGuided(key);
+      document.getElementById('plLiveBurn').textContent = '🔥 0 kcal';
+    };
+    const _v8LaunchCindy = launchCindyPlayer;
+    launchCindyPlayer = function() {
+      state.activeElapsedSec = 0;
+      _v8LaunchCindy();
+      document.getElementById('plLiveBurn').textContent = '🔥 0 kcal';
+    };
+
+    function showCompleteModal(summary) {
+      document.getElementById('cmTitle').textContent = summary.title;
+      document.getElementById('cmBurn').textContent = summary.kcal;
+      document.getElementById('cmMins').textContent = `${Math.max(1, Math.round(summary.sec / 60))}m`;
+      document.getElementById('cmCount').textContent = summary.type === 'cindy' ? `${summary.rounds} Rds` : `${summary.exercisesDone}`;
+      document.getElementById('cmMuscles').innerHTML = (summary.muscles || []).map(m => `<span class="muscle-pill">${m}</span>`).join('');
+      document.getElementById('completeModal').classList.add('open');
+    }
+    function closeCompleteModal(destTab) {
+      document.getElementById('completeModal').classList.remove('open');
+      closePlayer();
+      switchNav(destTab);
+    }
+
+    function saveGuidedSession(routineKey, completedCount, activeSec) {
+      const routine = ROUTINES[routineKey];
+      const meta = ROUTINE_META[routineKey] || { met: 4.5, muscles: ['Full Body'] };
+      const sec = Math.max(30, activeSec);
+      const kcal = calcGuidedBurn(routineKey, sec);
+      const exList = routine.steps.slice(0, completedCount).map(s => ({
+        name: s.name, dur: s.dur, equip: s.equip,
+        kcal: calcGuidedBurn(routineKey, s.dur)
+      }));
+      const entry = {
+        id: Date.now(),
+        type: 'guided',
+        routineKey,
+        title: routine.title,
+        isoDate: localISO(),
+        date: new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }),
+        sec,
+        exercisesDone: completedCount,
+        totalExercises: routine.steps.length,
+        kcal,
+        muscles: meta.muscles,
+        exercises: exList
+      };
+      const hist = loadHistory();
+      hist.unshift(entry);
+      localStorage.setItem(HIST_KEY, JSON.stringify(hist.slice(0, 80)));
+      markRoutineCompletedToday(routineKey);
+      renderPlanScreen(); renderDietTab(); renderProgressTab();
+      return entry;
+    }
+
+    function finishGuidedNow() {
+      clearInterval(state.timerId); state.running = false; unlockScreen();
+      const routine = ROUTINES[state.routineKey];
+      const doneCount = Math.min(routine.steps.length, state.stepIdx + 1);
+      const estSec = Math.max(state.activeElapsedSec, doneCount * 40);
+      const saved = saveGuidedSession(state.routineKey, doneCount, estSec);
+      chime(); launchConfetti();
+      speak(`Workout complete! You burnt about ${saved.kcal} calories.`);
+      showCompleteModal(saved);
+    }
+
+    onTimerTick = function() {
+      if (state.playerMode === 'guided') {
+        if (state.inRest) {
+          state.restLeft--;
+          if (state.restLeft <= 3 && state.restLeft > 0) { beep(760, 0.1); vib(30); }
+          if (state.restLeft <= 0) {
+            state.inRest = false;
+            const st = ROUTINES[state.routineKey].steps[state.stepIdx];
+            state.stepDur = st.dur; state.timeLeft = st.dur;
+            state.mountedSlug = null;
+            chime(); speak(`Go! ${st.name}`);
+            refreshPlayerExercise();
+          }
+          updatePlayerClockOnly();
+          return;
+        }
+
+        state.timeLeft--;
+        state.activeElapsedSec++;
+        document.getElementById('plLiveBurn').textContent = `🔥 ${calcGuidedBurn(state.routineKey, state.activeElapsedSec)} kcal`;
+
+        const curStep = ROUTINES[state.routineKey].steps[state.stepIdx];
+        if (curStep.halfway && state.timeLeft === Math.floor(curStep.dur / 2)) {
+          beep(660, 0.14, 'triangle'); vib([40, 40]); speak(curStep.halfway);
+        }
+        if (state.timeLeft <= 3 && state.timeLeft > 0) { beep(760, 0.1); vib(30); }
+        if (state.timeLeft <= 0) {
+          chime();
+          const steps = ROUTINES[state.routineKey].steps;
+          if (state.stepIdx < steps.length - 1) {
+            state.stepIdx++;
+            state.inRest = true;
+            state.restLeft = state.config.rest;
+            const nextSt = steps[state.stepIdx];
+            speak(`Rest ${state.config.rest} seconds. Up next: ${nextSt.name}.`);
+            refreshPlayerExercise();
+          } else {
+            clearInterval(state.timerId); state.running = false; unlockScreen();
+            const saved = saveGuidedSession(state.routineKey, steps.length, state.activeElapsedSec);
+            launchConfetti();
+            speak(`Routine complete! You burnt ${saved.kcal} calories.`);
+            showCompleteModal(saved);
+          }
+        }
+        updatePlayerClockOnly();
+      } else {
+        state.timeLeft--;
+        state.activeElapsedSec++;
+        const tot = getTotals();
+        document.getElementById('plLiveBurn').textContent = `🔥 ${calcCindyBurn(state.rounds.length, tot.all, state.activeElapsedSec)} kcal`;
+        if (state.timeLeft === Math.floor(state.stepDur / 2)) speak('Halfway there! Hold a steady pace.');
+        if (state.timeLeft === 60) speak('One minute left! Finish strong.');
+        if (state.timeLeft <= 3 && state.timeLeft > 0) { beep(880, 0.12); vib(35); }
+        if (state.timeLeft <= 0) {
+          clearInterval(state.timerId); state.running = false; unlockScreen();
+          chime(); launchConfetti();
+          const saved = saveCurrentToHistory(true);
+          speak(`Time is up! You burnt about ${saved ? saved.kcal : 200} calories.`);
+          if (saved) showCompleteModal(saved);
+          else { closePlayer(); switchNav('progress'); }
+          return;
+        }
+        updatePlayerClockOnly();
+      }
+    };
+
+    saveCurrentToHistory = function(silent = false) {
+      if (state.rounds.length === 0) { if (!silent) alert('Log at least 1 round first.'); return null; }
+      const hist = loadHistory(), t = getTotals(), n = state.rounds.length;
+      const sec = Math.max(state.activeElapsedSec || 0, n * 95);
+      const kcal = calcCindyBurn(n, t.all, sec);
+      const entry = {
+        id: Date.now(), type: 'cindy', routineKey: 'cindy', title: 'Cindy AMRAP',
+        isoDate: localISO(),
+        date: new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }),
+        target: `${state.config.pull}/${state.config.push}/${state.config.squat}`,
+        grip: state.config.grip, rounds: n, pull: t.pull, push: t.push, squat: t.squat, all: t.all,
+        sec, kcal, muscles: ROUTINE_META.cindy.muscles
+      };
+      hist.unshift(entry);
+      localStorage.setItem(HIST_KEY, JSON.stringify(hist.slice(0, 80)));
+      markRoutineCompletedToday('cindy');
+      renderPlanScreen(); renderDietTab(); renderProgressTab();
+      if (!silent) alert(`Session saved! Estimated burn: ${kcal} kcal.`);
+      return entry;
+    };
+
+    finishCindyEarly = function() {
+      clearInterval(state.timerId); state.running = false; unlockScreen();
+      if (state.rounds.length > 0) {
+        const saved = saveCurrentToHistory(true);
+        launchConfetti();
+        if (saved) { showCompleteModal(saved); return; }
+      }
+      closePlayer(); switchNav('progress');
+    };
+
+    function getTotalBurnForISO(iso) {
+      let sum = 0;
+      loadHistory().forEach(h => {
+        if (h.isoDate === iso) {
+          sum += (typeof h.kcal === 'number') ? h.kcal : Math.max(120, Math.round((h.rounds || 0) * 18 + (h.all || 0) * 0.5));
+        }
+      });
+      return sum;
+    }
+
+    renderPlanScreen = function() {
+      const hist = loadHistory();
+      const doneDates = new Set(hist.map(h => h.isoDate).filter(Boolean));
+      const now = new Date();
+      const todayIdx = (now.getDay() + 6) % 7;
+      const monOffset = -todayIdx;
+
+      document.getElementById('dayStrip').innerHTML = DAY_PLANS.map((dp, i) => {
+        const d = new Date(now); d.setDate(now.getDate() + monOffset + i);
+        const iso = localISO(d);
+        const isDone = doneDates.has(iso);
+        return `<button class="day-tab ${i === state.selectedDay ? 'active' : ''} ${isDone ? 'done' : ''}" onclick="selectDay(${i})">
+          <span style="font-size:10px;line-height:1;">${dp.short}</span>
+          ${isDone ? '<span class="d-check">✓</span>' : '<span class="d-dot"></span>'}
+        </button>`;
+      }).join('');
+
+      const selDate = new Date(now); selDate.setDate(now.getDate() + monOffset + state.selectedDay);
+      const selIso = localISO(selDate);
+      const selDone = doneDates.has(selIso);
+      const selBurn = getTotalBurnForISO(selIso);
+      const doneKeys = (loadDaySteps()[selIso] || []);
+
+      const plan = DAY_PLANS[state.selectedDay];
+      document.getElementById('heroEyebrow').textContent = state.selectedDay === todayIdx ? "TODAY'S WORKOUT" : `${plan.full}'S PLAN`;
+      document.getElementById('heroTitle').textContent = plan.title;
+      document.getElementById('heroTag').innerHTML = selDone
+        ? `✓ COMPLETED · 🔥 ${selBurn} KCAL BURNT`
+        : plan.tag;
+      document.getElementById('heroTag').style.borderColor = selDone ? 'rgba(16,185,129,0.55)' : 'rgba(34,211,238,0.3)';
+      document.getElementById('heroTag').style.color = selDone ? '#6ee7b7' : '#a5f3fc';
+      document.getElementById('heroEquip').textContent = `Equipment: ${plan.equip}`;
+      document.getElementById('heroMins').textContent = plan.mins;
+      document.getElementById('heroCount').textContent = selDone
+        ? `🔥 ${selBurn} KCAL`
+        : (plan.mainType === 'cindy' ? `${state.config.pull}/${state.config.push}/${state.config.squat} REPS` : `${ROUTINES[plan.mainType].steps.length} EXERCISES`);
+      document.getElementById('heroRing').style.strokeDashoffset = selDone ? 0 : 62;
+      document.getElementById('pathHeading').textContent = `THE PATH — ${plan.full}`;
+      document.getElementById('pathRestLabel').textContent = `${state.config.rest}s Auto Rest`;
+
+      const stepKeyMap = (st) => {
+        if (st.title.includes('WARM-UP')) return 'warmup';
+        if (st.title.includes('CINDY (20')) return 'cindy';
+        if (st.title.includes('POST-CINDY')) return 'tuesday';
+        if (st.title.includes('CORE & SHOULDERS')) return 'thursday';
+        if (st.title.includes('WEEKEND')) return 'weekend';
+        if (st.title.includes('BAND')) return 'bands';
+        if (st.title.includes('DUMBBELL')) return 'dumbbells';
+        return 'bodyweight';
+      };
+
+      document.getElementById('pathList').innerHTML = plan.steps.map((st, idx) => {
+        const k = stepKeyMap(st);
+        const isStepDone = doneKeys.includes(k);
+        const chipsHtml = (st.chips || []).map(c => `<span class="ex-chip">${c}</span>`).join('')
+          + (st.restBadge ? `<span class="ex-chip rest-chip">⏱ ${state.config.rest}s Auto Rest</span>` : '');
+        return `
+          <div class="path-step ${st.featured ? 'featured' : ''} ${isStepDone ? 'step-done' : (st.relief ? 'step-relief' : '')}" onclick="DAY_PLANS[${state.selectedDay}].steps[${idx}].action()">
+            <div class="path-node"></div>
+            <div class="path-top">
+              <div>
+                <div class="path-step-title">${st.num} · ${st.title}</div>
+                <div class="path-step-sub">${isStepDone ? '✓ Completed' : st.sub}</div>
+              </div>
+              <span style="color:${isStepDone ? 'var(--emerald)' : 'var(--cyan)'};font-weight:900;font-size:15px;">${isStepDone ? '✓' : '▶'}</span>
+            </div>
+            <div class="path-pills">${chipsHtml}</div>
+          </div>
+        `;
+      }).join('');
+
+      const g = loadDietGoal();
+      const todayIso = localISO();
+      const entries = (loadDietLogs()[todayIso] || []);
+      const kcal = Math.round(entries.reduce((s, e) => s + e.kcal, 0));
+      const prot = Math.round(entries.reduce((s, e) => s + e.p, 0));
+      const hfEl = document.getElementById('homeFuelSub'); if (hfEl) hfEl.textContent = `${kcal} / ${g.kcal} kcal · ${prot}g P`;
+      document.getElementById('homeReadySub').textContent = READINESS_STATES[state.readinessIdx];
+    };
+
+    const _v8RenderProgress = renderProgressTab;
+    renderProgressTab = function() {
+      _v8RenderProgress();
+      const hist = loadHistory();
+      const todayIso = localISO();
+
+      const last7 = new Set();
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(); d.setDate(d.getDate() - i); last7.add(localISO(d));
+      }
+      let todayBurn = 0, weekBurn = 0, weekSec = 0;
+      const weekDaysDone = new Set();
+      const muscleCounts = {};
+
+      hist.forEach(h => {
+        const burn = (typeof h.kcal === 'number') ? h.kcal : Math.max(120, Math.round((h.rounds || 0) * 18 + (h.all || 0) * 0.5));
+        const sec = h.sec || ((h.rounds || 0) * 100);
+        if (h.isoDate === todayIso) todayBurn += burn;
+        if (last7.has(h.isoDate)) {
+          weekBurn += burn; weekSec += sec; weekDaysDone.add(h.isoDate);
+          (h.muscles || ROUTINE_META[h.routineKey || 'cindy'].muscles).forEach(m => {
+            muscleCounts[m] = (muscleCounts[m] || 0) + 1;
+          });
+        }
+      });
+
+      document.getElementById('anTodayBurn').textContent = todayBurn;
+      document.getElementById('anWeekBurn').textContent = weekBurn;
+      document.getElementById('anWeekMins').textContent = `${Math.round(weekSec / 60)}m`;
+      document.getElementById('anWeekDaysBadge').textContent = `${weekDaysDone.size}/7 Days ✓`;
+
+      const mEntries = Object.entries(muscleCounts).sort((a, b) => b[1] - a[1]);
+      document.getElementById('anMuscleBreakdown').innerHTML = mEntries.length === 0
+        ? '<p style="font-size:12px;color:var(--muted);margin:0;">Complete any workout to unlock your muscle-group & calorie burn analysis.</p>'
+        : `<div style="font-size:11px;color:var(--muted);font-weight:700;margin-bottom:6px;">Muscles Trained This Week:</div><div class="chip-row" style="margin:0;">` +
+          mEntries.map(([m, cnt]) => `<span class="muscle-pill">${m} ×${cnt}</span>`).join('') + `</div>`;
+
+      const latest = hist[0];
+      const latEl = document.getElementById('anLatestDetail');
+      if (!latest) {
+        document.getElementById('anLatestDate').textContent = '--';
+        latEl.innerHTML = '<p style="font-size:12px;color:var(--muted);margin:0;">No completed workouts yet. Finish any routine on the Plan tab!</p>';
+      } else {
+        document.getElementById('anLatestDate').textContent = latest.date;
+        const burn = (typeof latest.kcal === 'number') ? latest.kcal : Math.max(120, Math.round((latest.rounds || 0) * 18 + (latest.all || 0) * 0.5));
+        const mins = Math.max(1, Math.round((latest.sec || ((latest.rounds || 0) * 100)) / 60));
+        let detailHtml = `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong style="font-size:14px;">${latest.title || 'Cindy AMRAP'}</strong>
+            <span class="burn-live-pill">🔥 ${burn} kcal · ${mins} min</span>
+          </div>`;
+        if (latest.type === 'guided' && Array.isArray(latest.exercises)) {
+          detailHtml += latest.exercises.map(ex => `
+            <div class="ex-log-row">
+              <div><strong>${ex.name}</strong><div style="font-size:10.5px;color:var(--muted);">${ex.equip} · ${ex.dur}s</div></div>
+              <span style="color:#fdba74;font-weight:800;font-size:11.5px;">~${ex.kcal} kcal</span>
+            </div>
+          `).join('');
+        } else {
+          detailHtml += `<div class="ex-log-row">
+            <div><strong>${latest.rounds || 0} Rounds · ${latest.all || 0} Total Reps</strong><div style="font-size:10.5px;color:var(--muted);">Pull: ${latest.pull || 0} · Push: ${latest.push || 0} · Squat: ${latest.squat || 0}</div></div>
+            <span style="color:var(--emerald);font-weight:800;font-size:11.5px;">Target ${latest.target || '5/7/15'}</span>
+          </div>`;
+        }
+        latEl.innerHTML = detailHtml;
+      }
+
+      document.getElementById('historyList').innerHTML = hist.length === 0
+        ? '<p style="font-size:12px;color:var(--muted);margin:4px 0;">No saved sessions yet.</p>'
+        : hist.map(h => {
+            const burn = (typeof h.kcal === 'number') ? h.kcal : Math.max(120, Math.round((h.rounds || 0) * 18 + (h.all || 0) * 0.5));
+            const sub = h.type === 'guided'
+              ? `${h.exercisesDone}/${h.totalExercises} moves · ${Math.max(1, Math.round((h.sec||60)/60))} min · 🔥 ${burn} kcal`
+              : `${h.rounds} Rds (${h.all} reps) · Pull ${h.pull} · Push ${h.push} · Squat ${h.squat} · 🔥 ${burn} kcal`;
+            return `<div class="history-item">
+              <div><strong>${h.date} · ${h.title || 'Cindy AMRAP'}</strong><div style="color:var(--muted);">${sub}</div></div>
+              <button class="btn btn-danger btn-sm" onclick="deleteHistory(${h.id})">✕</button>
+            </div>`;
+          }).join('');
+    };
+
+    dietState.isoDate = localISO();
+    const _v8RenderDiet = renderDietTab;
+    renderDietTab = function() {
+      _v8RenderDiet();
+      const burn = getTotalBurnForISO(dietState.isoDate);
+      const goal = loadDietGoal();
+      const eff = goal.kcal + burn;
+      const entries = (loadDietLogs()[dietState.isoDate] || []);
+      const kcal = Math.round(entries.reduce((s, e) => s + e.kcal, 0));
+      const rem = eff - kcal;
+      document.getElementById('dietBurnText').textContent = `+${burn} kcal`;
+      document.getElementById('dietKcalRem').textContent = rem >= 0 ? `${rem} left` : `${Math.abs(rem)} over`;
+      document.getElementById('dietCalRing').style.strokeDashoffset = 339 * (1 - Math.min(1, kcal / Math.max(1, eff)));
+    };
+
+
+    // ===== v10 UNIFIED DAY COMMAND CENTER LOGIC =====
+    const HABITS_KEY = 'cindy_habits_v10';
+    function loadHabits() { try { return JSON.parse(localStorage.getItem(HABITS_KEY) || '{}'); } catch { return {}; } }
+    function saveHabits(obj) { localStorage.setItem(HABITS_KEY, JSON.stringify(obj)); }
+
+    function getSelectedDayISO() {
+      const now = new Date();
+      const todayIdx = (now.getDay() + 6) % 7;
+      const d = new Date(now);
+      d.setDate(now.getDate() - todayIdx + state.selectedDay);
+      return localISO(d);
+    }
+
+    function toggleDaySteps() {
+      const iso = getSelectedDayISO();
+      const h = loadHabits();
+      if (!h[iso]) h[iso] = { steps: false, water: 0 };
+      h[iso].steps = !h[iso].steps;
+      saveHabits(h);
+      beep(h[iso].steps ? 880 : 620, 0.08); vib(25);
+      renderPlanScreen();
+    }
+
+    function bumpDayWater() {
+      const iso = getSelectedDayISO();
+      const h = loadHabits();
+      if (!h[iso]) h[iso] = { steps: false, water: 0 };
+      h[iso].water = (h[iso].water >= 8) ? 0 : (h[iso].water + 1);
+      saveHabits(h);
+      beep(780, 0.07); vib(20);
+      renderPlanScreen();
+    }
+
+    // Quick Slide-Up Food Sheet state
+    const qfState = { meal: 'Breakfast', qty: 1, cat: 'All' };
+
+    function openQuickFoodSheet() {
+      const plan = DAY_PLANS[state.selectedDay];
+      document.getElementById('qfSheetTitle').textContent = `Add Food · ${plan.full}`;
+      document.getElementById('qfSearchInput').value = '';
+      renderQuickFoodList();
+      document.getElementById('quickFoodSheet').classList.add('open');
+    }
+    function closeQuickFoodSheet() {
+      document.getElementById('quickFoodSheet').classList.remove('open');
+    }
+    function setQuickMeal(m) {
+      qfState.meal = m;
+      document.querySelectorAll('[data-qfmeal]').forEach(b => b.classList.toggle('active', b.dataset.qfmeal === m));
+    }
+    function setQuickQty(q) {
+      qfState.qty = q;
+      document.querySelectorAll('[data-qfqty]').forEach(b => b.classList.toggle('active', parseFloat(b.dataset.qfqty) === q));
+      renderQuickFoodList();
+    }
+    function setQuickCat(c) { qfState.cat = c; renderQuickFoodList(); }
+
+    function logQuickFood(foodId) {
+      const f = [...loadCustomFoods(), ...DEFAULT_INDIAN_FOODS].find(x => x.id === foodId);
+      if (!f) return;
+      const iso = getSelectedDayISO();
+      const logs = loadDietLogs();
+      if (!logs[iso]) logs[iso] = [];
+      const q = qfState.qty;
+      logs[iso].push({
+        entryId: Date.now() + Math.random(),
+        meal: qfState.meal,
+        name: f.name,
+        unit: `${q}× ${f.unit}`,
+        kcal: Math.round(f.kcal * q),
+        p: +(f.p * q).toFixed(1),
+        c: +(f.c * q).toFixed(1),
+        f: +(f.f * q).toFixed(1)
+      });
+      localStorage.setItem(DIET_LOGS_KEY, JSON.stringify(logs));
+      beep(880, 0.08); vib(25);
+      renderPlanScreen();
+      renderDietTab();
+    }
+
+    function deletePlanMeal(iso, entryId) {
+      const logs = loadDietLogs();
+      if (!logs[iso]) return;
+      logs[iso] = logs[iso].filter(e => e.entryId !== entryId);
+      localStorage.setItem(DIET_LOGS_KEY, JSON.stringify(logs));
+      renderPlanScreen();
+      renderDietTab();
+    }
+
+    function renderQuickFoodList() {
+      const cats = ['All', 'Breakfast', 'Rice & Roti', 'Curries', 'Protein', 'Snacks', 'Custom'];
+      document.getElementById('qfCatChips').innerHTML = cats.map(c =>
+        `<button class="s-chip ${qfState.cat === c ? 'active' : ''}" onclick="setQuickCat('${c}')">${c}</button>`
+      ).join('');
+      const q = (document.getElementById('qfSearchInput').value || '').toLowerCase().trim();
+      const m = qfState.qty;
+      const list = [...loadCustomFoods(), ...DEFAULT_INDIAN_FOODS].filter(f =>
+        (qfState.cat === 'All' || f.cat === qfState.cat) && (!q || f.name.toLowerCase().includes(q))
+      );
+      document.getElementById('qfFoodList').innerHTML = list.map(f => `
+        <div class="food-item">
+          <div>
+            <strong>${f.name}</strong>
+            <small>${m}× ${f.unit} · <strong>${Math.round(f.kcal * m)} kcal</strong> · P ${(f.p * m).toFixed(1)}g</small>
+          </div>
+          <button class="btn btn-cyan btn-sm" onclick="logQuickFood('${f.id}')">+ Add</button>
+        </div>
+      `).join('') || '<p style="font-size:12px;color:var(--muted);">No matching dishes. Add custom recipes in Diet tab.</p>';
+    }
+
+    // Wrap renderPlanScreen to populate Unified Energy HUD, Day's Workouts, Day's Indian Meals & Habits!
+    const _v9RenderPlan = renderPlanScreen;
+    renderPlanScreen = function() {
+      _v9RenderPlan();
+
+      const selIso = getSelectedDayISO();
+      const todayIso = localISO();
+      const plan = DAY_PLANS[state.selectedDay];
+
+      // Keep Diet tab synced to whichever day user tapped on Plan!
+      dietState.isoDate = selIso;
+
+      // 1. Unified Daily Energy HUD
+      const goal = loadDietGoal();
+      const entries = (loadDietLogs()[selIso] || []);
+      const eaten = Math.round(entries.reduce((s, e) => s + e.kcal, 0));
+      const prot = Math.round(entries.reduce((s, e) => s + e.p, 0));
+      const burnt = getTotalBurnForISO(selIso);
+      const effGoal = goal.kcal + burnt;
+      const left = effGoal - eaten;
+      const protPct = Math.min(100, Math.round((prot / Math.max(1, goal.prot)) * 100));
+
+      document.getElementById('energyDayTitle').textContent = selIso === todayIso ? "TODAY'S ENERGY & PROTEIN" : `${plan.full}'S ENERGY & PROTEIN`;
+      document.getElementById('enEaten').textContent = eaten;
+      document.getElementById('enBurnt').textContent = burnt;
+      document.getElementById('enLeft').textContent = left >= 0 ? left : Math.abs(left);
+      document.getElementById('enLeftLbl').textContent = left >= 0 ? 'Left kcal' : 'Over kcal';
+      document.getElementById('enLeft').style.color = left < -100 ? '#f97316' : '#10b981';
+      document.getElementById('enProtText').textContent = `${prot} / ${goal.prot}g (${protPct}%)`;
+      document.getElementById('enProtBar').style.width = `${protPct}%`;
+
+      const stEl = document.getElementById('energyStatusBadge');
+      if (eaten === 0 && burnt === 0) {
+        stEl.className = 'energy-status neutral'; stEl.textContent = `Goal ${goal.kcal} kcal`;
+      } else if (left < -100) {
+        stEl.className = 'energy-status warn'; stEl.textContent = `${Math.abs(left)} Over`;
+      } else if (left <= 250) {
+        stEl.className = 'energy-status'; stEl.textContent = 'Sweet Spot ✓';
+      } else {
+        stEl.className = 'energy-status'; stEl.textContent = 'In Deficit ✓';
+      }
+
+      // 2. Day's Completed Workouts Summary
+      const daySessions = loadHistory().filter(h => h.isoDate === selIso);
+      const dwCard = document.getElementById('dayWorkoutsCard');
+      if (daySessions.length === 0) {
+        dwCard.style.display = 'none';
+      } else {
+        dwCard.style.display = 'block';
+        document.getElementById('dayWorkoutsTitle').textContent = `${plan.short} Completed Workouts`;
+        document.getElementById('dayWorkoutsBurn').textContent = `🔥 ${burnt} kcal burnt`;
+        document.getElementById('dayWorkoutsList').innerHTML = daySessions.map(h => {
+          const b = (typeof h.kcal === 'number') ? h.kcal : Math.max(120, Math.round((h.rounds||0)*18 + (h.all||0)*0.5));
+          const sub = h.type === 'guided'
+            ? `${h.exercisesDone}/${h.totalExercises} moves · ${Math.max(1, Math.round((h.sec||60)/60))} min`
+            : `${h.rounds} Rds (${h.all} reps) · ${h.pull}P / ${h.push}Pu / ${h.squat}Sq`;
+          return `<div class="day-done-ex">
+            <div><strong style="color:#6ee7b7;">✓ ${h.title || 'Cindy AMRAP'}</strong><div style="font-size:11px;color:var(--text-soft);">${sub}</div></div>
+            <span class="burn-live-pill">🔥 ${b} kcal</span>
+          </div>`;
+        }).join('');
+      }
+
+      // 3. Day's Indian Meals List
+      document.getElementById('dayMealsTitle').textContent = `${plan.short} Indian Meals (${eaten} kcal)`;
+      const mealsEl = document.getElementById('dayMealsList');
+      if (entries.length === 0) {
+        mealsEl.innerHTML = `<p style="font-size:12px;color:var(--muted);margin:2px 0;">No meals logged for ${plan.full}. Tap <strong>+ Add Food</strong> to log rice, curries, eggs, or breakfast.</p>`;
+      } else {
+        const slots = ['Breakfast', 'Lunch', 'Snacks', 'Dinner'];
+        let mHtml = '';
+        slots.forEach(slot => {
+          const items = entries.filter(e => e.meal === slot);
+          if (items.length === 0) return;
+          const sk = items.reduce((s, x) => s + x.kcal, 0);
+          const sp = Math.round(items.reduce((s, x) => s + x.p, 0));
+          mHtml += `<div class="day-meal-group">
+            <div class="day-meal-hdr"><span>${slot}</span><span style="color:var(--cyan);">${sk} kcal · ${sp}g P</span></div>`;
+          items.forEach(it => {
+            mHtml += `<div class="day-meal-row">
+              <div><strong>${it.name}</strong> <span style="color:var(--muted);">(${it.unit})</span><div style="font-size:10.5px;color:var(--muted);">${it.kcal} kcal · P ${it.p}g · C ${it.c}g · F ${it.f}g</div></div>
+              <button class="btn btn-danger btn-sm" style="padding:3px 7px;" onclick="deletePlanMeal('${selIso}', ${it.entryId})">✕</button>
+            </div>`;
+          });
+          mHtml += '</div>';
+        });
+        mealsEl.innerHTML = mHtml;
+      }
+
+      // 4. Daily Steps & Water Checklist
+      const hab = loadHabits()[selIso] || { steps: false, water: 0 };
+      const stBtn = document.getElementById('habitStepsBtn');
+      stBtn.classList.toggle('done', !!hab.steps);
+      document.getElementById('habitStepsSub').textContent = hab.steps ? 'Done! Great fat burn' : 'Tap when done';
+      document.getElementById('habitStepsIcon').textContent = hab.steps ? '✅' : '○';
+
+      const wtBtn = document.getElementById('habitWaterBtn');
+      wtBtn.classList.toggle('done', (hab.water || 0) >= 8);
+      document.getElementById('habitWaterSub').textContent = `${hab.water || 0} / 8 glasses`;
+    };
+
+    // Safely guard homeFuelSub reference inside v9 renderPlanScreen (now replaced by Energy HUD)
+    // Add dummy check not needed if we remove the old line cleanly:
+
+    // ===== v11 PRO HUD ENGINE: ADAPTIVE COACH, HEATMAP, 1-TAP COMBOS, VOICE MEAL, WEIGHT/WAIST & BACKUP =====
+    const BODY_METRICS_KEY = 'cindy_body_metrics_v11';
+    const GEMINI_KEY_STORE = 'cindy_gemini_key_v11';
+
+    state.coachAdapt = 'normal'; // 'normal' | 'neck' | 'low' | 'express'
+
+    // Override toggleSound to swap crisp SVG speaker icon instead of emojis
+    toggleSound = function() {
+      state.soundOn = !state.soundOn;
+      const b = document.getElementById('btnSoundQuick');
+      b.classList.toggle('active', state.soundOn);
+      b.innerHTML = state.soundOn
+        ? '<svg class="svg-ico" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>'
+        : '<svg class="svg-ico" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
+    };
+
+    // Wrap mountStage so online MoveKit 3D videos sit inside a dark vignette frame
+    const _v10MountStage = mountStage;
+    mountStage = function(slug, title) {
+      _v10MountStage(slug, title);
+      const mount = document.getElementById('plStageMount');
+      const vid = mount ? mount.querySelector('video.stage-vid') : null;
+      if (vid && !vid.parentElement.classList.contains('stage-vid-frame')) {
+        const frame = document.createElement('div');
+        frame.className = 'stage-vid-frame';
+        vid.parentNode.insertBefore(frame, vid);
+        frame.appendChild(vid);
+      }
+    };
+
+    // 1. 1-TAP INDIAN MEAL COMBOS
+    const INDIAN_COMBOS = [
+      { id: 'c_eggmilk', name: '3 Eggs + Toned Milk', meal: 'Breakfast', kcal: 384, p: 26.4, c: 13.8, f: 23.4, items: ['bf_egg:3', 'bf_milk:1'] },
+      { id: 'c_idliegg', name: '2 Millet Idli + 2 Eggs', meal: 'Breakfast', kcal: 286, p: 16.8, c: 26.2, f: 11.5, items: ['bf_idli:1', 'bf_egg:2'] },
+      { id: 'c_curd',    name: 'Curd Rice + Brinjal', meal: 'Lunch', kcal: 420, p: 12.5, c: 63, f: 12.2, items: ['rr_rice1:1', 'cd_curd:1', 'cd_vegcurry:1'] },
+      { id: 'c_chicken', name: 'Rice + Chicken Curry', meal: 'Lunch', kcal: 460, p: 30, c: 49, f: 15.4, items: ['rr_rice1:1', 'pr_chicken:1'] },
+      { id: 'c_fish',    name: 'Rice + Fish Curry', meal: 'Lunch', kcal: 420, p: 28, c: 48, f: 12.4, items: ['rr_rice1:1', 'pr_fish:1'] },
+      { id: 'c_eggchap', name: '2 Phulkas + Egg Curry', meal: 'Dinner', kcal: 495, p: 21, c: 48, f: 22.6, items: ['rr_chapati:2', 'pr_eggcurry:1'] }
+    ];
+
+    function logIndianCombo(comboId, target) {
+      const combo = INDIAN_COMBOS.find(c => c.id === comboId);
+      if (!combo) return;
+      const iso = target === 'diet' ? dietState.isoDate : getSelectedDayISO();
+      const logs = loadDietLogs();
+      if (!logs[iso]) logs[iso] = [];
+      const allFoods = [...loadCustomFoods(), ...DEFAULT_INDIAN_FOODS];
+      combo.items.forEach(spec => {
+        const [fid, qStr] = spec.split(':');
+        const q = parseFloat(qStr) || 1;
+        const f = allFoods.find(x => x.id === fid);
+        if (!f) return;
+        logs[iso].push({
+          entryId: Date.now() + Math.random(),
+          meal: target === 'diet' ? dietState.meal : qfState.meal,
+          name: f.name, unit: `${q}× ${f.unit}`,
+          kcal: Math.round(f.kcal * q), p: +(f.p * q).toFixed(1),
+          c: +(f.c * q).toFixed(1), f: +(f.f * q).toFixed(1)
+        });
+      });
+      localStorage.setItem(DIET_LOGS_KEY, JSON.stringify(logs));
+      chime();
+      renderPlanScreen(); renderDietTab();
+    }
+
+    function renderCombosUI() {
+      const htmlFor = (target) => INDIAN_COMBOS.map(c => `
+        <button class="combo-card" onclick="logIndianCombo('${c.id}','${target}')">
+          <strong>+ ${c.name}</strong>
+          <small>${c.kcal} kcal · ${Math.round(c.p)}g Protein</small>
+        </button>
+      `).join('');
+      const qf = document.getElementById('qfComboStrip'); if (qf) qf.innerHTML = htmlFor('qf');
+      const dt = document.getElementById('dietComboStrip'); if (dt) dt.innerHTML = htmlFor('diet');
+    }
+
+    // 2. VOICE-TO-LOG INDIAN MEALS (Web Speech API)
+    function startVoiceMealLog(target) {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) { alert('Voice input is not supported in this browser. Type your food in the search box.'); return; }
+      const btn = document.getElementById(target === 'diet' ? 'dietMicBtn' : 'qfMicBtn');
+      const rec = new SR();
+      rec.lang = 'en-IN'; rec.interimResults = false; rec.maxAlternatives = 1;
+      btn.classList.add('listening');
+      rec.onresult = (ev) => {
+        const text = (ev.results[0][0].transcript || '').toLowerCase();
+        btn.classList.remove('listening');
+        const inp = document.getElementById(target === 'diet' ? 'dietSearchInput' : 'qfSearchInput');
+        // Parse quantity + food keywords
+        const allFoods = [...loadCustomFoods(), ...DEFAULT_INDIAN_FOODS];
+        const qtyMatch = text.match(/(\d+(?:\.\d+)?)/);
+        const qty = qtyMatch ? Math.min(5, Math.max(0.5, parseFloat(qtyMatch[1]))) : 1;
+        const matched = allFoods.filter(f => {
+          const words = f.name.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(w => w.length > 2);
+          return words.some(w => text.includes(w));
+        });
+        if (matched.length > 0) {
+          const iso = target === 'diet' ? dietState.isoDate : getSelectedDayISO();
+          const mealSlot = target === 'diet' ? dietState.meal : qfState.meal;
+          const logs = loadDietLogs(); if (!logs[iso]) logs[iso] = [];
+          const topMatches = matched.slice(0, 2);
+          topMatches.forEach((f, idx) => {
+            const qUse = idx === 0 ? qty : 1;
+            logs[iso].push({
+              entryId: Date.now() + Math.random(), meal: mealSlot, name: f.name,
+              unit: `${qUse}× ${f.unit}`, kcal: Math.round(f.kcal * qUse),
+              p: +(f.p * qUse).toFixed(1), c: +(f.c * qUse).toFixed(1), f: +(f.f * qUse).toFixed(1)
+            });
+          });
+          localStorage.setItem(DIET_LOGS_KEY, JSON.stringify(logs));
+          chime();
+          inp.value = `Logged: ${topMatches.map(x => x.name).join(' + ')}`;
+          renderPlanScreen(); renderDietTab();
+        } else {
+          inp.value = text;
+          if (target === 'diet') renderFoodCatalog(); else renderQuickFoodList();
+        }
+      };
+      rec.onerror = () => btn.classList.remove('listening');
+      rec.onend = () => btn.classList.remove('listening');
+      rec.start();
+    }
+
+    // 3. ADAPTIVE SMART AI COACH
+    function setCoachAdapt(mode) {
+      state.coachAdapt = mode;
+      document.querySelectorAll('.adapt-btn').forEach(b => b.classList.toggle('active', b.dataset.adapt === mode));
+      beep(740, 0.07);
+      renderPlanScreen();
+    }
+
+    // Override startSelectedDayMain so it respects Adaptive Coach Mode!
+    startSelectedDayMain = function() {
+      const plan = DAY_PLANS[state.selectedDay];
+      if (state.coachAdapt === 'neck') {
+        launchGuidedRoutine('bodyweight');
+        return;
+      }
+      if (state.coachAdapt === 'express') {
+        if (plan.mainType === 'cindy') {
+          const prevM = state.config.mins;
+          state.config.mins = 10;
+          launchCindyPlayer();
+          state.config.mins = prevM;
+        } else {
+          launchGuidedRoutine(plan.mainType);
+          // Trim to 40s per move for 10-min express flow
+          state.stepDur = 40; state.timeLeft = 40; updatePlayerClockOnly();
+        }
+        return;
+      }
+      if (state.coachAdapt === 'low') {
+        if (plan.mainType === 'cindy') {
+          const prevM = state.config.mins;
+          state.config.mins = 12;
+          launchCindyPlayer();
+          state.config.mins = prevM;
+        } else {
+          launchGuidedRoutine('weekend');
+        }
+        return;
+      }
+      if (plan.mainType === 'cindy') launchCindyPlayer();
+      else launchGuidedRoutine(plan.mainType);
+    };
+
+    function computeMuscleRecovery() {
+      // 72-hour fatigue decay model across 7 major muscle groups
+      const groups = ['Chest', 'Lats', 'Shoulders', 'Core', 'Quads', 'Glutes', 'Upper Back'];
+      const fatigue = {}; groups.forEach(g => fatigue[g] = 0);
+      const nowMs = Date.now();
+      loadHistory().forEach(h => {
+        const dt = h.isoDate ? new Date(h.isoDate + 'T12:00:00').getTime() : h.id;
+        const hrsAgo = Math.max(0, (nowMs - dt) / 3600000);
+        if (hrsAgo > 72) return;
+        const decay = 1 - (hrsAgo / 72); // 1.0 = just now, 0.0 = 72h ago
+        const intensity = h.type === 'cindy' ? 58 : (h.routineKey === 'bodyweight' ? 12 : 34);
+        const mList = h.muscles || ROUTINE_META[h.routineKey || 'cindy'].muscles;
+        mList.forEach(m => {
+          const key = (m === 'Rhomboids' || m === 'Rear Delts' || m === 'Neck') ? 'Upper Back'
+            : (m === 'Hamstrings' ? 'Glutes' : (m === 'Biceps' ? 'Lats' : (m === 'Triceps' ? 'Chest' : (m === 'Rotator Cuff' ? 'Shoulders' : m))));
+          if (fatigue[key] !== undefined) fatigue[key] += intensity * decay;
+        });
+      });
+      const recovery = {};
+      groups.forEach(g => { recovery[g] = Math.max(20, Math.min(100, Math.round(100 - fatigue[g]))); });
+      return recovery;
+    }
+
+    function recColor(pct) { return pct >= 85 ? '#10b981' : (pct >= 55 ? '#f59e0b' : '#ef4444'); }
+
+    function renderMuscleHeatmap() {
+      const rec = computeMuscleRecovery();
+      const fBox = document.getElementById('heatmapFront');
+      const bBox = document.getElementById('heatmapBack');
+      const bars = document.getElementById('heatmapBars');
+      if (!fBox || !bBox || !bars) return;
+
+      fBox.innerHTML = `<svg viewBox="0 0 120 150" width="96">
+        <circle cx="60" cy="18" r="10" fill="#334155"/>
+        <path d="M38 34 Q60 28 82 34 L88 46 L32 46 Z" fill="${recColor(rec.Shoulders)}"/>
+        <rect x="42" y="45" width="36" height="20" rx="5" fill="${recColor(rec.Chest)}"/>
+        <rect x="46" y="68" width="28" height="22" rx="5" fill="${recColor(rec.Core)}"/>
+        <rect x="28" y="48" width="10" height="32" rx="4" fill="${recColor(rec.Chest)}" opacity="0.82"/>
+        <rect x="82" y="48" width="10" height="32" rx="4" fill="${recColor(rec.Chest)}" opacity="0.82"/>
+        <rect x="43" y="94" width="14" height="44" rx="6" fill="${recColor(rec.Quads)}"/>
+        <rect x="63" y="94" width="14" height="44" rx="6" fill="${recColor(rec.Quads)}"/>
+      </svg>`;
+
+      bBox.innerHTML = `<svg viewBox="0 0 120 150" width="96">
+        <circle cx="60" cy="18" r="10" fill="#334155"/>
+        <path d="M38 34 Q60 28 82 34 L86 52 L34 52 Z" fill="${recColor(rec['Upper Back'])}"/>
+        <path d="M38 52 L44 82 L36 74 Z" fill="${recColor(rec.Lats)}"/>
+        <path d="M82 52 L76 82 L84 74 Z" fill="${recColor(rec.Lats)}"/>
+        <rect x="44" y="52" width="32" height="28" rx="5" fill="${recColor(rec.Lats)}" opacity="0.88"/>
+        <rect x="42" y="83" width="36" height="18" rx="7" fill="${recColor(rec.Glutes)}"/>
+        <rect x="43" y="103" width="14" height="35" rx="6" fill="${recColor(rec.Glutes)}" opacity="0.85"/>
+        <rect x="63" y="103" width="14" height="35" rx="6" fill="${recColor(rec.Glutes)}" opacity="0.85"/>
+      </svg>`;
+
+      bars.innerHTML = Object.entries(rec).map(([m, pct]) => `
+        <div class="rec-bar-row">
+          <span><span class="rec-dot" style="background:${recColor(pct)};"></span><strong>${m}</strong></span>
+          <span style="color:${recColor(pct)};font-weight:800;">${pct}% Ready</span>
+        </div>
+      `).join('');
+    }
+
+    function updateSmartCoachCard() {
+      const el = document.getElementById('aiCoachMessage');
+      if (!el) return;
+      const selIso = getSelectedDayISO();
+      const goal = loadDietGoal();
+      const entries = (loadDietLogs()[selIso] || []);
+      const eaten = Math.round(entries.reduce((s, e) => s + e.kcal, 0));
+      const prot = Math.round(entries.reduce((s, e) => s + e.p, 0));
+      const burnt = getTotalBurnForISO(selIso);
+      const rem = (goal.kcal + burnt) - eaten;
+      const protGap = Math.max(0, goal.prot - prot);
+      const rec = computeMuscleRecovery();
+
+      if (state.coachAdapt === 'neck') {
+        el.innerHTML = `<strong>Neck-Safe Mode Active:</strong> Switched your Start button to <strong>Neck &amp; Posture Relief (6m)</strong>—zero pull-ups or overhead shrugging so your upper back recovers cleanly.`;
+        return;
+      }
+      if (state.coachAdapt === 'low') {
+        el.innerHTML = `<strong>Low-Energy Mode Active:</strong> Scaled today's session down (12m Cindy or gentle Mobility Flow) so you keep your green-circle streak without burnout.`;
+        return;
+      }
+      if (state.coachAdapt === 'express') {
+        el.innerHTML = `<strong>10-Min Express Mode:</strong> Short on time? Tap Start Workout for a tight 10-minute high-efficiency burst.`;
+        return;
+      }
+
+      // Intelligent priority coaching based on real numbers
+      if (eaten > 400 && protGap >= 35 && rem >= 220) {
+        el.innerHTML = `<strong>Nutrition Callout:</strong> You're <strong>${protGap}g short on protein</strong> with <strong>${rem} kcal</strong> left. Add <strong>3 Boiled Eggs + 1 katori Chicken/Fish Curry</strong> (or tap a 1-Tap Combo below).`;
+      } else if (rec.Chest < 65 || rec.Lats < 65) {
+        el.innerHTML = `<strong>Recovery Intelligence:</strong> Upper body is at <strong>${Math.min(rec.Chest, rec.Lats)}%</strong> recovery. Today is ideal for <strong>Mat Core + Light Band Face Pulls</strong> rather than heavy pull-ups.`;
+      } else if (DAY_PLANS[state.selectedDay].mainType === 'cindy') {
+        el.innerHTML = `<strong>Cindy Strategy:</strong> Muscles are <strong>${rec.Chest}%+ fresh</strong>. Focus on driving your <strong>left arm</strong> evenly on chin-ups and split push-ups (4+3) before failure.`;
+      } else {
+        el.innerHTML = `<strong>Daily Focus:</strong> Hit your <strong>${DAY_PLANS[state.selectedDay].title}</strong>, log your Indian meals with 1-Tap Combos, and check off 7,000+ steps to stay in your fat-loss sweet spot.`;
+      }
+    }
+
+    // 4. BODY WEIGHT, WAIST & WEEKLY FAT-LOSS PROJECTION
+    function loadBodyMetrics() { try { return JSON.parse(localStorage.getItem(BODY_METRICS_KEY) || '[]'); } catch { return []; } }
+    function logBodyMetrics() {
+      const w = parseFloat(document.getElementById('inpWeightKg').value);
+      const wst = parseFloat(document.getElementById('inpWaistIn').value);
+      if (isNaN(w) && isNaN(wst)) return alert('Enter weight (kg) or waist (in).');
+      const list = loadBodyMetrics();
+      const prev = list[0] || { weight: state.config.weightKg || 72, waist: null };
+      const nw = isNaN(w) ? prev.weight : w;
+      const nwst = isNaN(wst) ? prev.waist : wst;
+      list.unshift({ isoDate: localISO(), date: new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'short' }), weight: nw, waist: nwst });
+      localStorage.setItem(BODY_METRICS_KEY, JSON.stringify(list.slice(0, 60)));
+      if (!isNaN(w)) { state.config.weightKg = Math.round(w); saveCfg(); syncSettingsUI(); }
+      document.getElementById('inpWeightKg').value = '';
+      document.getElementById('inpWaistIn').value = '';
+      chime(); renderProgressTab();
+    }
+
+    function renderBodyAnalytics() {
+      const list = loadBodyMetrics();
+      const latest = list[0];
+      document.getElementById('bwCurWeight').textContent = latest ? latest.weight.toFixed(1) : (state.config.weightKg || 72).toFixed(1);
+      document.getElementById('bwCurWaist').textContent = (latest && latest.waist) ? `${latest.waist}"` : '--';
+
+      // Estimate 7-day average daily deficit vs ~2200 kcal maintenance baseline
+      const logs = loadDietLogs();
+      const maint = Math.round((state.config.weightKg || 72) * 30.5);
+      let loggedDays = 0, defSum = 0;
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(); d.setDate(d.getDate() - i);
+        const iso = localISO(d);
+        const entries = logs[iso] || [];
+        if (entries.length > 0) {
+          const eaten = entries.reduce((s, e) => s + e.kcal, 0);
+          const burnt = getTotalBurnForISO(iso);
+          defSum += (maint + burnt - eaten);
+          loggedDays++;
+        }
+      }
+      if (loggedDays > 0) {
+        const avgDef = Math.round(defSum / loggedDays);
+        const kgPerWk = ((avgDef * 7) / 7700).toFixed(2);
+        document.getElementById('bwAvgDeficit').textContent = `${avgDef > 0 ? '-' : '+'}${Math.abs(avgDef)}`;
+        document.getElementById('projFatLossBadge').textContent = avgDef > 0 ? `Est. -${kgPerWk} kg/wk` : `+${Math.abs(kgPerWk)} kg/wk`;
+      } else {
+        document.getElementById('bwAvgDeficit').textContent = '--';
+        document.getElementById('projFatLossBadge').textContent = 'Log meals';
+      }
+
+      const chartEl = document.getElementById('bwTrendChart');
+      const pts = list.slice(0, 10).reverse();
+      if (pts.length < 2) {
+        chartEl.innerHTML = '<p style="font-size:11.5px;color:var(--muted);margin:0;">Log your weight/waist weekly to see your fat-loss trend line.</p>';
+        return;
+      }
+      const w = 320, h = 92;
+      const mn = Math.min(...pts.map(p => p.weight)) - 0.5, mx = Math.max(...pts.map(p => p.weight)) + 0.5;
+      const coords = pts.map((p, i) => ({
+        x: 24 + i * ((w - 48) / (pts.length - 1)),
+        y: 68 - ((p.weight - mn) / Math.max(0.5, mx - mn)) * 46,
+        p
+      }));
+      const path = coords.map((c, i) => `${i === 0 ? 'M' : 'L'}${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
+      chartEl.innerHTML = `<svg viewBox="0 0 ${w} ${h}" width="100%" style="max-height:96px;">
+        <path d="${path}" fill="none" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round"/>
+        ${coords.map(c => `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4" fill="#10b981"/>
+          <text x="${c.x.toFixed(1)}" y="${(c.y - 7).toFixed(1)}" text-anchor="middle" fill="#cbd5e1" font-size="9">${c.p.weight}</text>
+          <text x="${c.x.toFixed(1)}" y="86" text-anchor="middle" fill="#8aa0bd" font-size="8.5">${c.p.date}</text>`).join('')}
+      </svg>`;
+    }
+
+    // 5. AI COACH CONVERSATIONAL CHAT (Offline Smart Brain + Optional Live Gemini API Key)
+    function saveGeminiKey() {
+      const val = document.getElementById('inpGeminiKey').value.trim();
+      localStorage.setItem(GEMINI_KEY_STORE, val);
+      alert(val ? 'Gemini API Key saved on this device! Live AI Coach enabled.' : 'API key cleared (using built-in offline coach).');
+    }
+
+    const coachMessages = [
+      { role: 'ai', text: 'Hey! I can see your workouts, 72h muscle recovery, and Indian meal logs. Ask me about protein swaps, soreness, or Cindy pacing!' }
+    ];
+    function openCoachChat() {
+      renderCoachChat();
+      document.getElementById('coachChatSheet').classList.add('open');
+    }
+    function closeCoachChat() { document.getElementById('coachChatSheet').classList.remove('open'); }
+    function askCoachPreset(q) { document.getElementById('coachChatInput').value = q; sendCoachQuestion(); }
+
+    function renderCoachChat() {
+      const box = document.getElementById('coachChatLog');
+      box.innerHTML = coachMessages.map(m => `<div class="chat-bubble ${m.role}">${m.text}</div>`).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function offlineCoachReply(q) {
+      const lq = q.toLowerCase();
+      const iso = getSelectedDayISO();
+      const goal = loadDietGoal();
+      const entries = loadDietLogs()[iso] || [];
+      const eaten = Math.round(entries.reduce((s, e) => s + e.kcal, 0));
+      const prot = Math.round(entries.reduce((s, e) => s + e.p, 0));
+      const rem = (goal.kcal + getTotalBurnForISO(iso)) - eaten;
+      const rec = computeMuscleRecovery();
+
+      if (lq.includes('protein') || lq.includes('eat') || lq.includes('food') || lq.includes('meal')) {
+        const gap = Math.max(0, goal.prot - prot);
+        return `You've logged <strong>${eaten} kcal</strong> and <strong>${prot}g protein</strong> today (${Math.max(0, rem)} kcal left). To close your ${gap}g protein gap cleanly: add <strong>3 boiled eggs (+19g P)</strong> or <strong>1 katori chicken/fish curry (+25g P)</strong> and keep rice to 1 katori.`;
+      }
+      if (lq.includes('sore') || lq.includes('pain') || lq.includes('neck') || lq.includes('arm') || lq.includes('hand')) {
+        return `Upper-body recovery is currently <strong>${Math.min(rec.Chest, rec.Lats)}%</strong>. Dull muscle ache on one side is normal DOMS—switch the Coach pill on Plan to <strong>Neck Tight</strong> to run 6-min mobility &amp; band relief, and give pull-ups 48h rest.`;
+      }
+      if (lq.includes('cindy') || lq.includes('round') || lq.includes('push') || lq.includes('pull')) {
+        return `To add rounds in Cindy (${state.config.pull}/${state.config.push}/${state.config.squat}): never go to failure in Rounds 1–5. Split push-ups early (4+3 with the 5s shakeout), use chin-up grip when lats tire, and keep squats smooth to catch your breath.`;
+      }
+      return `Right now you have <strong>${Math.max(0, rem)} kcal</strong> left today, <strong>${prot}g/${goal.prot}g protein</strong>, and Chest/Lats recovery at <strong>${rec.Chest}%/${rec.Lats}%</strong>. Ask me about protein swaps, soreness, or Cindy pacing—or add a free Gemini API key in ⚙️ Settings for full AI chat!`;
+    }
+
+    async function sendCoachQuestion() {
+      const inp = document.getElementById('coachChatInput');
+      const q = inp.value.trim(); if (!q) return;
+      inp.value = '';
+      coachMessages.push({ role: 'user', text: q });
+      renderCoachChat();
+
+      const apiKey = localStorage.getItem(GEMINI_KEY_STORE) || '';
+      if (apiKey && navigator.onLine) {
+        coachMessages.push({ role: 'ai', text: 'Thinking...' });
+        renderCoachChat();
+        try {
+          const iso = getSelectedDayISO(), goal = loadDietGoal(), entries = loadDietLogs()[iso] || [];
+          const eaten = Math.round(entries.reduce((s, e) => s + e.kcal, 0));
+          const prot = Math.round(entries.reduce((s, e) => s + e.p, 0));
+          const ctxStr = `User context: Cindy target ${state.config.pull}/${state.config.push}/${state.config.squat}, Weight ${state.config.weightKg}kg, Today eaten ${eaten}/${goal.kcal} kcal, Protein ${prot}/${goal.prot}g, Burn ${getTotalBurnForISO(iso)} kcal. Answer concisely in 2-4 crisp bullet points for an Indian home-fitness user.`;
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ parts: [{ text: ctxStr + '\n\nQuestion: ' + q }] }] })
+          });
+          const data = await res.json();
+          const ans = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          coachMessages[coachMessages.length - 1].text = ans ? ans.replace(/\n/g, '<br>') : offlineCoachReply(q);
+        } catch {
+          coachMessages[coachMessages.length - 1].text = offlineCoachReply(q);
+        }
+        renderCoachChat();
+      } else {
+        setTimeout(() => {
+          coachMessages.push({ role: 'ai', text: offlineCoachReply(q) });
+          renderCoachChat();
+        }, 180);
+      }
+    }
+
+    // 6. FULL JSON BACKUP & RESTORE
+    function exportFullBackupJSON() {
+      const payload = {
+        version: 'v11', exportedAt: new Date().toISOString(),
+        config: state.config,
+        history: loadHistory(),
+        dietLogs: loadDietLogs(),
+        dietGoal: loadDietGoal(),
+        customFoods: loadCustomFoods(),
+        daySteps: loadDaySteps(),
+        habits: loadHabits(),
+        bodyMetrics: loadBodyMetrics()
+      };
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
+      a.download = `cindy_timer_backup_${localISO()}.json`;
+      a.click();
+    }
+    function importFullBackupJSON(ev) {
+      const file = ev.target.files && ev.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const d = JSON.parse(reader.result);
+          if (d.config) localStorage.setItem('cindy_cfg_v8', JSON.stringify(d.config));
+          if (d.history) localStorage.setItem(HIST_KEY, JSON.stringify(d.history));
+          if (d.dietLogs) localStorage.setItem(DIET_LOGS_KEY, JSON.stringify(d.dietLogs));
+          if (d.dietGoal) localStorage.setItem(DIET_GOAL_KEY, JSON.stringify(d.dietGoal));
+          if (d.customFoods) localStorage.setItem(DIET_CUSTOM_KEY, JSON.stringify(d.customFoods));
+          if (d.daySteps) localStorage.setItem(DAY_STEPS_KEY, JSON.stringify(d.daySteps));
+          if (d.habits) localStorage.setItem(HABITS_KEY, JSON.stringify(d.habits));
+          if (d.bodyMetrics) localStorage.setItem(BODY_METRICS_KEY, JSON.stringify(d.bodyMetrics));
+          alert('Backup restored! Refreshing view...');
+          location.reload();
+        } catch { alert('Invalid backup JSON file.'); }
+      };
+      reader.readAsText(file);
+    }
+
+    // Hook v11 renderers into Plan, Diet, Progress & Settings
+    const _v10RenderPlan = renderPlanScreen;
+    renderPlanScreen = function() {
+      _v10RenderPlan();
+      updateSmartCoachCard();
+      renderCombosUI();
+    };
+    const _v10RenderDiet = renderDietTab;
+    renderDietTab = function() {
+      _v10RenderDiet();
+      renderCombosUI();
+    };
+    const _v10RenderProgress = renderProgressTab;
+    renderProgressTab = function() {
+      _v10RenderProgress();
+      renderMuscleHeatmap();
+      renderBodyAnalytics();
+    };
+    const _v10SyncSettings = syncSettingsUI;
+    syncSettingsUI = function() {
+      _v10SyncSettings();
+      const kEl = document.getElementById('inpGeminiKey');
+      if (kEl) kEl.value = localStorage.getItem(GEMINI_KEY_STORE) || '';
+    };
 
     // Init
     syncSettingsUI();
