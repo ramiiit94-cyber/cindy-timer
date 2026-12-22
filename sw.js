@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cindy-timer-pwa-v11';
+const CACHE_NAME = 'cindy-timer-pwa-v14';
 const ASSETS = [
   './',
   './index.html',

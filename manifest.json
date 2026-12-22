@@ -1,13 +1,13 @@
 {
-  "name": "Cindy Timer v11 \u2014 Pro HUD & AI Coach",
+  "name": "Cindy Timer v14 \u2014 All-Rounder 3D & AI Coach",
   "short_name": "Cindy Timer",
-  "description": "Pro Neon HUD Fitness PWA with Adaptive Smart Coach, Interactive Front/Back Muscle Recovery Heatmap, 1-Tap Indian Meal Combos + Voice Meal Logger, Weight/Waist & Fat-Loss Analytics, smooth 3D videos, 15s auto-rest, and JSON Backup.",
+  "description": "All-Rounder 3D Fitness & Cricket Conditioning PWA: AI Auto-Coach, Cricket Batting & Bowling 3D Drills, Strength Builder, Glowing 3D Muscles, AI Plate Photo Scanner, Custom Combos, Hands-Free Voice Logging, Tempo Metronome, Custom Routine Builder, Sports Burn Logger, and Athlete Ranks.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#070b16",
-  "theme_color": "#070b16",
+  "background_color": "#0b1326",
+  "theme_color": "#0b1326",
   "categories": [
     "fitness",
     "health",
