@@ -1,13 +1,13 @@
 {
-  "name": "Cindy Workout & 3D Fitness PWA",
+  "name": "Cindy Timer v8 \u2014 Neon HUD Fitness",
   "short_name": "Cindy Timer",
-  "description": "Auto-playing 3D exercise videos + built-in 360-degree interactive 3D shaded mannequin (100% offline), Cindy AMRAP, Tue/Thu Mat/DB/Band routines, Neck Relief, and Indian Diet Tracker.",
+  "description": "Concept 3 Dynamic Ambient Depth & Neon HUD PWA: Mon-Sun guided workout paths, smooth non-resetting 3D videos + interactive 3D mannequin, automatic 15s rest timer, Neck Relief, and Indian Diet Tracker.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0b1120",
-  "theme_color": "#0b1120",
+  "background_color": "#070b16",
+  "theme_color": "#070b16",
   "categories": [
     "fitness",
     "health",
