@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Cindy Timer v26 — Complete AI Suite</title>
+  <title>Cindy Timer v33 — Clean Home &amp; MoveKit</title>
   <meta name="description" content="4-Tab Hybrid Design: Editorial Daylight Pro for Daily Activities & 3D Workouts + Stealth Obsidian & Amber for Nutrition, AI Coach Chat, and Complete Body & Muscle Recovery Analysis." />
   <meta name="theme-color" id="metaTheme" content="#f6f7f5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -1064,7 +1064,7 @@
       <div class="brand">
         <div>
           <h1>Cindy Timer <span class="live-dot"></span></h1>
-          <small id="offlineStatus">v26 · Cam AI, Pacing &amp; ACWR</small>
+          <small id="offlineStatus">v33 · Clean Home &amp; MoveKit</small>
         </div>
       </div>
       <div class="hdr-actions">
@@ -1078,7 +1078,7 @@
     </header>
 
     <div class="install-banner" id="installBanner">
-      <span><strong>Install Cindy Timer v26</strong> for full-screen offline workouts.</span>
+      <span><strong>Install Cindy Timer v33</strong> for full-screen offline workouts.</span>
       <button class="btn btn-accent btn-sm" id="btnInstallApp">Install</button>
     </div>
 
@@ -1142,7 +1142,7 @@
 
 
 
-        <button class="btn-cta" onclick="startSelectedDayMain()">Start Morning Workout ▶</button>
+        <button class="btn-cta" id="btnStartMainCta" onclick="startSelectedDayMain()">Start Morning Workout ▶</button>
         <div class="yest-bridge" id="yestMorningBox">
           <div class="yest-bridge-top">
             <span id="yestBridgeBadge">✨ Designed From Yesterday's Food</span>
@@ -1179,7 +1179,7 @@
           <span style="font-weight:900;font-size:13px;color:var(--accent-text);">+1</span>
         </div>
       </div>
-      <div class="repdb-credit">Exercise data &amp; illustrations by <a href="https://repdb.co" target="_blank" rel="nofollow noopener noreferrer">RepDB (repdb.co)</a></div>
+      <div class="repdb-credit">MoveKit 3D Videos + Free Exercise DB Motion</div>
     </section>
 
     <!-- ===================================================================== -->
@@ -3288,7 +3288,7 @@
       st.textContent = out.ok ? `✓ Connected (${out.model})` : `⚠ ${out.error}`;
     }
     function exportFullBackupJSON() {
-      const payload = { version: 'v26', config: state.config, history: loadHistory(), dietLogs: loadDietLogs(), dietGoal: loadDietGoal(), customFoods: loadCustomFoods(), customCombos: loadCustomCombos(), habits: loadHabits(), bodyMetrics: loadBodyMetrics() };
+      const payload = { version: 'v33', config: state.config, history: loadHistory(), dietLogs: loadDietLogs(), dietGoal: loadDietGoal(), customFoods: loadCustomFoods(), customCombos: loadCustomCombos(), habits: loadHabits(), bodyMetrics: loadBodyMetrics() };
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
       a.download = `cindy_backup_${localISO()}.json`; a.click();
     }
@@ -3318,7 +3318,7 @@
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js', { scope: './' })
-          .then(() => { document.getElementById('offlineStatus').textContent = 'v26 · IndexedDB &amp; Cam AI Ready'; })
+          .then(() => { document.getElementById('offlineStatus').textContent = 'v33 · Clean Home &amp; MoveKit'; })
           .catch(() => {});
       });
     }
@@ -6512,6 +6512,1027 @@ Return ONLY valid JSON with realistic numbers and a 2-sentence encouraging coach
     }
 
     checkQuickSetupCard();
+
+
+    // ===== v27 AI COACH WORKOUT LOGGING + FULL WORKOUT HISTORY CONTEXT + RELIABLE MEDIA FALLBACK =====
+
+    // 1. Expand offline/Gemini meal-log detection so "did 3 sets of pushups", "finished warm-up", etc. are recognized too
+    const _v26IsCoachMealLogIntent = isCoachMealLogIntent;
+    isCoachMealLogIntent = function(text) {
+      if (_v26IsCoachMealLogIntent(text)) return true;
+      const lower = String(text || '').toLowerCase();
+      if (text.trim().endsWith('?')) return false;
+      return /\b(i\s+ate|i\s+had|ate|had|eaten|consumed|breakfast|morning|afternoon|lunch|dinner|snacks?)\b/i.test(lower) &&
+        /\b(egg|eggs|omlet|omelette|upma|idli|dosa|pesarattu|poha|rice|curd|curry|carrot|brinjal|dal|pappu|sambar|rasam|chicken|fish|mutton|prawn|paneer|chapati|roti|phulka|milk|tea|coffee|banana|biryani|chutney|pickle|sprouts|curd rice|egg dosa)\b/i.test(lower);
+    };
+
+    function isCoachWorkoutLogIntent(text) {
+      const lower = String(text || '').toLowerCase().trim();
+      if (!lower || lower.endsWith('?')) return false;
+      const hasActVerb = /\b(i\s+did|did|completed|finished|logged|played|ran|walked|performed)\b/i.test(lower);
+      const hasWorkoutNoun = /\b(workout|warm-?up|warmup|cindy|push-?up|pull-?up|chin-?up|squat|plank|cricket|nets|match|walk|run|cardio|hiit|mobility|stretch|sets?|reps?|rounds?)\b/i.test(lower);
+      return hasActVerb && hasWorkoutNoun;
+    }
+
+    function parseAndLogWorkoutFromCoach(text) {
+      const lower = String(text || '').toLowerCase();
+      const iso = localISO();
+      const hist = loadHistory();
+      const minMatch = lower.match(/(\d+)\s*(?:min|mins|minute|minutes|m)\b/);
+      const mins = minMatch ? Math.min(180, Math.max(5, parseInt(minMatch[1], 10))) : (lower.includes('cindy') ? 20 : 12);
+
+      let routineKey = 'tuesday';
+      let title = 'Guided Conditioning Session';
+      let met = 5.5;
+      let muscles = ['Core', 'Shoulders', 'Quads'];
+
+      if (lower.includes('cindy')) { routineKey = 'cindy'; title = 'Cindy AMRAP (Logged via Coach)'; met = 8.5; muscles = ['Lats', 'Chest', 'Shoulders', 'Quads', 'Core']; }
+      else if (lower.includes('warm-?up') || lower.includes('warmup')) { routineKey = 'warmup'; title = 'Pre-Workout Warm-Up'; met = 4.0; muscles = ['Shoulders', 'Lats', 'Core']; }
+      else if (lower.includes('cricket') || lower.includes('nets') || lower.includes('match')) { routineKey = 'cricket_bat'; title = 'Cricket Nets / Drills'; met = 5.8; muscles = ['Shoulders', 'Forearms', 'Core', 'Quads']; }
+      else if (lower.includes('walk')) { routineKey = 'bodyweight'; title = `Brisk Walk (${mins}m)`; met = 3.8; muscles = ['Quads', 'Glutes']; }
+      else if (lower.includes('neck') || lower.includes('stretch') || lower.includes('mobility')) { routineKey = 'bodyweight'; title = 'Neck & Upper-Back Relief'; met = 2.8; muscles = ['Upper Back', 'Shoulders', 'Lats']; }
+      else if (lower.includes('hiit') || lower.includes('burpee') || lower.includes('jump')) { routineKey = 'hiit_cardio'; title = 'HIIT Conditioning'; met = 8.2; muscles = ['Quads', 'Glutes', 'Core', 'Shoulders']; }
+
+      const wt = state.config.weightKg || 72;
+      const kcal = Math.max(25, Math.round((met * 3.5 * wt / 200) * mins));
+      const entry = {
+        id: Date.now(),
+        type: routineKey === 'cindy' ? 'cindy' : 'guided',
+        routineKey,
+        title: `${title} · ${text.trim().slice(0, 48)}`,
+        isoDate: iso,
+        date: new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'short' }),
+        sec: mins * 60,
+        exercisesDone: 1,
+        totalExercises: 1,
+        kcal,
+        muscles
+      };
+      hist.unshift(entry);
+      localStorage.setItem(HIST_KEY, JSON.stringify(hist.slice(0, 80)));
+      if (typeof mirrorAllToIDB === 'function') mirrorAllToIDB();
+      return entry;
+    }
+
+    // 2. Override sendCoachQuestion so:
+    //    - Workout/exercise logs are saved directly to history & reflected in Gemini prompt
+    //    - "What exercises I did" / history questions always include ALL logged workouts (today + recent 7d)
+    const _v26SendCoachQuestion = sendCoachQuestion;
+    sendCoachQuestion = async function() {
+      const inp = document.getElementById('coachChatInput');
+      const q = inp.value.trim(); if (!q) return;
+
+      if (isCoachWorkoutLogIntent(q) && !isCoachMealLogIntent(q)) {
+        inp.value = '';
+        chatHistory.push({ role: 'user', html: escapeHtml(q) });
+        const logged = parseAndLogWorkoutFromCoach(q);
+        const todayHist = loadHistory().filter(h => h.isoDate === localISO());
+        const receiptHtml = `
+          <div class="coach-log-card">
+            <div class="coach-log-hdr"><span>✓ Workout Logged (+${logged.kcal} kcal)</span></div>
+            <div class="coach-log-row"><span><strong>${escapeHtml(logged.title)}</strong></span><span>${Math.round(logged.sec/60)}m</span></div>
+          </div>
+          <div style="margin-top:8px;font-size:12.5px;">Today's logged sessions: <strong>${todayHist.length}</strong> · Total burn: <strong>${getTotalBurnForISO(localISO())} kcal</strong>.</div>
+          <div class="chat-actions-row"><button class="chat-act-pill" onclick="switchNav('body')">View Body Logs →</button></div>
+        `;
+        chatHistory.push({ role: 'ai', html: receiptHtml });
+        haptic('lock');
+        renderActivityTab();
+        renderNutritionTab();
+        renderBodyTab();
+        renderCoachTab();
+        return;
+      }
+
+      const apiKey = (localStorage.getItem(GEMINI_KEY_STORE) || '').trim();
+      const lowerQ = q.toLowerCase();
+      const asksHistory = /\b(exercise|exercises|workout|workouts|did|history|log|logs|session|sessions)\b/.test(lowerQ);
+
+      if (asksHistory && apiKey && navigator.onLine) {
+        inp.value = '';
+        chatHistory.push({ role: 'user', html: escapeHtml(q) });
+        chatHistory.push({ role: 'ai', html: '<span style="color:var(--accent);">Checking your workout history...</span>' });
+        renderCoachTab();
+
+        const allHist = loadHistory();
+        const todayIso = localISO();
+        const todayList = allHist.filter(h => h.isoDate === todayIso);
+        const recentList = allHist.slice(0, 10);
+        const summary = [
+          `Today (${todayIso}) workouts (${todayList.length}): ` + (todayList.length ? todayList.map(h => `${h.title} (${h.kcal || 0} kcal)`).join(', ') : 'none yet'),
+          `Recent workouts: ` + (recentList.length ? recentList.map(h => `${h.date}: ${h.title} (${h.kcal || 0} kcal)`).join(' | ') : 'none')
+        ].join('\n');
+
+        const prompt = `Concise Indian fitness & cricket coach. Answer the user's question accurately using ONLY these logs:\n${summary}\nQuestion: "${q}". Reply in 3-4 short crisp bullet points.`;
+        const out = await callGeminiSmart(apiKey, prompt);
+        const bodyHtml = out.ok
+          ? escapeHtml(out.text).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>')
+          : `Today's logged workouts: <strong>${todayList.length}</strong>.`;
+        chatHistory[chatHistory.length - 1].html = bodyHtml;
+        renderCoachTab();
+        return;
+      }
+
+      return _v26SendCoachQuestion();
+    };
+
+    // 3. Make sure media stage never leaves a blank frame if CDN MP4/GIF is slow or CORS-blocked
+    const _v26MountBestMedia = mountBestExerciseMedia;
+    mountBestExerciseMedia = function(container, slug, title, heightPx = 256, loopKey = 'home') {
+      const res = _v26MountBestMedia(container, slug, title, heightPx, loopKey);
+      const vid = container.querySelector('video');
+      if (vid) {
+        const guard = setTimeout(() => {
+          if (vid.readyState < 2 && document.body.contains(container)) {
+            if (repdbMap[slug]) mountRepDBMotion(container, slug, heightPx, loopKey);
+            else mount3DMannequin(container, slug, heightPx, loopKey);
+          }
+        }, 2800);
+        vid.addEventListener('playing', () => clearTimeout(guard), { once: true });
+      }
+      return res;
+    };
+
+
+    // ===== v28 MON/WED/FRI CINDY LOCK + TODAY'S PATH COMPLETION SYNC + SMART CTA =====
+
+    // 1. Lock Monday (0), Wednesday (2), Friday (4) to Cindy AMRAP in AI Pick mode,
+    //    while tailoring pacing & fuel tips to yesterday's food and 72h muscle recovery!
+    const _v27BuildMorningPlan = buildDeterministicMorningPlan;
+    buildDeterministicMorningPlan = function() {
+      const todayIdx = (new Date().getDay() + 6) % 7;
+      const isCindyDay = (todayIdx === 0 || todayIdx === 2 || todayIdx === 4);
+      const y = getYesterdayNutritionSummary();
+      const rec = computeMuscleRecovery();
+      const minUpper = Math.min(rec.Chest, rec.Lats);
+
+      if (isCindyDay) {
+        const badge = y.hasLogs ? `Cindy Day · Yesterday ${y.eaten} kcal · ${y.prot}g P` : 'Scheduled Cindy AMRAP Day';
+        let reason = '';
+        if (minUpper < 65) {
+          reason = `Scheduled Mon/Wed/Fri Cindy AMRAP! Chest & Lats are at ${minUpper}% recovery—break push-ups into 4+3 sets early and use smooth bent-knee chin-ups.`;
+        } else if (y.hasLogs && (y.eaten > y.goal.kcal + 150 || y.carbs > y.goal.carb + 25)) {
+          reason = `Scheduled Mon/Wed/Fri Cindy AMRAP! Yesterday's extra carbs (${y.carbs}g) give you glycogen fuel—push steady rounds for 20 minutes.`;
+        } else {
+          reason = `Scheduled Mon/Wed/Fri Cindy AMRAP (${state.config.pull}/${state.config.push}/${state.config.squat}). Upper body is ${minUpper}% ready!`;
+        }
+        const mealTip = '🍳 Post-Cindy Fuel: 3 Boiled Eggs + 1 Glass Toned Milk (384 kcal · 26g P).';
+        return {
+          key: 'cindy',
+          title: 'Cindy AMRAP',
+          mins: state.config.mins || 20,
+          met: 8.5,
+          badge,
+          reason,
+          mealTip,
+          steps: ROUTINES.warmup.steps,
+          poses: [
+            { slug: 'chinup', label: 'Chin-Up' },
+            { slug: 'pushup', label: 'Push-Up' },
+            { slug: 'air-squat', label: 'Air Squat' }
+          ],
+          muscles: ROUTINE_META.cindy.muscles
+        };
+      }
+      return _v27BuildMorningPlan();
+    };
+
+    // 2. Sync Today's Path checkmarks from workout history + update hero status & CTA button clearly
+    const _v27RenderActivity = renderActivityTab;
+    renderActivityTab = function() {
+      _v27RenderActivity();
+      const selIso = getSelectedDayISO();
+      const plan = DAY_PLANS[state.selectedDay];
+      const histForDay = loadHistory().filter(h => h.isoDate === selIso);
+      const doneKeys = new Set(loadDaySteps()[selIso] || []);
+
+      // Also infer completed path keys directly from logged history entries on this date
+      histForDay.forEach(h => {
+        if (h.routineKey) doneKeys.add(h.routineKey);
+        if (h.type === 'cindy') doneKeys.add('cindy');
+      });
+
+      // Re-render Path List with accurate checkmarks & Done badges
+      document.getElementById('pathList').innerHTML = plan.steps.map((st, idx) => {
+        const isDone = doneKeys.has(st.key);
+        return `<div class="path-item ${isDone ? 'done' : ''}" onclick="DAY_PLANS[${state.selectedDay}].steps[${idx}].fn()">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="path-num">${isDone ? '✓' : idx + 1}</span>
+            <div>
+              <strong style="font-size:13.5px;display:block;">${st.title}</strong>
+              <span style="font-size:11.5px;color:var(--muted);">${st.sub}</span>
+            </div>
+          </div>
+          <span style="font-size:12px;font-weight:800;color:var(--accent-text);">${isDone ? 'Done ✓ · Again' : 'Start ▶'}</span>
+        </div>`;
+      }).join('');
+
+      // Check whether the main scheduled workout for the selected day is done
+      const mainKey = (state.coachAdapt === 'ai_auto' && state.selectedDay === ((new Date().getDay() + 6) % 7))
+        ? buildDeterministicMorningPlan().key
+        : (state.coachAdapt === 'cricket' ? 'cricket_bat'
+          : (state.coachAdapt === 'strength' ? 'strength'
+            : (state.coachAdapt === 'neck' ? 'bodyweight' : plan.mainType)));
+
+      const mainDone = doneKeys.has(mainKey);
+      const totalBurn = getTotalBurnForISO(selIso);
+      const metaEl = document.getElementById('actMeta');
+      const ctaBtn = document.getElementById('btnStartMainCta');
+
+      if (mainDone) {
+        if (metaEl) metaEl.textContent = `✓ Main Session Completed · ${totalBurn} kcal burnt today`;
+        if (ctaBtn) ctaBtn.textContent = `✓ Completed Today · Run Again ▶`;
+      } else if (histForDay.length > 0) {
+        const doneNames = histForDay.map(h => h.title.split('·')[0].trim()).join(', ');
+        if (metaEl) metaEl.textContent = `Warm-up/Drill done (${doneNames}: ${totalBurn} kcal) · Main workout next`;
+        if (ctaBtn) ctaBtn.textContent = mainKey === 'cindy' ? 'Start Cindy AMRAP (20m) ▶' : 'Start Main Workout ▶';
+      } else {
+        if (ctaBtn) ctaBtn.textContent = mainKey === 'cindy' ? 'Start Cindy AMRAP (20m) ▶' : 'Start Morning Workout ▶';
+      }
+    };
+
+
+    // ===== v29 STRICT REPDB SLUG GUARD (PREVENTS MISMATCHED LAT-PULLDOWN / WRONG IMAGES) =====
+    const STRICT_NO_REPDB_SLUGS = new Set([
+      'neck-tilt',
+      'chin-tucks',
+      'wall-slides',
+      'childs-pose-lat-reach',
+      'arm-circles',
+      'bat-swing-control',
+      'bat-rotational-drive',
+      'bat-wrist-roller',
+      'bat-split-drive',
+      'bat-pallof-press',
+      'bat-split-pop',
+      'bowl-overhead-pull',
+      'bowl-front-brace',
+      'bowl-hip-separation',
+      'bowl-cuff-90',
+      'bowl-hamstring-march',
+      'str-iso-chinup',
+      'str-farmer-calf',
+      'hollow-body-hold'
+    ]);
+
+    // Remove broad/wrong keywords that caused fuzzy matches (like 'neck' matching lat pulldown)
+    if (typeof REPDB_KEYWORDS === 'object') {
+      REPDB_KEYWORDS['neck-tilt'] = [];
+      REPDB_KEYWORDS['chin-tucks'] = [];
+      REPDB_KEYWORDS['wall-slides'] = [];
+      REPDB_KEYWORDS['childs-pose-lat-reach'] = [];
+    }
+
+    const _v28MountBestMedia = mountBestExerciseMedia;
+    mountBestExerciseMedia = function(container, slug, title, heightPx = 256, loopKey = 'home') {
+      stopStudio3D(loopKey);
+      stopRepDBAnim(loopKey);
+
+      // For posture/neck/cricket drills where RepDB has no exact match, use crisp 3D Studio + Form HUD
+      if (STRICT_NO_REPDB_SLUGS.has(slug) && state.stageVisualMode !== 'repdb') {
+        mount3DMannequin(container, slug, heightPx, loopKey);
+        return '3D Studio';
+      }
+
+      // Guard RepDB image load so if an external RepDB entry is mismatched or 404s, it falls back to 3D Studio
+      const res = _v28MountBestMedia(container, slug, title, heightPx, loopKey);
+      const imgs = container.querySelectorAll('img');
+      imgs.forEach(img => {
+        img.addEventListener('error', () => {
+          delete repdbMap[slug];
+          mount3DMannequin(container, slug, heightPx, loopKey);
+        }, { once: true });
+      });
+      return res;
+    };
+
+
+    // ===== v30 PURE 3D ATHLETE STUDIO (REPDB & EXTERNAL VIDEOS REMOVED) =====
+    state.stageVisualMode = '3d';
+    state.prefer3DVideo = false;
+
+    // Neutralize external video/RepDB loaders so nothing stalls or shows mismatched graphics
+    loadRepDBCatalog = async function() {};
+    mountRepDBMotion = function(container, slug, heightPx = 256, loopKey = 'home') {
+      mount3DMannequin(container, slug, heightPx, loopKey);
+      return true;
+    };
+    cycleStageVisualMode = function() {
+      state.stageVisualMode = '3d';
+      state.prefer3DVideo = false;
+      haptic('tick');
+      if (state.homePreviewSlug) {
+        const lbl = document.getElementById('homeStageLabel');
+        const curName = lbl ? lbl.textContent.split('·')[0].trim() : 'Exercise';
+        setHomePose(state.homePreviewSlug, curName);
+      }
+      if (state.playerOpen) {
+        state.mountedSlug = null;
+        refreshPlayerExercise();
+      }
+    };
+    mountBestExerciseMedia = function(container, slug, title, heightPx = 256, loopKey = 'home') {
+      stopStudio3D(loopKey);
+      stopRepDBAnim(loopKey);
+      mount3DMannequin(container, slug, heightPx, loopKey);
+      return '3D Studio';
+    };
+    setHomePose = function(slug, label) {
+      state.homePreviewSlug = slug;
+      document.querySelectorAll('[data-pslug]').forEach(b => b.classList.toggle('active', b.dataset.pslug === slug));
+      const box = document.getElementById('home3DStage');
+      if (!box) return;
+      mount3DMannequin(box, slug, 256, 'home');
+      const lbl = document.getElementById('homeStageLabel');
+      if (lbl) lbl.textContent = `${label} · 3D Studio`;
+    };
+    mountPlayerStage = function(slug, title) {
+      const key = `3d|${slug}`;
+      if (state.mountedSlug === key) return;
+      state.mountedSlug = key;
+      const mount = document.getElementById('plStageMount');
+      stopRepDBAnim('player');
+      mount3DMannequin(mount, slug, 264, 'player');
+      const ytUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(title + ' proper form shorts')}`;
+      document.getElementById('plVideoStrip').innerHTML = `
+        <span style="font-size:12px;font-weight:700;">Active: 3D Athlete Studio</span>
+        <div style="display:flex;gap:6px;">
+          <a class="btn btn-sm" style="text-decoration:none;" href="${ytUrl}" target="_blank" rel="noopener noreferrer">▶ YouTube</a>
+        </div>`;
+    };
+
+
+    // ===== v31 DEDICATED 3D POSES & FORM HUD CALLOUTS FOR CHIN TUCKS, NECK TILT & WALL SLIDES =====
+    Object.assign(SLUG_GLOW, {
+      'chin-tucks': ['shoulders'],
+      'neck-tilt': ['shoulders'],
+      'wall-slides': ['shoulders', 'lats', 'arms']
+    });
+
+    const _v30Get3DPose = get3DPose;
+    get3DPose = function(slug, e, phase) {
+      const L = (a, b, t) => a + (b - a) * t;
+      let p = _v30Get3DPose(slug, e, phase);
+
+      if (slug === 'chin-tucks') {
+        // Side-profile view with studio wall reference behind head & back;
+        // smooth horizontal cervical retraction (chin glides straight back, level gaze)
+        p.camYaw = 1.34;
+        p.prop = { type: 'wall', z: -0.22 };
+        p.glowGroups = ['shoulders'];
+        p.chest = [0, 1.24, -0.02];
+        p.lSh = [-0.21, 1.40, -0.04];
+        p.rSh = [0.21, 1.40, -0.04];
+        p.neck = [0, 1.47, L(0.05, -0.04, e)];
+        p.head = [0, 1.63, L(0.15, -0.03, e)];
+        // Hands relaxed at sides with shoulders packed down
+        p.lEl = [-0.26, 1.12, -0.02]; p.rEl = [0.26, 1.12, -0.02];
+        p.lHa = [-0.25, 0.85, 0.01]; p.rHa = [0.25, 0.85, 0.01];
+      } else if (slug === 'neck-tilt') {
+        // Front-facing view: alternating left & right ear-to-shoulder tilt while
+        // the opposite shoulder depresses downward and hand gently anchors the stretch
+        p.camYaw = 0.14;
+        p.glowGroups = ['shoulders'];
+        const side = Math.sin(phase * Math.PI * 2); // -1 = tilt left, +1 = tilt right
+        const mag = Math.abs(side);
+        p.neck = [side * 0.035, 1.47, 0.01];
+        p.head = [side * 0.14, 1.62 - mag * 0.045, 0.02];
+        // Opposite shoulder drops down for upper-trap stretch; same-side hand reaches lightly over crown
+        p.lSh = [-0.22, 1.40 + (side > 0 ? -0.035 * side : 0.015 * (-side)), 0];
+        p.rSh = [0.22, 1.40 + (side < 0 ? -0.035 * (-side) : 0.015 * side), 0];
+        if (side >= 0) {
+          // Tilting right: right hand arcs gently over head, left arm reaches down
+          p.rEl = [L(0.30, 0.34, mag), L(1.12, 1.54, mag), L(0.04, 0.12, mag)];
+          p.rHa = [L(0.28, 0.04, mag), L(0.86, 1.72, mag), L(0.08, 0.06, mag)];
+          p.lEl = [-0.28, 1.10, 0.02];
+          p.lHa = [-0.27, 0.81, 0.04];
+        } else {
+          // Tilting left: left hand arcs gently over head, right arm reaches down
+          p.lEl = [L(-0.30, -0.34, mag), L(1.12, 1.54, mag), L(0.04, 0.12, mag)];
+          p.lHa = [L(-0.28, -0.04, mag), L(0.86, 1.72, mag), L(0.08, 0.06, mag)];
+          p.rEl = [0.28, 1.10, 0.02];
+          p.rHa = [0.27, 0.81, 0.04];
+        }
+      } else if (slug === 'wall-slides') {
+        // 3/4 front-side view against a translucent studio wall:
+        // elbows and wrists stay pinned back on the wall plane while sliding W -> Y overhead
+        p.camYaw = 0.42;
+        p.prop = { type: 'wall', z: -0.18 };
+        p.glowGroups = ['shoulders', 'lats', 'arms'];
+        p.pelvis = [0, 0.94, -0.06];
+        p.chest = [0, 1.24, -0.07];
+        p.neck = [0, 1.46, -0.08];
+        p.head = [0, 1.62, -0.07];
+        p.lSh = [-0.22, 1.40, -0.08];
+        p.rSh = [0.22, 1.40, -0.08];
+        // Smooth W (elbows tucked low at ribs) -> Y (overhead reach with shoulders packed down)
+        p.lEl = [L(-0.34, -0.38, e), L(1.15, 1.54, e), -0.13];
+        p.rEl = [L(0.34, 0.38, e), L(1.15, 1.54, e), -0.13];
+        p.lHa = [L(-0.42, -0.46, e), L(1.48, 1.88, e), -0.14];
+        p.rHa = [L(0.42, 0.46, e), L(1.48, 1.88, e), -0.14];
+      }
+      return p;
+    };
+
+    // Upgrade mount3DMannequin to render the studio wall plane + specific Form HUD callouts for these 3 poses
+    mount3DMannequin = function(container, slug, heightPx = 256, loopKey = 'player') {
+      stopStudio3D(loopKey);
+      container.innerHTML = `<div class="stage3d-wrap" style="height:${heightPx}px;"><canvas class="stage3d-canvas"></canvas><span class="stage-hint">↻ 360° Orbit</span></div>`;
+      const wrap = container.querySelector('.stage3d-wrap'), canvas = container.querySelector('canvas'), ctx = canvas.getContext('2d');
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const cw = Math.max(280, wrap.clientWidth || 340), ch = heightPx;
+      canvas.width = cw * dpr; canvas.height = ch * dpr; ctx.scale(dpr, dpr);
+
+      let userYaw = 0, dragging = false, lastX = 0;
+      wrap.addEventListener('pointerdown', ev => { dragging = true; lastX = ev.clientX; });
+      window.addEventListener('pointerup', () => { dragging = false; });
+      wrap.addEventListener('pointermove', ev => { if (dragging) { userYaw += (ev.clientX - lastX) * 0.015; lastX = ev.clientX; } });
+
+      let simTime = 0, lastFrame = performance.now();
+      function draw(now) {
+        if (!document.body.contains(canvas)) { stopStudio3D(loopKey); return; }
+        const dt = Math.min(60, now - lastFrame);
+        lastFrame = now;
+        const speedMult = (loopKey === 'player' && state.slowMo) ? 0.45 : 1.0;
+        simTime += dt * speedMult;
+
+        const phase = (simTime / 2400) % 1;
+        const e = 0.5 - 0.5 * Math.cos(phase * Math.PI * 2);
+        const pose = get3DPose(slug, e, phase);
+        const autoSweep = dragging ? 0 : Math.sin(now / 2800) * 0.16;
+        const yaw = pose.camYaw + userYaw + autoSweep, pitch = 0.18;
+        const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+        const camY = (pose.chest[1] + pose.pelvis[1]) * 0.49, camDist = 3.02;
+
+        function proj(pt) {
+          const x0 = pt[0], y0 = pt[1] - camY, z0 = pt[2];
+          const rx = x0 * cy - z0 * sy, rz1 = x0 * sy + z0 * cy;
+          const ry = y0 * cp - rz1 * sp, rz = y0 * sp + rz1 * cp + camDist;
+          const f = (heightPx * 1.16) / Math.max(0.5, rz);
+          return { x: cw * 0.5 + rx * f, y: ch * 0.54 - ry * f, z: rz, s: f };
+        }
+
+        ctx.clearRect(0, 0, cw, ch);
+        const isDark = document.documentElement.getAttribute('data-mode') === 'obsidian';
+        const acc = isDark ? '#f59e0b' : '#10b981';
+
+        // Floor Grid
+        const flr = proj([pose.pelvis[0], 0, pose.pelvis[2]]);
+        ctx.strokeStyle = isDark ? 'rgba(245, 158, 11, 0.12)' : 'rgba(17, 24, 39, 0.07)';
+        ctx.lineWidth = 1;
+        for (let g = -1.2; g <= 1.21; g += 0.4) {
+          let a = proj([g, 0, -1.2]), b = proj([g, 0, 1.2]);
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          a = proj([-1.2, 0, g]); b = proj([1.2, 0, g]);
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        }
+
+        // Studio Wall Prop for Chin Tucks & Wall Slides
+        if (pose.prop && pose.prop.type === 'wall') {
+          const wz = pose.prop.z ?? -0.20;
+          const wPts = [proj([-0.72, 0.0, wz]), proj([0.72, 0.0, wz]), proj([0.72, 2.02, wz]), proj([-0.72, 2.02, wz])];
+          ctx.save();
+          ctx.fillStyle = isDark ? 'rgba(56, 189, 248, 0.08)' : 'rgba(16, 185, 129, 0.09)';
+          ctx.strokeStyle = isDark ? 'rgba(56, 189, 248, 0.45)' : 'rgba(16, 185, 129, 0.45)';
+          ctx.lineWidth = 1.5;
+          ctx.setLineDash([5, 4]);
+          ctx.beginPath();
+          wPts.forEach((pt, i) => i ? ctx.lineTo(pt.x, pt.y) : ctx.moveTo(pt.x, pt.y));
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Orbit Ring
+        ctx.save();
+        ctx.strokeStyle = isDark ? 'rgba(245, 158, 11, 0.28)' : 'rgba(16, 185, 129, 0.28)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.ellipse(flr.x, flr.y, Math.max(36, flr.s * 0.62), Math.max(11, flr.s * 0.20), 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+
+        // Yoga Mat
+        if (pose.prop && pose.prop.type === 'mat') {
+          const m = [proj([-0.48, 0.006, -1.04]), proj([0.48, 0.006, -1.04]), proj([0.48, 0.006, 1.04]), proj([-0.48, 0.006, 1.04])];
+          ctx.fillStyle = isDark ? 'rgba(39, 43, 54, 0.85)' : 'rgba(209, 213, 219, 0.75)';
+          ctx.strokeStyle = isDark ? 'rgba(245, 158, 11, 0.4)' : 'rgba(107, 114, 128, 0.45)';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath(); m.forEach((pt, i) => i ? ctx.lineTo(pt.x, pt.y) : ctx.moveTo(pt.x, pt.y)); ctx.closePath(); ctx.fill(); ctx.stroke();
+        }
+
+        // Contact Shadow
+        ctx.fillStyle = isDark ? 'rgba(0,0,0,0.52)' : 'rgba(17,24,39,0.14)';
+        ctx.beginPath(); ctx.ellipse(flr.x, flr.y, Math.max(18, flr.s * 0.34), Math.max(6, flr.s * 0.12), 0, 0, Math.PI * 2); ctx.fill();
+
+        const skinPal = { hi: '#eab38f', mid: '#c98a63', sh: '#8c5535', rim: '#f3c6a5' };
+        const shirtPal = { hi: '#3b4252', mid: '#252a34', sh: '#13161c', rim: '#4c566a' };
+        const shortPal = { hi: '#2e3440', mid: '#1b1f27', sh: '#0d0f14', rim: '#3b4252' };
+        const shoePal  = { hi: '#f3f4f6', mid: '#374151', sh: '#111827', rim: acc };
+
+        const mid = (a, b, f = 0.5) => [a[0]+(b[0]-a[0])*f, a[1]+(b[1]-a[1])*f, a[2]+(b[2]-a[2])*f];
+        const glowSet = new Set(pose.glowGroups || []);
+        const parts = [];
+        const addLimb = (a, b, r1, rm, r2, pal, glow = false) => {
+          const pa = proj(a), pb = proj(b);
+          parts.push({ kind: 'limb', pa, pb, r1, rm, r2, pal, glow, z: (pa.z + pb.z) * 0.5 });
+        };
+        const addHead = () => {
+          const ph = proj(pose.head), pn = proj(pose.neck);
+          parts.push({ kind: 'head', ph, pn, z: ph.z - 0.02 });
+        };
+
+        if (pose.prop && pose.prop.type === 'bar') addLimb([-0.92, pose.prop.y, 0], [0.92, pose.prop.y, 0], 0.024, 0.024, 0.024, { hi: '#9ca3af', mid: '#4b5563', sh: '#1f2937', rim: '#d1d5db' });
+        if (pose.prop && pose.prop.type === 'band') addLimb(pose.prop.a, pose.prop.b, 0.015, 0.015, 0.015, { hi: '#6ee7b7', mid: acc, sh: '#047857', rim: '#a7f3d0' }, true);
+        if (pose.prop && pose.prop.type === 'dbs') {
+          [pose.prop.a, pose.prop.b].forEach(pt => {
+            addLimb([pt[0]-0.11, pt[1], pt[2]], [pt[0]+0.11, pt[1], pt[2]], 0.022, 0.022, 0.022, shortPal);
+            addLimb([pt[0]-0.11, pt[1], pt[2]], [pt[0]-0.07, pt[1], pt[2]], 0.048, 0.050, 0.048, shirtPal);
+            addLimb([pt[0]+0.07, pt[1], pt[2]], [pt[0]+0.11, pt[1], pt[2]], 0.048, 0.050, 0.048, shirtPal);
+          });
+        }
+        if (pose.prop && pose.prop.type === 'bat') {
+          const bladeStart = mid(pose.prop.handle, pose.prop.tip, 0.28);
+          addLimb(pose.prop.handle, bladeStart, 0.018, 0.018, 0.020, { hi: '#34d399', mid: '#059669', sh: '#064e3b', rim: '#6ee7b7' });
+          addLimb(bladeStart, pose.prop.tip, 0.046, 0.054, 0.048, { hi: '#fde68a', mid: '#d97706', sh: '#92400e', rim: '#fef3c7' }, true);
+        }
+
+        const lMidThigh = mid(pose.lHip, pose.lKn, 0.56);
+        const rMidThigh = mid(pose.rHip, pose.rKn, 0.56);
+        addLimb(pose.lHip, lMidThigh, 0.088, 0.086, 0.078, shortPal, glowSet.has('legs'));
+        addLimb(pose.rHip, rMidThigh, 0.088, 0.086, 0.078, shortPal, glowSet.has('legs'));
+        addLimb(lMidThigh, pose.lKn, 0.072, 0.068, 0.056, skinPal, glowSet.has('legs'));
+        addLimb(rMidThigh, pose.rKn, 0.072, 0.068, 0.056, skinPal, glowSet.has('legs'));
+        addLimb(pose.lKn, pose.lFt, 0.054, 0.062, 0.036, skinPal);
+        addLimb(pose.rKn, pose.rFt, 0.054, 0.062, 0.036, skinPal);
+        addLimb(pose.lFt, [pose.lFt[0], pose.lFt[1], pose.lFt[2] + 0.12], 0.044, 0.046, 0.036, shoePal);
+        addLimb(pose.rFt, [pose.rFt[0], pose.rFt[1], pose.rFt[2] + 0.12], 0.044, 0.046, 0.036, shoePal);
+
+        const waistPt = mid(pose.pelvis, pose.chest, 0.42);
+        addLimb(pose.pelvis, waistPt, 0.126, 0.118, 0.122, shirtPal, glowSet.has('core'));
+        addLimb(waistPt, pose.chest, 0.122, 0.146, 0.152, shirtPal, glowSet.has('lats') || glowSet.has('chest'));
+        addLimb(pose.lSh, pose.rSh, 0.078, 0.088, 0.078, shirtPal, glowSet.has('chest'));
+        addLimb(pose.chest, pose.neck, 0.062, 0.052, 0.048, skinPal, slug === 'chin-tucks' || slug === 'neck-tilt');
+
+        const lSleeve = mid(pose.lSh, pose.lEl, 0.44);
+        const rSleeve = mid(pose.rSh, pose.rEl, 0.44);
+        addLimb(pose.lSh, lSleeve, 0.072, 0.068, 0.062, shirtPal, glowSet.has('shoulders'));
+        addLimb(pose.rSh, rSleeve, 0.072, 0.068, 0.062, shirtPal, glowSet.has('shoulders'));
+        addLimb(lSleeve, pose.lEl, 0.056, 0.054, 0.044, skinPal, glowSet.has('arms'));
+        addLimb(rSleeve, pose.rEl, 0.056, 0.054, 0.044, skinPal, glowSet.has('arms'));
+        addLimb(pose.lEl, pose.lHa, 0.044, 0.046, 0.032, skinPal, glowSet.has('arms'));
+        addLimb(pose.rEl, pose.rHa, 0.044, 0.046, 0.032, skinPal, glowSet.has('arms'));
+        addHead();
+
+        parts.sort((a, b) => b.z - a.z);
+        parts.forEach(pt => {
+          if (pt.kind === 'limb') drawAnatomicalLimb(ctx, pt.pa, pt.pb, pt.r1, pt.rm, pt.r2, pt.pal, pt.glow, acc, e);
+          else drawHumanHead3D(ctx, pt.ph, pt.pn, yaw, pitch, skinPal, isDark);
+        });
+
+        // Form HUD Overlays including dedicated callouts for Chin Tucks, Neck Tilt & Wall Slides
+        if (state.biomechHud) {
+          ctx.save();
+          const labelBg = isDark ? 'rgba(11, 12, 15, 0.78)' : 'rgba(255, 255, 255, 0.88)';
+          const labelFg = isDark ? '#f9fafb' : '#111827';
+          const lineCol = isDark ? 'rgba(245, 158, 11, 0.75)' : 'rgba(16, 185, 129, 0.85)';
+
+          const drawCallout = (pt3, dx, dy, text) => {
+            const p2 = proj(pt3);
+            const tx = Math.max(8, Math.min(cw - 122, p2.x + dx));
+            const ty = Math.max(16, Math.min(ch - 26, p2.y + dy));
+            ctx.strokeStyle = lineCol; ctx.lineWidth = 1.2;
+            ctx.beginPath(); ctx.moveTo(p2.x, p2.y); ctx.lineTo(tx + (dx < 0 ? 45 : 0), ty - 4); ctx.stroke();
+            ctx.fillStyle = acc; ctx.beginPath(); ctx.arc(p2.x, p2.y, 3, 0, Math.PI * 2); ctx.fill();
+            ctx.font = '700 9.5px system-ui';
+            const tw = ctx.measureText(text).width + 10;
+            ctx.fillStyle = labelBg;
+            ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(tx - 4, ty - 13, tw, 16, 5); else ctx.rect(tx - 4, ty - 13, tw, 16); ctx.fill();
+            ctx.fillStyle = labelFg;
+            ctx.fillText(text, tx + 1, ty - 2);
+          };
+
+          if (slug === 'chin-tucks') {
+            const pHead = proj(pose.head);
+            ctx.strokeStyle = acc; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(pHead.x + 26, pHead.y); ctx.lineTo(pHead.x + 6, pHead.y); ctx.stroke();
+            drawCallout(pose.head, 16, -16, 'Glide Chin Back');
+            drawCallout(pose.chest, -92, 8, 'Back Flat on Wall');
+          } else if (slug === 'neck-tilt') {
+            const side = Math.sin(phase * Math.PI * 2);
+            drawCallout(pose.head, side >= 0 ? 14 : -105, -16, side >= 0 ? 'Gentle Right Tilt' : 'Gentle Left Tilt');
+            drawCallout(side >= 0 ? pose.lSh : pose.rSh, side >= 0 ? -98 : 14, 10, 'Drop Opp. Shoulder');
+          } else if (slug === 'wall-slides') {
+            drawCallout(pose.rHa, 14, -10, e > 0.5 ? 'Y-Reach Overhead' : 'W-Tuck Start');
+            drawCallout(pose.lEl, -96, 6, 'Wrists & Back on Wall');
+          } else if (slug === 'air-squat') {
+            const pSh = proj(pose.chest), pHip = proj(pose.pelvis), pKn = proj(pose.lKn), pFt = proj(pose.lFt);
+            ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2; ctx.setLineDash([4, 3]);
+            ctx.beginPath(); ctx.moveTo(pSh.x, pSh.y); ctx.lineTo(pHip.x, pHip.y); ctx.lineTo(pKn.x, pKn.y); ctx.lineTo(pFt.x, pFt.y); ctx.stroke();
+            ctx.setLineDash([]);
+            const kneeDeg = Math.round(168 - e * 78);
+            drawCallout(pose.chest, -75, -14, 'Neutral Spine');
+            drawCallout(pose.lKn, 14, -6, `Knee: ${kneeDeg}°`);
+          } else if (slug.startsWith('bat-')) {
+            if (pose.prop && pose.prop.type === 'bat') {
+              const pTip = proj(pose.prop.tip), pHa = proj(pose.prop.handle);
+              ctx.strokeStyle = acc; ctx.lineWidth = 2.5;
+              ctx.beginPath(); ctx.arc(pHa.x, pHa.y, Math.hypot(pTip.x - pHa.x, pTip.y - pHa.y), -0.9, 0.7); ctx.stroke();
+            }
+            drawCallout(pose.lEl, -88, -14, 'High Front Elbow');
+            drawCallout(pose.lFt, -85, -8, 'Front-Foot Stride');
+          } else if (slug.startsWith('bowl-')) {
+            drawCallout(pose.rSh, 14, -18, 'Shoulder Whip');
+            drawCallout(pose.lKn, -88, -8, 'Front-Foot Brace');
+          } else if (slug === 'chinup' || slug === 'pullup' || slug === 'str-iso-chinup') {
+            drawCallout(pose.lSh, -85, 6, 'Lats Packed');
+            drawCallout(pose.lEl, 14, 4, 'Elbow Drive');
+          } else if (slug === 'pushup' || slug === 'str-floor-press') {
+            drawCallout(pose.chest, -80, -18, 'Chest & Triceps');
+            drawCallout(pose.pelvis, 14, -14, 'Core Locked');
+          }
+
+          const loadInfo = MUSCLE_LOAD_LABELS[slug] || ['Target Muscles', 80];
+          const loadPct = Math.round(loadInfo[1] * (0.75 + 0.25 * e));
+          ctx.fillStyle = labelBg;
+          ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(10, ch - 30, 178, 22, 8); else ctx.rect(10, ch - 30, 178, 22); ctx.fill();
+          ctx.fillStyle = labelFg; ctx.font = '700 9.5px system-ui';
+          ctx.fillText(`${loadInfo[0]} · ${loadPct}%`, 16, ch - 16);
+          ctx.restore();
+        }
+
+        studio3DLoops[loopKey] = requestAnimationFrame(draw);
+      }
+      studio3DLoops[loopKey] = requestAnimationFrame(draw);
+    };
+
+
+    // ===== v32 MOVEKIT VIDEO STUDIO (KEEP MOVEKIT MP4S + EXPANDED VIDEO FALLBACKS; REMOVE REPDB & CUSTOM 3D MANNEQUIN) =====
+    state.stageVisualMode = 'movekit';
+    state.prefer3DVideo = true;
+
+    // 1. Expand MoveKit keyword coverage across all 48+ exercises (including neck, mobility & cricket drills)
+    Object.assign(MOVEKIT_KEYWORDS, {
+      'chinup': ['chin up', 'chin-up'],
+      'pullup': ['pull up', 'pull-up'],
+      'scapular-pullups': ['scapular pull', 'pull up', 'chin up'],
+      'str-iso-chinup': ['chin up', 'chin-up', 'pull up'],
+      'pushup': ['push up', 'push-up'],
+      'str-pike-pushup': ['pike push up', 'pike push-up', 'push up'],
+      'str-floor-press': ['dumbbell floor press', 'floor press', 'dumbbell bench press'],
+      'inchworm-walkout': ['inchworm', 'walkout', 'push up'],
+      'air-squat': ['bodyweight squat', 'air squat', 'squat'],
+      'dumbbell-reverse-lunge': ['dumbbell reverse lunge', 'reverse lunge', 'lunge'],
+      'str-bulgarian-squat': ['bulgarian split squat', 'split squat', 'lunge'],
+      'bat-split-drive': ['forward lunge', 'lunge', 'split squat'],
+      'bat-split-pop': ['jump squat', 'split squat', 'bodyweight squat'],
+      'glute-bridge': ['glute bridge', 'hip bridge'],
+      'dumbbell-rdl': ['dumbbell romanian deadlift', 'romanian deadlift', 'deadlift'],
+      'dead-bug': ['dead bug'],
+      'bird-dog': ['bird dog', 'bird-dog'],
+      'forearm-plank': ['forearm plank', 'plank'],
+      'bicycle-crunch': ['bicycle crunch', 'crunch'],
+      'str-renegade-row': ['renegade row', 'dumbbell bent over row', 'dumbbell row'],
+      'str-farmer-calf': ['farmer walk', 'calf raise', 'standing calf raise'],
+      'band-pull-apart': ['band pull apart', 'band pull-apart', 'reverse fly'],
+      'band-face-pull': ['band face pull', 'face pull'],
+      'band-no-money': ['external rotation', 'band pull apart'],
+      'band-y-raise': ['front raise', 'lateral raise', 'band y raise'],
+      'band-row': ['band row', 'resistance band row', 'seated row'],
+      'dumbbell-reverse-fly': ['dumbbell reverse fly', 'rear delt fly', 'bent over fly'],
+      'dumbbell-scaption': ['dumbbell front raise', 'dumbbell lateral raise', 'scaption'],
+      'dumbbell-lateral-raise': ['dumbbell lateral raise', 'lateral raise'],
+      'dumbbell-bent-over-row': ['dumbbell bent over row', 'dumbbell row'],
+      'side-lying-external-rotation': ['external rotation'],
+      'cat-cow': ['cat cow', 'cat-cow'],
+      'thread-the-needle': ['thread the needle', 'thoracic rotation'],
+      'childs-pose-lat-reach': ['child pose', "child's pose"],
+      'chin-tucks': ['chin tuck', 'neck'],
+      'neck-tilt': ['neck stretch', 'neck side', 'neck'],
+      'wall-slides': ['wall slide', 'wall angel', 'shoulder press'],
+      'arm-circles': ['arm circle', 'shoulder circle'],
+      'bat-swing-control': ['russian twist', 'woodchop', 'torso twist'],
+      'bat-rotational-drive': ['woodchop', 'russian twist'],
+      'bat-wrist-roller': ['wrist curl', 'dumbbell wrist', 'hammer curl'],
+      'bat-pallof-press': ['pallof press', 'band row'],
+      'bowl-overhead-pull': ['lat pulldown', 'straight arm pulldown', 'pullover'],
+      'bowl-front-brace': ['single leg deadlift', 'reverse lunge'],
+      'bowl-hip-separation': ['russian twist', 'torso twist'],
+      'bowl-cuff-90': ['external rotation', 'face pull'],
+      'bowl-side-plank': ['side plank'],
+      'bowl-hamstring-march': ['glute bridge', 'single leg glute bridge'],
+      'jumping-jacks': ['jumping jack'],
+      'mountain-climbers': ['mountain climber'],
+      'burpees': ['burpee'],
+      'high-knees': ['high knee', 'running in place'],
+      'skater-hops': ['skater', 'lateral bound', 'lunge'],
+      'dumbbell-bicep-curl': ['dumbbell bicep curl', 'dumbbell curl', 'bicep curl'],
+      'dumbbell-hammer-curl': ['dumbbell hammer curl', 'hammer curl'],
+      'dumbbell-overhead-press': ['dumbbell shoulder press', 'dumbbell overhead press', 'shoulder press'],
+      'dumbbell-tricep-kickback': ['dumbbell tricep kickback', 'tricep kickback'],
+      'russian-twist': ['russian twist'],
+      'hollow-body-hold': ['hollow hold', 'hollow body', 'plank'],
+      'leg-raises': ['lying leg raise', 'leg raise'],
+      'goblet-squat': ['goblet squat', 'dumbbell squat'],
+      'calf-raises': ['standing calf raise', 'calf raise'],
+      'wall-sit': ['wall sit']
+    });
+
+    // 2. Fetch MoveKit 3D MP4 videos AND Free Exercise DB (yuhonas/free-exercise-db) 2-frame motion fallback
+    const freeExDbMap = {};
+    let freeExDbLoaded = false;
+    const freeExAnimTimers = {};
+
+    function stopFreeExAnim(key) {
+      if (freeExAnimTimers[key]) {
+        clearInterval(freeExAnimTimers[key]);
+        delete freeExAnimTimers[key];
+      }
+    }
+
+    async function loadMoveKitAndFallbackVideos() {
+      if (!navigator.onLine) return;
+      // Primary: MoveKit 3D MP4 Videos
+      try {
+        const r = await fetch('https://cdn.jsdelivr.net/gh/movekit-dev/exercise-database@main/data/exercises.json');
+        if (r.ok) {
+          const data = await r.json();
+          const list = Array.isArray(data) ? data : (data?.exercises || []);
+          Object.keys(MOVEKIT_KEYWORDS).forEach(slug => {
+            const kws = MOVEKIT_KEYWORDS[slug];
+            let found = list.find(ex => {
+              const nm = (ex.name || '').toLowerCase(), sl = (ex.slug || '').toLowerCase();
+              return kws.some(k => nm === k || sl === k.replace(/\s+/g, '-'));
+            });
+            if (!found) {
+              found = list.find(ex => {
+                const nm = (ex.name || '').toLowerCase(), sl = (ex.slug || '').toLowerCase();
+                return kws.some(k => nm.includes(k) || sl.includes(k.replace(/\s+/g, '-')));
+              });
+            }
+            if (found && found.preview) {
+              movekitMap[slug] = { preview: found.preview, poster: found.poster || '', name: found.name || slug };
+            }
+          });
+        }
+      } catch {}
+
+      // Secondary: Free Exercise DB (800+ clean 0.jpg / 1.jpg motion loops for any move MoveKit doesn't have)
+      if (!freeExDbLoaded) {
+        try {
+          const base = 'https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@main';
+          const r2 = await fetch(`${base}/dist/exercises.json`);
+          if (r2.ok) {
+            const list2 = await r2.json();
+            if (Array.isArray(list2)) {
+              Object.keys(MOVEKIT_KEYWORDS).forEach(slug => {
+                const kws = MOVEKIT_KEYWORDS[slug];
+                const found = list2.find(ex => {
+                  const nm = (ex.name || '').toLowerCase();
+                  return kws.some(k => nm === k || nm.includes(k));
+                });
+                if (found && Array.isArray(found.images) && found.images.length > 0) {
+                  freeExDbMap[slug] = {
+                    name: found.name,
+                    img0: `${base}/exercises/${found.images[0]}`,
+                    img1: found.images[1] ? `${base}/exercises/${found.images[1]}` : ''
+                  };
+                }
+              });
+              freeExDbLoaded = true;
+            }
+          }
+        } catch {}
+      }
+
+      // Refresh active stages once catalogs arrive
+      if (state.homePreviewSlug) {
+        const lbl = document.getElementById('homeStageLabel');
+        const curName = lbl ? lbl.textContent.split('·')[0].trim() : 'Exercise';
+        setHomePose(state.homePreviewSlug, curName);
+      }
+      if (state.playerOpen) {
+        state.mountedSlug = null;
+        refreshPlayerExercise();
+      }
+    }
+
+    // 3. Remove RepDB & custom 3D mannequin completely
+    loadRepDBCatalog = async function() {};
+    mountRepDBMotion = function() { return false; };
+    mount3DMannequin = function(container, slug, heightPx = 256, loopKey = 'home') {
+      stopStudio3D(loopKey);
+      stopRepDBAnim(loopKey);
+      stopFreeExAnim(loopKey);
+      const title = (typeof getAllUniqueExercises === 'function'
+        ? (getAllUniqueExercises().find(x => x.slug === slug)?.name || slug)
+        : slug);
+      const ytUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(title + ' proper form shorts')}`;
+      container.innerHTML = `
+        <div class="repdb-stage" style="height:${heightPx}px;flex-direction:column;gap:8px;padding:16px;text-align:center;">
+          <div style="font-size:13px;font-weight:800;">${escapeHtml(title)}</div>
+          <div style="font-size:11.5px;color:var(--muted);">Loading MoveKit video… check connection or watch quick form clip:</div>
+          <a class="btn btn-accent btn-sm" style="text-decoration:none;" href="${ytUrl}" target="_blank" rel="noopener noreferrer">▶ Watch Form Clip</a>
+        </div>`;
+    };
+
+    // 4. Render MoveKit MP4 video first, then ExerciseGymGifsDB GIF loop, then Free Exercise DB 2-frame motion loop
+    mountBestExerciseMedia = function(container, slug, title, heightPx = 256, loopKey = 'home') {
+      stopStudio3D(loopKey);
+      stopRepDBAnim(loopKey);
+      stopFreeExAnim(loopKey);
+
+      const online = navigator.onLine;
+      const mp4Url = (online && movekitMap[slug]) ? movekitMap[slug].preview : '';
+      const gifUrl = (online && gymGifMap[slug]) ? gymGifMap[slug] : '';
+      const fdb = (online && freeExDbMap[slug]) ? freeExDbMap[slug] : null;
+      const playbackRate = (loopKey === 'player' && state.slowMo) ? 0.5 : 1.0;
+
+      // Priority 1: MoveKit 3D MP4 Video Loop
+      if (mp4Url) {
+        container.innerHTML = `
+          <div class="repdb-stage" style="height:${heightPx}px;">
+            <video class="stage-media-video" src="${mp4Url}" autoplay loop muted playsinline></video>
+            <span class="repdb-phase-pill"><span class="repdb-phase-dot"></span><span>MoveKit 3D Video</span></span>
+          </div>`;
+        const v = container.querySelector('video');
+        v.playbackRate = playbackRate;
+        v.addEventListener('loadedmetadata', () => { v.playbackRate = (loopKey === 'player' && state.slowMo) ? 0.5 : 1.0; });
+        v.onerror = () => {
+          delete movekitMap[slug];
+          mountBestExerciseMedia(container, slug, title, heightPx, loopKey);
+        };
+        return 'MoveKit Video';
+      }
+
+      // Priority 2: Looping Exercise Form GIF (ExerciseGymGifsDB)
+      if (gifUrl) {
+        container.innerHTML = `
+          <div class="repdb-stage" style="height:${heightPx}px;">
+            <img class="stage-media-gif" src="${gifUrl}" alt="${escapeHtml(title)} video loop" />
+            <span class="repdb-phase-pill"><span class="repdb-phase-dot"></span><span>Form Video Loop</span></span>
+          </div>`;
+        const img = container.querySelector('img');
+        img.onerror = () => {
+          delete gymGifMap[slug];
+          mountBestExerciseMedia(container, slug, title, heightPx, loopKey);
+        };
+        return 'Form Loop';
+      }
+
+      // Priority 3: Free Exercise DB 2-Frame Motion Loop
+      if (fdb && fdb.img0) {
+        const hasTwo = Boolean(fdb.img1 && fdb.img1 !== fdb.img0);
+        container.innerHTML = `
+          <div class="repdb-stage" style="height:${heightPx}px;">
+            <img class="repdb-img start" src="${fdb.img0}" alt="${escapeHtml(title)} start" />
+            ${hasTwo ? `<img class="repdb-img peak" src="${fdb.img1}" alt="${escapeHtml(title)} peak" />` : ''}
+            <span class="repdb-phase-pill">
+              <span class="repdb-phase-dot"></span>
+              <span class="repdb-phase-txt">${hasTwo ? 'Start Pose' : 'Form Guide'}</span>
+            </span>
+          </div>`;
+        const stage = container.querySelector('.repdb-stage');
+        const img0 = container.querySelector('.repdb-img.start');
+        const phaseTxt = container.querySelector('.repdb-phase-txt');
+        img0.onerror = () => {
+          stopFreeExAnim(loopKey);
+          delete freeExDbMap[slug];
+          mount3DMannequin(container, slug, heightPx, loopKey);
+        };
+        if (hasTwo) {
+          let isPeak = false;
+          freeExAnimTimers[loopKey] = setInterval(() => {
+            if (!document.body.contains(stage)) { stopFreeExAnim(loopKey); return; }
+            isPeak = !isPeak;
+            stage.classList.toggle('show-peak', isPeak);
+            if (phaseTxt) phaseTxt.textContent = isPeak ? 'Peak Rep' : 'Start Pose';
+          }, (loopKey === 'player' && state.slowMo) ? 2200 : 1150);
+        }
+        return 'Form Motion';
+      }
+
+      // Offline / No-Match Fallback
+      mount3DMannequin(container, slug, heightPx, loopKey);
+      return 'Form Guide';
+    };
+
+    setHomePose = function(slug, label) {
+      state.homePreviewSlug = slug;
+      document.querySelectorAll('[data-pslug]').forEach(b => b.classList.toggle('active', b.dataset.pslug === slug));
+      const box = document.getElementById('home3DStage');
+      if (!box) return;
+      const modeLabel = mountBestExerciseMedia(box, slug, label, 256, 'home');
+      const lbl = document.getElementById('homeStageLabel');
+      if (lbl) lbl.textContent = `${label} · ${modeLabel}`;
+    };
+
+    mountPlayerStage = function(slug, title) {
+      const key = `mk|${slug}|${Boolean(movekitMap[slug])}|${Boolean(gymGifMap[slug])}|${Boolean(freeExDbMap[slug])}`;
+      if (state.mountedSlug === key) return;
+      state.mountedSlug = key;
+      const mount = document.getElementById('plStageMount');
+      const modeLabel = mountBestExerciseMedia(mount, slug, title, 264, 'player');
+      const ytUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(title + ' proper form shorts')}`;
+      document.getElementById('plVideoStrip').innerHTML = `
+        <span style="font-size:12px;font-weight:700;">Active: ${modeLabel}</span>
+        <div style="display:flex;gap:6px;">
+          <a class="btn btn-sm" style="text-decoration:none;" href="${ytUrl}" target="_blank" rel="noopener noreferrer">▶ YouTube</a>
+        </div>`;
+    };
+
+    // Update Slow-Mo toggle to directly slow down MoveKit MP4 video playbackRate to 0.5x!
+    const _v31ToggleSlowMo = toggleSlowMo;
+    toggleSlowMo = function() {
+      _v31ToggleSlowMo();
+      document.querySelectorAll('.stage-media-video').forEach(v => {
+        v.playbackRate = state.slowMo ? 0.5 : 1.0;
+      });
+    };
+
+    const _v31ClosePlayer = closePlayer;
+    closePlayer = function() {
+      stopFreeExAnim('player');
+      _v31ClosePlayer();
+    };
+
+    // Load MoveKit + Free Exercise DB catalogs right away
+    loadMoveKitAndFallbackVideos();
+
+
+    // ===== v33 STATIC HOME SCREEN (NO AUTOPLAY ANIMATION) + MOVEKIT ON START + TODAY'S BURNT SYNC =====
+    function renderStaticHomePreview(container, slug, label) {
+      stopStudio3D('home');
+      stopRepDBAnim('home');
+      stopFreeExAnim('home');
+
+      const online = navigator.onLine;
+      const poster = (online && movekitMap[slug] && movekitMap[slug].poster) ? movekitMap[slug].poster : '';
+      const fdbImg = (online && freeExDbMap[slug] && freeExDbMap[slug].img0) ? freeExDbMap[slug].img0 : '';
+      const previewImg = poster || fdbImg;
+
+      if (previewImg) {
+        container.innerHTML = `
+          <div class="repdb-stage" style="height:172px;cursor:pointer;" onclick="startSelectedDayMain()">
+            <img class="repdb-img start" style="opacity:1;object-fit:contain;padding:8px;" src="${previewImg}" alt="${escapeHtml(label)} preview" />
+            <span class="repdb-phase-pill"><span class="repdb-phase-dot"></span><span>Tap Start for 3D Video</span></span>
+          </div>`;
+        const img = container.querySelector('img');
+        if (img) {
+          img.onerror = () => {
+            container.innerHTML = `
+              <div class="repdb-stage" style="height:172px;flex-direction:column;gap:4px;padding:12px;text-align:center;">
+                <strong style="font-size:14px;">${escapeHtml(label)}</strong>
+                <span style="font-size:11.5px;color:var(--muted);">3D video starts when you begin the exercise</span>
+              </div>`;
+          };
+        }
+      } else {
+        container.innerHTML = `
+          <div class="repdb-stage" style="height:172px;flex-direction:column;gap:4px;padding:12px;text-align:center;">
+            <strong style="font-size:14px;">${escapeHtml(label)}</strong>
+            <span style="font-size:11.5px;color:var(--muted);">3D video starts when you begin the exercise</span>
+          </div>`;
+      }
+    }
+
+    // Override setHomePose so Home screen stays completely static (zero video/animation until exercise starts)
+    setHomePose = function(slug, label) {
+      state.homePreviewSlug = slug;
+      document.querySelectorAll('[data-pslug]').forEach(b => b.classList.toggle('active', b.dataset.pslug === slug));
+      const frame = document.querySelector('#tab-activity .studio-frame');
+      if (frame) frame.style.height = '172px';
+      const box = document.getElementById('home3DStage');
+      if (!box) return;
+      renderStaticHomePreview(box, slug, label);
+      const lbl = document.getElementById('homeStageLabel');
+      if (lbl) lbl.textContent = `${label} · Ready`;
+    };
+
+    // Keep today's finished calories burnt accurate & visible on Home + Strip
+    const _v32RenderActivity = renderActivityTab;
+    renderActivityTab = function() {
+      _v32RenderActivity();
+      const selIso = getSelectedDayISO();
+      const finishedBurn = getTotalBurnForISO(selIso);
+      const dayEntries = loadHistory().filter(h => h.isoDate === selIso);
+      const goal = loadDietGoal();
+      const eaten = Math.round((loadDietLogs()[selIso] || []).reduce((s, e) => s + (e.kcal || 0), 0));
+      const left = Math.max(0, (goal.kcal + finishedBurn) - eaten);
+
+      const stripBurnt = document.getElementById('stripBurnt');
+      const stripLeft = document.getElementById('stripLeft');
+      if (stripBurnt) stripBurnt.textContent = finishedBurn.toLocaleString();
+      if (stripLeft) stripLeft.textContent = left.toLocaleString();
+
+      const metaEl = document.getElementById('actMeta');
+      if (metaEl && dayEntries.length > 0) {
+        metaEl.textContent = `✓ ${dayEntries.length} finished today · ${finishedBurn} kcal burnt`;
+      }
+      const frame = document.querySelector('#tab-activity .studio-frame');
+      if (frame) frame.style.height = '172px';
+    };
 
     // Boot directly into Tab 1 (Editorial Daylight Pro)
     switchNav('activity');
