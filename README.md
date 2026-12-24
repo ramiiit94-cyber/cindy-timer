@@ -1,5 +1,9 @@
-# Cindy Timer v33 — Static Home & MoveKit on Start
+# Cindy Timer v37
 
-## What Changed in v33
-- **No Animation on Home Screen:** Replaced the autoplaying Home video/animation with a compact static preview card (`renderStaticHomePreview`); MoveKit 3D videos start only when you begin an exercise in the Workout Player.
-- **Today's Finished Calories Burnt:** Synced the Home session meta, `Burnt` counter, and `Left` calories directly to today's completed workouts (`getTotalBurnForISO`).
+- **Today**: one workout designed from yesterday's food, recovery, soreness and past sessions. Tap Start or Completed.
+- **Coach**: type, speak or photograph what you ate; it is logged once. Coach reads completed workouts automatically.
+- **Diary**: food and exercise for any day. **Progress**: weight, recovery, photos, history.
+
+Each function exists once in index.html. Update: replace all 8 files in the repository root. Saved data stays on the phone.
+
+Media: MoveKit (watermarked evaluation previews), ExerciseGymGifsDB, Free Exercise DB.

@@ -1,7 +1,7 @@
 {
-  "name": "Cindy Timer v33 \u2014 Clean Static Home & MoveKit Player",
+  "name": "Cindy Timer",
   "short_name": "Cindy Timer",
-  "description": "5-Tab Hybrid PWA with a clean static Home preview (no autoplay video/animation on Home), MoveKit 3D videos starting when you launch a workout, and accurate today's finished calories burnt.",
+  "description": "Food diary, coach and daily workouts designed from your own data.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
