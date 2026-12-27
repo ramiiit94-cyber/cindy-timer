@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cindy-timer-pwa-v43.1';
+const CACHE_NAME = 'cindy-timer-pwa-v43.3';
 const MEDIA_CACHE = 'cindy-media-v2';
 const MEDIA_HOSTS = ['cdn.jsdelivr.net', 'exercise-dataset.com', 'previews.movekit.com'];
 const ASSETS = [
@@ -34,8 +34,6 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if(url.pathname.includes('/api/') || event.request.headers.has('Authorization')) return;
   if (url.origin !== self.location.origin) {
-    // Exercise GIFs/images and the exercise index: cache-first so they keep working offline after one visit.
-    // (Videos are not cached: browsers request them in byte ranges, which the cache cannot store.)
     if (MEDIA_HOSTS.includes(url.hostname) && (event.request.destination === 'image' || event.request.destination === 'empty')) {
       event.respondWith(
         caches.open(MEDIA_CACHE).then((cache) =>
