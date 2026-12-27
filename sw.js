@@ -1,9 +1,9 @@
-const CACHE_NAME = 'cindy-timer-pwa-v37';
+const CACHE_NAME = 'cindy-timer-pwa-v43.1';
 const MEDIA_CACHE = 'cindy-media-v2';
 const MEDIA_HOSTS = ['cdn.jsdelivr.net', 'exercise-dataset.com', 'previews.movekit.com'];
 const ASSETS = [
   './',
-  './index.html',
+  './index.html','./anatomy.js','./studio.css','./core.js','./training.js','./diary.js','./coach.js','./progress.js','./storage.js','./motion.js','./studio.js','./model.js','./three.core.js','./three.module.js',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
@@ -22,7 +22,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
       Promise.all(
-        keys.filter((key) => key !== CACHE_NAME && key !== MEDIA_CACHE).map((key) => caches.delete(key))
+        keys.filter((key) => (key.startsWith('cindy-timer-pwa-') || key.startsWith('cindy-media-')) && key !== CACHE_NAME && key !== MEDIA_CACHE).map((key) => caches.delete(key))
       )
     )
   );
@@ -32,6 +32,7 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
+  if(url.pathname.includes('/api/') || event.request.headers.has('Authorization')) return;
   if (url.origin !== self.location.origin) {
     // Exercise GIFs/images and the exercise index: cache-first so they keep working offline after one visit.
     // (Videos are not cached: browsers request them in byte ranges, which the cache cannot store.)
@@ -62,7 +63,7 @@ self.addEventListener('fetch', (event) => {
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
           return response;
         })
-        .catch(() => caches.match('./index.html'));
+        .catch(() => event.request.mode==='navigate'?caches.match('./index.html'):Response.error());
     })
   );
 });

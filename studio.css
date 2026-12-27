@@ -1,0 +1,50 @@
+html[data-mode=obsidian]{color-scheme:dark;--bg:#0b1011;--surface:#151d1e;--surface-2:#202b2d;--border:#2a3738;--text:#f1f6f4;--text-soft:#ccd7d3;--muted:#a5b5b2;--accent:#baff62;--accent-text:#baff62;--accent-soft:#baff621a;--cta-bg:#baff62;--cta-text:#10200f;--stage-bg:#121c1f;--nav-bg:#11191afb;--shadow:none}
+html[data-mode=obsidian] body{background:var(--bg);font-family:system-ui,sans-serif;color:var(--text)}
+body .card,.pulse,dialog{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:22px;padding:16px;margin-bottom:14px;box-shadow:none}
+body .hero{background:radial-gradient(ellipse at 95% 0,#28443b,transparent 68%),#152120;border-color:#345248}
+body .btn,body .pill,body .icon-btn,body .day-btn,body .inp,body .msg.ai{background:var(--surface-2);color:var(--text);border:1px solid var(--border);box-shadow:none;text-shadow:none;min-width:0}
+body .btn,body .btn-cta{border-radius:14px;min-height:43px;white-space:normal}
+html body .btn.btn-accent,html body .btn-cta,body .pill.active,body .day-btn.active,body .msg.user{background:var(--accent)!important;color:#13200f!important;border-color:transparent!important;box-shadow:none!important;text-shadow:none!important}
+body .bottom-nav{background:var(--nav-bg);border-color:var(--border)}
+body .nav-btn.active,body .why summary,body .btn-line,summary,body .big b{color:var(--accent-text)}
+body .btn-line{background:transparent;border-color:#659048}
+body .mv-img{background:#233736;color:var(--accent)}
+body .mv-img span{color:var(--accent)}
+body .hero-h2{font-size:clamp(22px,6vw,30px);letter-spacing:-.04em}
+body .brand h1{font-size:21px;letter-spacing:-.05em}
+.headline,.rings{display:flex;justify-content:space-between;align-items:center;gap:4px}
+.rings{font-size:11px;color:var(--text-soft);text-align:center;margin:12px 0}
+.dial,body #plClock{--pct:100%;--ring:var(--accent);background:radial-gradient(circle closest-side,var(--surface) 85%,transparent 87%),conic-gradient(var(--ring) var(--pct),#344342 0);border-radius:50%;display:grid;place-items:center;width:clamp(46px,15vw,70px);aspect-ratio:1;color:var(--text);font-size:14px;margin:auto auto 5px;font-variant-numeric:tabular-nums}
+.rings>div:nth-child(2) .dial{--ring:#ffb772}
+.rings>div:nth-child(3) .dial{--ring:#c1adff}
+.rings>div:last-child .dial{--ring:#71d6f3}
+body #plClock{width:84px;flex:none;font-size:23px;margin:0}
+.pulse small,#forecast,#trend small{font-size:12px;color:var(--muted)}
+.tools,#studioTools,.row2{margin-bottom:12px}
+#studioTools .chips{align-items:center}
+#plStageMount canvas{max-width:100%;display:block;margin:auto}
+#camAiCanvas{position:absolute;inset:0}
+.cam-ai-hud{z-index:3}
+#sheet{margin:auto;width:min(94vw,440px);max-height:87dvh;overflow:auto}
+#sheet::backdrop{background:#040708d9}
+#sheet label{display:block;font-size:14px;margin:10px 0}
+#sheet .inp,#cloud .inp{width:100%;display:block;min-height:44px;margin:6px 0}
+#sheet .row2{justify-content:flex-end}
+#cloud,summary{padding:10px 0}
+.columns{height:88px;display:flex;align-items:end;gap:3px;margin:12px 0}
+.columns button{background:var(--accent);border:none;flex:1;padding:0;min-width:0;border-radius:5px}
+.compare{aspect-ratio:3/4;position:relative;overflow:hidden;border-radius:12px}
+.compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.compare img:last-child{clip-path:inset(0 0 0 50%)}
+button,summary{cursor:pointer}
+button:active{transform:scale(.98)}
+@media(orientation:landscape) and (min-width:660px){.player-inner{max-width:980px}.player-inner>.stage-box{float:left;width:48%;margin-right:2%}.player-inner:after{content:"";display:block;clear:both}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#plCindyBox>div:first-child{margin-bottom:12px}
+#plVideoStrip .pill{padding:8px 10px}
+#plCindyBox .pill{padding:7px}
+#plStageMount canvas{height:auto!important}
+#playerOverlay:has(#camAiBox.open) .stage-box:not(:has(.rest-screen.show)){display:none}
+#playerOverlay:has(#camAiBox.open) #plVideoStrip{display:none!important}
+html[data-mode=obsidian] body .btn-cta{background:var(--accent)!important;color:#13200f!important;box-shadow:none!important;border:none!important}
+#splitSummary{max-height:19vh;overflow:auto;margin:10px 0;color:var(--text-soft);font-size:14px}
