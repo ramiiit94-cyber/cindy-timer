@@ -202,11 +202,27 @@
     }
     function saveGeminiKey() {
       const v = document.getElementById('inpGeminiKey').value.trim();
-      sessionStorage.setItem(GEMINI_KEY_STORE, v); localStorage.removeItem(GEMINI_MODEL_CACHE);
-      document.getElementById('geminiKeyStatus').textContent = v ? '✓ Key saved!' : 'Key cleared.';
+      const status=$('geminiKeyStatus')
+      if(!v){status.textContent='Enter your key or use Forget key.';return}
+      try {
+        localStorage.setItem(GEMINI_KEY_STORE,v)
+        sessionStorage.removeItem(GEMINI_KEY_STORE)
+        localStorage.removeItem(GEMINI_MODEL_CACHE)
+        status.textContent='Saved. Coach will use this key automatically when online.'
+        $('coachKeyPill').style.display='none'
+      }catch{status.textContent='Could not save. Check browser storage.'}
+    }
+    function forgetGemini(){
+      if(!confirm('Remove the saved Gemini key from this browser?'))return
+      localStorage.removeItem(GEMINI_KEY_STORE)
+      sessionStorage.removeItem(GEMINI_KEY_STORE)
+      localStorage.removeItem(GEMINI_MODEL_CACHE)
+      $('inpGeminiKey').value=''
+      $('geminiKeyStatus').textContent='Key removed.'
+      $('coachKeyPill').style.display=''
     }
     async function testGeminiKey() {
-      const k = (document.getElementById('inpGeminiKey').value || sessionStorage.getItem(GEMINI_KEY_STORE) || '').trim();
+      const k = (document.getElementById('inpGeminiKey').value || localStorage.getItem(GEMINI_KEY_STORE) || '').trim();
       if (!k) return toast('Paste key first.');
       const st = document.getElementById('geminiKeyStatus'); st.textContent = 'Testing...';
       const out = await askGemini([{text:'Reply: Connected!'}],k);
@@ -218,7 +234,7 @@
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js', { scope: './' })
-          .then(() => { document.getElementById('offlineStatus').textContent = 'v43.1'; })
+          .then(() => { document.getElementById('offlineStatus').textContent = 'v44.2'; })
           .catch(() => {});
       });
     }
@@ -860,7 +876,7 @@
         const prevScan = scans[0] || null;
         const mLatest = loadBodyMetrics()[0] || { weight: state.config.weightKg || 72, waist: 33.5 };
         const histCount = loadHistory().length;
-        const apiKey = (sessionStorage.getItem(GEMINI_KEY_STORE) || '').trim();
+        const apiKey = (localStorage.getItem(GEMINI_KEY_STORE) || '').trim();
 
         let analysis = null;
         if (apiKey && navigator.onLine) {
@@ -1560,7 +1576,7 @@ Return ONLY valid JSON with realistic numbers and a 2-sentence encouraging coach
       return { ...base, key: 'ai_morning', title, reason: `${rx.facts} ${rx.why}${tiredTxt}`, poses };
     }
     async function refreshGeminiMorningRoutine() {
-      const apiKey = (sessionStorage.getItem(GEMINI_KEY_STORE) || '').trim();
+      const apiKey = (localStorage.getItem(GEMINI_KEY_STORE) || '').trim();
       if (!apiKey) return toast('Today’s plan already uses yesterday’s food. To let Gemini choose the moves, add your Gemini API key in Settings.');
       if (!navigator.onLine) return toast('You are offline. Today’s built-in plan still uses yesterday’s food.');
       const rx = readYesterday(), rec = morningRecovery(), lib = moveLibrary(), sig = planSig(rx);

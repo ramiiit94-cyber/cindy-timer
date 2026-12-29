@@ -1094,7 +1094,7 @@
       <div class="brand">
         <div>
           <h1>Cindy Timer <span class="live-dot"></span></h1>
-          <small id="offlineStatus">v43.1</small>
+          <small id="offlineStatus">v44.2</small>
         </div>
       </div>
       <div class="hdr-actions">
@@ -1108,7 +1108,7 @@
     </header>
 
     <div class="install-banner" id="installBanner">
-      <span><strong>Install Cindy Timer v43.1</strong> for full-screen offline workouts.</span>
+      <span><strong>Install Cindy Timer v44.2</strong> for full-screen offline workouts.</span>
       <button class="btn btn-accent btn-sm" id="btnInstallApp">Install</button>
     </div>
 
@@ -1379,13 +1379,13 @@
       <div id="profile"></div><div class="set-h">Daily goals</div>
       <div class="wrow" style="grid-template-columns:1fr 1fr 1fr auto"><label class="fld">Calories<input type="number" inputmode="numeric" id="goalKcal" class="inp"></label><label class="fld">Protein g<input type="number" inputmode="numeric" id="goalProt" class="inp"></label><label class="fld">Fat g<input type="number" inputmode="numeric" id="goalFat" class="inp"></label><button class="btn btn-accent" style="align-self:end" onclick="saveGoals()">Save</button></div>
       <div style="margin-bottom:10px;">
-        <div style="font-size:11px;color:var(--muted);font-weight:700;margin-bottom:5px;">Gemini key · saved for this tab only. Coach sends messages, meal photos, profile, check-ins and fitness context to Google when connected.</div>
+        <div style="font-size:11px;color:var(--muted);font-weight:700;margin-bottom:5px;">Gemini key · Save once for automatic use online. Stored in this browser, accessible to site scripts. Use a private device. Coach sends messages, meal photos, profile, check-ins and fitness context to Google when connected.</div>
         <div style="display:flex;gap:6px;">
           <input type="password" id="inpGeminiKey" class="inp" placeholder="AIzaSy..." />
           <button class="btn btn-accent btn-sm" onclick="saveGeminiKey()">Save</button>
           <button class="btn btn-sm" onclick="testGeminiKey()">Test</button>
         </div>
-        <div id="geminiKeyStatus" style="font-size:11px;margin-top:5px;"></div>
+        <button class="pill" onclick="forgetGemini()" style="margin-top:6px">Forget key</button><div id="geminiKeyStatus" style="font-size:11px;margin-top:5px;"></div>
       </div>
 
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px;">
@@ -1454,5 +1454,5 @@
   </div>
 
   <div id="toast" role="status"></div>
-<dialog id="sheet"></dialog><script src="anatomy.js"></script><script src="core.js"></script><script src="training.js"></script><script src="diary.js"></script><script src="coach.js"></script><script src="progress.js"></script><script src="storage.js"></script><script src="motion.js"></script><script src="studio.js"></script></body>
+<dialog id="sheet"></dialog><script src="anatomy.js"></script><script src="core.js"></script><script src="training.js"></script><script src="diary.js"></script><script src="coach.js"></script><script src="progress.js"></script><script src="storage.js"></script><script src="motion.js"></script><script src="foods.js"></script><script src="studio.js"></script></body>
 </html>

@@ -39,7 +39,7 @@
     async function deletePhoto() { if (!confirm('Delete the latest photo? This cannot be undone.')) return; await put(BODY_SCANS_KEY, loadBodyScans().slice(1)); cmpIdx = -1; renderBodyTab(); }
     async function comparePhotos() {
       const S = loadBodyScans(), a = S[cmpIdx > 0 && S[cmpIdx] ? cmpIdx : S.length - 1], b = S[0];
-      if (!(sessionStorage.getItem(GEMINI_KEY_STORE) || '').trim() || !navigator.onLine) return toast('This needs internet and a Gemini key in Settings.');
+      if (!(localStorage.getItem(GEMINI_KEY_STORE) || '').trim() || !navigator.onLine) return toast('This needs internet and a Gemini key in Settings.');
       if (!confirm('Send these two photos to Google Gemini to compare them?')) return;
       $('photoNote').textContent = 'Comparing…';
       const pic = s => ({ inlineData: { mimeType: 'image/jpeg', data: s.img.split(',')[1] } });
@@ -49,7 +49,8 @@
     // ----- Settings, setup, backup -----
     function openSettings() {
       const c = state.config, g = loadDietGoal(); [['cfgPull', c.pull], ['cfgPush', c.push], ['cfgSquat', c.squat], ['cfgRest', c.rest]].forEach(([i, v]) => { $(i).textContent = v; });
-      $('goalKcal').value = g.kcal; $('goalProt').value = g.prot; $('goalFat').value = g.fat; $('inpGeminiKey').value = sessionStorage.getItem(GEMINI_KEY_STORE) || '';
+      $('goalKcal').value = g.kcal; $('goalProt').value = g.prot; $('goalFat').value = g.fat; $('inpGeminiKey').value = localStorage.getItem(GEMINI_KEY_STORE) || '';
+      $('geminiKeyStatus').textContent=$('inpGeminiKey').value?'Saved · automatic when online':'Enter once and tap Save.'
       $('settingsSheet').classList.add('open');
     }
     function saveGoals() {

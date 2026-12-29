@@ -48,3 +48,12 @@ button:active{transform:scale(.98)}
 #playerOverlay:has(#camAiBox.open) #plVideoStrip{display:none!important}
 html[data-mode=obsidian] body .btn-cta{background:var(--accent)!important;color:#13200f!important;box-shadow:none!important;border:none!important}
 #splitSummary{max-height:19vh;overflow:auto;margin:10px 0;color:var(--text-soft);font-size:14px}
+#foodRows{max-height:32dvh;overflow:auto;overscroll-behavior:contain;border-block:1px solid var(--border)}
+.foodLine{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;padding:11px 5px;background:transparent;color:var(--text);border:0;border-bottom:1px solid var(--border);width:100%;font-size:14px}
+.foodLine small{display:block;color:var(--muted);margin-top:4px}
+.foodLine b,#mealTotal{color:var(--accent);white-space:nowrap}
+.foodLine[aria-pressed=true]{background:var(--accent-soft)}
+#basket{display:flex;flex-wrap:wrap;gap:4px;padding:8px 0}
+#sheet button:disabled{opacity:.5}
+.portion{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6px}
+#mealTotal{display:block;margin:10px 0}

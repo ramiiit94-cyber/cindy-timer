@@ -12,7 +12,7 @@
     }
     let usualNow = [];
     function renderCoachTab() {
-      const key = (sessionStorage.getItem(GEMINI_KEY_STORE) || '').trim(), d = dayFood(localISO()), w = dayWork(localISO());
+      const key = (localStorage.getItem(GEMINI_KEY_STORE) || '').trim(), d = dayFood(localISO()), w = dayWork(localISO());
       $('coachStatusSub').innerHTML = `${leftTxt(d)} · protein ${d.p}/${d.g.prot} g · ${w.length ? '✓ ' + escapeHtml(w.map(h => h.title).join(', ')) : 'no workout completed yet'}`;
       $('coachKeyPill').style.display = key ? 'none' : '';
       usualNow = usualFoods();
@@ -48,7 +48,7 @@
     const GEMINI_FAST_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-3.8-flash'];
     const GEMINI_DEEP_MODELS = ['gemini-4-hydrogen', ...GEMINI_FAST_MODELS];
     async function askGemini(parts, override, mode = 'fast') {
-      const key = override || (sessionStorage.getItem(GEMINI_KEY_STORE) || '').trim(); let last = 'no answer';
+      const key = override || (localStorage.getItem(GEMINI_KEY_STORE) || '').trim(); let last = 'no answer';
       const pool = mode === 'deep' ? GEMINI_DEEP_MODELS : GEMINI_FAST_MODELS;
       const cached = localStorage.getItem(GEMINI_MODEL_CACHE);
       const models = [cached && pool.includes(cached) ? cached : null, ...pool].filter((v, i, a) => v && a.indexOf(v) === i);
@@ -87,6 +87,7 @@ Return ONLY JSON: {"food":[{"meal":"Breakfast|Lunch|Snacks|Dinner","name":"","un
 
     function parseOfflineFoodMessage(q) {
       const iso = /\byesterday\b/i.test(q) ? isoPlus(localISO(), -1) : localISO();
+      const local = regionalText(q); if(local) return {iso,items:local};
       const cleaned = q
         .replace(/\b(\d+)\s*(?:boiled\s*)?eggs?\b(?!\s*(curry|bhurji|dosa|oml|rice|biryani))/gi, '$1 boiled egg')
         .replace(/\b(yesterday|today|tonight|this|i|also|just)\b/gi, ' ')
@@ -115,10 +116,10 @@ Return ONLY JSON: {"food":[{"meal":"Breakfast|Lunch|Snacks|Dinner","name":"","un
     async function sendCoachQuestion(photo) {
       const inp = $('coachChatInput'), q = inp.value.trim(); if ((!q && !photo) || coachBusy) return;
       inp.value = ''; say('me', (photo ? '📷 Meal photo<br>' : '') + escapeHtml(q), q || 'meal photo');
-      const key = (sessionStorage.getItem(GEMINI_KEY_STORE) || '').trim();
+      const key = (localStorage.getItem(GEMINI_KEY_STORE) || '').trim();
 
       let optimistic = null;
-      if (!photo && FOODY.test(q) && !ASKS.test(q)) {
+      if (!photo && !ASKS.test(q) && (FOODY.test(q) || regionalText(q))) {
         const { iso, items } = parseOfflineFoodMessage(q);
         if (items.length) {
           const added = addFoods(items, iso, '');

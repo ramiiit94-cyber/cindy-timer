@@ -1,12 +1,12 @@
-# Cindy Timer v43.1
+# Cindy Timer v44.2
 
 ## Install or update
 
 1. On v37, choose Settings → Save full backup. Store the JSON privately. It can contain photos, chat and fitness data.
 2. Keep the existing site origin, URL path and browser profile. Upload the contents of this folder to the same site, including the pose directory, JavaScript modules, CSS, manifest, service worker, icons and license files. The optional backup-server.mjs belongs on a private backend and can be omitted from static hosting.
 3. Serve over HTTPS. Use the JavaScript MIME type for .js and application/wasm for .wasm. For a desktop smoke test run python -m http.server 8000 and visit http://localhost:8000. Opening index.html directly does not support modules and service workers.
-4. Reopen online after deployment. Look for v43.1 under the title and check Diary and Progress before deleting your backup. If the old shell persists, close the app and browser tabs for the site and reopen. Do not clear site storage.
-5. The Gemini key moves to tab storage. Re-enter it in Settings for a new session. Avoid sharing your key. Use only trusted backups you created. A restore overwrites matching categories, leaving other categories alone. Local storage and IndexedDB cannot guarantee one atomic transaction across a browser crash.
+4. Reopen online after deployment. Look for v44.2 under the title and check Diary and Progress before deleting your backup. If the old shell persists, close the app and browser tabs for the site and reopen. Do not clear site storage.
+5. Save your Gemini key once for automatic use online on the same site and browser. It is stored in localStorage and excluded from backups. Use Forget key to remove it. Avoid sharing your key. Use only trusted backups you created. A restore overwrites matching categories, leaving other categories alone. Local storage and IndexedDB cannot guarantee one atomic transaction across a browser crash.
 
 ## Controls
 
@@ -27,3 +27,9 @@ Upload and restore are manual snapshots, with no automatic merge or conflict res
 - Anatomy paths adapted from react-native-body-highlighter 3.1.4 by Hicham ELABBASSI, MIT, see BODY-LICENSE.txt.
 - MediaPipe Pose 0.5.1675469404 by Google, Apache 2.0, see POSE-LICENSE.txt. Full landmark model bundled.
 - Existing remote resources include ExerciseGymGifsDB, Free Exercise DB and MoveKit evaluation previews. Internet access is required for uncached remote media and Gemini.
+
+## v44.2 offline foods
+
+Open the site online once after installing v44.2. In Diary, choose Food library, select the meal, search and tap one or more entries, then Review. Enter fractional servings or select grams for new dishes. Check the total and tap Log meal. Search supports English names, Romanised Telugu, and selected Telugu-script aliases. Offline Coach also accepts simple comma-separated meals such as "Lunch 200g rice, gongura pappu, gutti vankaya". Use Diary for ambiguous matches.
+
+The 595 new entries use approximate recipe profiles shared across similar preparations. Calories are calculated from estimated grams of protein, carbohydrate and fat using 4, 4 and 9 kcal/g. These are illustrative values, not individual laboratory measurements or an official nutrition dataset. Weights refer to cooked edible portions. Serving sizes, oil, coconut, nuts and restaurant preparation vary. Use Homemade dish for a known recipe. Do not log a thali and all of its components twice. For general cooked-food serving comparisons see ICMR-NIN Dietary Guidelines for Indians, Annexure 8, https://www.nin.res.in/downloads/DietaryGuidelinesforNINwebsite.pdf#page=117

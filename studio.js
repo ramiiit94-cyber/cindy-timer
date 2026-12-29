@@ -35,19 +35,23 @@ function dashboard(){
 const baseToday=renderActivityTab
 renderActivityTab=function(){baseToday();if(getSelectedDayISO()===localISO())$('todayBody').insertAdjacentHTML('afterbegin',dashboard())}
 function reviewMeal(items,iso,lead=''){
- sheet('Review meal · '+niceDate(iso),items.map((x,i)=>field('qty'+i,x.name+' · '+x.unit+' · '+x.kcal+' kcal ×',1,'number','min="0" max="20" step=".01" required')).join('')+'<small>Estimated portions. Enter 0 to skip an item.</small>',()=>{
- const list=items.map((x,i)=>{const q=+$('qty'+i).value,v={...x,unit:q===1?x.unit:q+' × '+x.unit};for(const k of ['kcal','p','c','f'])v[k]=Math.round(q*(x[k]||0)*10)/10;return v}).filter(x=>x.kcal)
+ const portions=()=>items.map((x,i)=>portion(x,+$('qty'+i).value,$('mode'+i)?.value==='g')).filter(x=>x.kcal)
+ sheet('Review meal · '+niceDate(iso),items.map((x,i)=>'<p>'+safe(x.name)+' · '+safe(x.unit)+' · '+x.kcal+' kcal</p><div class="portion">'+field('qty'+i,'Quantity',1,'number','min="0" step="any" required')+(x.grams?'<select class="inp" aria-label="Unit" id="mode'+i+'"><option value="s">Servings</option><option value="g">Grams</option></select>':'servings')+'</div><small id="subtotal'+i+'"></small>').join('')+'<strong id="mealTotal"></strong><small>Estimates only. Enter 0 to skip an item.</small>',()=>{
+ const list=portions()
  if(!list.length)return
  if($('tab-coach').classList.contains('active'))return addFoods(list,iso,lead)
  const logs=loadDietLogs();logs[iso]=[...(logs[iso]||[]),...list.map((x,i)=>({...x,entryId:Date.now()+i+Math.random()}))]
  if(put(DIET_LOGS_KEY,logs)){renderNutritionTab();toast('Diary updated.')}
  },'Log meal')
-}
-function foodPicker(){
- const foods=[...loadCustomFoods(),...DEFAULT_INDIAN_FOODS]
- sheet('Food library',choices('foodSlot','Meal',MEALS,mealNow())+choices('pickFood','Choose a serving',foods.map(x=>x.name+' · '+x.unit))+'<button type="button" class="pill" onclick="recipe()">+ Save homemade dish</button>',()=>{
- const entry={...foods[$('pickFood').value],meal:MEALS[$('foodSlot').value]}
- reviewMeal([entry],dietState.isoDate);return false},'Review')
+ const refresh=()=>{
+ items.forEach((x,i)=>$('subtotal'+i).textContent=portion(x,+$('qty'+i).value,$('mode'+i)?.value==='g').kcal+' kcal')
+ const rows=portions();$('mealTotal').textContent=fmt(sum(rows,'kcal'))+' kcal · '+fmt(sum(rows,'p'))+' g protein'
+ }
+ items.forEach((x,i)=>{
+ $('qty'+i).oninput=refresh
+ if(x.grams)$('mode'+i).onchange=()=>{const el=$('qty'+i);el.value=+(el.value*($('mode'+i).value==='g'?x.grams:1/x.grams)).toFixed(4);refresh()}
+ })
+ $('sheet').scrollTop=0;refresh()
 }
 function recipe(){
  sheet('Homemade dish',field('dish','Name','','text','required maxlength="55"')+field('unit','Serving','1 bowl','text','required')+['kcal','p','c','f'].map((k,i)=>field(k+'Dish',['Calories','Protein g','Carbs g','Fat g'][i],'','number','min="0" step=".1" required')).join(''),()=>{
@@ -123,7 +127,12 @@ updatePlayerClock=function(){
  $('forecast').textContent=state.playerMode==='guided'?(next?'Next · '+next.name:'Final interval'):(state.rounds.length&&state.activeElapsedSec?'Projected '+Math.floor(state.rounds.length*state.stepDur/state.activeElapsedSec)+' rounds':'Best · '+Math.max(0,...loadHistory().filter(h=>h.type==='cindy').map(h=>h.rounds||0))+' rounds')
  }}
 window.addEventListener('pagehide',checkpoint)
-if(localStorage.getItem(GEMINI_KEY_STORE)){sessionStorage.setItem(GEMINI_KEY_STORE,localStorage.getItem(GEMINI_KEY_STORE));localStorage.removeItem(GEMINI_KEY_STORE)}
+// Retain the key if upgrading in an open v44 tab.
+try {
+ const previous=sessionStorage.getItem(GEMINI_KEY_STORE)
+ if(previous&&!localStorage.getItem(GEMINI_KEY_STORE))localStorage.setItem(GEMINI_KEY_STORE,previous)
+ sessionStorage.removeItem(GEMINI_KEY_STORE)
+} catch {toast('Browser storage unavailable. Check your Gemini settings.')}
 document.documentElement.dataset.mode='obsidian'
 switchNav('activity')
 initPhotos().then(()=>{if($('tab-body').classList.contains('active'))renderBodyTab()})
